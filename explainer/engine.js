@@ -2284,6 +2284,165 @@
   };
 
   // ---------------------------------------------------------------- animated like / share / subscribe end scene
+  // ---------------------------------------------------------------- fuel pump flow and hotel front desk (calm brand background, one focal step at a time)
+  // Steps are written as "step | line": the step starts on that spoken line (several on one line share it in order).
+  function pfSteps(S, ctx, steps) {
+    const lines = (S.L.lines || []).filter(x => String(x).trim()), nL = Math.max(1, lines.length), LT = lineTimesOf(S, ctx), real = LT.n > 0, total = ctx.dur || 8;
+    const ls = j => real && LT.st[j] != null ? LT.st[j] : j * total / nL, le = j => real && LT.en[j] != null ? LT.en[j] : (j + 1) * total / nL;
+    const list = (steps || []).map((s0, i) => { const a = String(s0).split('|').map(x => x.trim()); let ln = parseInt(a[1], 10); if (!(ln >= 1)) ln = Math.min(nL, 1 + Math.floor(i * nL / Math.max(1, steps.length))); return { k: a[0].toLowerCase(), ln: Math.min(nL, ln) }; });
+    const per = {}; list.forEach(s => { per[s.ln] = (per[s.ln] || 0) + 1; }); const seen = {};
+    list.forEach(s => { const j = s.ln - 1, n = per[s.ln], k = seen[s.ln] = (seen[s.ln] || 0) + 1; s.t = ls(j) + (le(j) - ls(j)) * (k - 1) / n + .15; s.te = ls(j) + (le(j) - ls(j)) * k / n; });
+    const at = {}; list.forEach(s => { if (at[s.k] == null) at[s.k] = s; });
+    return { at, has: k => at[k] != null, t0: k => at[k] ? at[k].t : 1e9, t1: k => at[k] ? at[k].te : 1e9 };
+  }
+  function pfBubble(parent, w, text, fill, col) { const q = el('g', { opacity: 0 }, parent); el('rect', { x: -w / 2, y: -34, width: w, height: 68, rx: 34, fill, stroke: '#05101c', 'stroke-width': 3 }, q); txt(q, 0, 13, text, 34, 800, col, { max: w - 30 }); return q; }
+  const pfPop = (q, t, t0, x, y, k = 1) => { const a = prog(t, t0, t0 + .45); q.setAttribute('opacity', Math.min(1, a * 3)); q.setAttribute('transform', `translate(${x},${y}) scale(${(a <= 0 ? .3 : lerp(.3, 1, bounce(a))) * k})`); };
+  const pfPumpDef = ['arrive | 1', 'tap | 1', 'check | 2', 'ok | 2', 'fill | 3', 'bill | 4'];
+  SCENES.pump = {
+    label: 'Fuel pump flow: car, card check with the bank, filling up, the bill or a hold', base: 10, captions: true,
+    fields: [
+      { k: 'heading', per: 'lang', kind: 'text', label: 'Heading on top' },
+      { k: 'steps', per: 'data', kind: 'lines', label: 'Steps, one per line as: step | spoken line. Steps: arrive, tap, check, ok, fill, bill, stamp, question, hold, partial, stopfill, release' },
+      { k: 'fillTo', per: 'data', kind: 'number', label: 'Fill up to (amount on the pump)' },
+      { k: 'stopAt', per: 'data', kind: 'number', label: 'Stop at (with partial approval)' },
+      { k: 'cur', per: 'lang', kind: 'text', label: 'Currency sign on the pump' },
+      { k: 'balance', per: 'lang', kind: 'text', label: 'Bank balance shown' },
+      { k: 'check', per: 'lang', kind: 'text', label: 'What the pump asks the bank (small check)' },
+      { k: 'okText', per: 'lang', kind: 'text', label: 'Bank answer' },
+      { k: 'okNote', per: 'lang', kind: 'text', label: 'Small note with the answer' },
+      { k: 'bill', per: 'lang', kind: 'text', label: 'The bill sent later' },
+      { k: 'after', per: 'lang', kind: 'text', label: 'Balance after the bill' },
+      { k: 'stamp', per: 'lang', kind: 'text', label: 'Stamp word' },
+      { k: 'hold', per: 'lang', kind: 'text', label: 'What the pump asks the bank (hold)' },
+      { k: 'partial', per: 'lang', kind: 'text', label: 'Bank answer to the hold' },
+      { k: 'release', per: 'lang', kind: 'text', label: 'Words when the rest is released' },
+      { k: 'note', per: 'lang', kind: 'text', label: 'Small note or source at the bottom (optional)' },
+      { k: 'lines', per: 'lang', kind: 'lines', label: 'What you say' },
+    ],
+    defaults: { data: { steps: pfPumpDef, fillTo: 70, stopAt: 40 }, lang: { heading: 'Pay at the pump', cur: '£', balance: 'Balance £1.05', check: '£1 check?', okText: 'Card OK ✓', okNote: 'Only checks the card is real', bill: 'Bill: £70', after: 'Balance −£68.95', stamp: 'No longer works', hold: 'Hold £100?', partial: 'OK up to £40', release: 'Rest released', lines: ['You pay at the pump.', 'The pump checks your card with your bank.', 'You fill up.', 'The bill comes later.'] } },
+    need(s) { const d = sceneData(s); return Math.max(6, (d.steps || pfPumpDef).length * 1.8 + 1); },
+    build(g, S, ctx) {
+      middleBg(g, ctx); headingOf(g, ctx, S.L.heading, 175); if (S.L.note) txt(g, 960, NOTE_Y, S.L.note, 24, 400, '#6c7f93', { max: 1700, attrs: { 'font-style': 'italic' } });
+      const D = S.data, L = S.L, ST = pfSteps(S, ctx, D.steps || pfPumpDef), cur = L.cur || '£', fillTo = +D.fillTo || 70, stopAt = +D.stopAt || 40;
+      el('rect', { x: 120, y: 812, width: 1680, height: 10, rx: 5, fill: '#1b3a5c' }, g); // the forecourt
+      // pump
+      const pump = el('g', { transform: 'translate(1120,0)' }, g);
+      el('rect', { x: -10, y: 380, width: 240, height: 26, rx: 10, fill: '#35577d' }, pump); el('rect', { x: 10, y: 400, width: 200, height: 412, rx: 22, fill: '#13263b', stroke: '#ffd166', 'stroke-width': 5 }, pump);
+      el('rect', { x: 36, y: 432, width: 148, height: 92, rx: 12, fill: '#0b1522', stroke: '#35577d', 'stroke-width': 3 }, pump);
+      const scrTop = txt(pump, 110, 466, 'PAY AT PUMP', 22, 700, '#8ecae6', { max: 140 }), scrNum = txt(pump, 110, 508, cur + '0.00', 36, 800, '#ffd166', { max: 140 });
+      el('rect', { x: 60, y: 548, width: 100, height: 62, rx: 10, fill: '#1b3a5c', stroke: '#9fb3c8', 'stroke-width': 3 }, pump); el('rect', { x: 78, y: 566, width: 64, height: 8, rx: 4, fill: '#9fb3c8' }, pump);
+      txt(pump, 110, 640, 'CARD', 22, 700, '#9fb3c8'); const fuelIco = el('g', { transform: 'translate(110,720) scale(.55)' }, pump); cardIcon(fuelIco, 'fuel');
+      const holster = el('g', {}, pump); el('rect', { x: 206, y: 470, width: 30, height: 70, rx: 8, fill: '#35577d' }, holster);
+      // car (side view, calm colours), tank flap on the right
+      const car = el('g', {}, g); el('path', { d: 'M-250 -40 v-50 q0 -22 22 -26 l70 -12 l60 -70 q10 -10 26 -10 h170 q16 0 26 12 l60 70 q30 4 44 26 v60 z', fill: '#35577d' }, car);
+      el('path', { d: 'M-140 -128 l50 -56 h100 v56 z M30 -128 v-56 h70 l46 56 z', fill: '#8ecae6', opacity: .55 }, car); [-150, 120].forEach(x => { el('circle', { cx: x, cy: -30, r: 42, fill: '#0b1522' }, car); el('circle', { cx: x, cy: -30, r: 16, fill: '#9fb3c8' }, car); });
+      el('rect', { x: 196, y: -104, width: 22, height: 26, rx: 5, fill: '#1b3a5c', stroke: '#9fb3c8', 'stroke-width': 2 }, car);
+      const gauge = el('g', { transform: 'translate(-60,-160)' }, car); el('rect', { x: -60, y: -12, width: 120, height: 24, rx: 12, fill: '#0b1522', stroke: '#9fb3c8', 'stroke-width': 2 }, gauge); const gFill = el('rect', { x: -56, y: -8, width: 8, height: 16, rx: 8, fill: '#52b788' }, gauge);
+      // hose and nozzle
+      const hose = el('path', { d: '', fill: 'none', stroke: '#9fb3c8', 'stroke-width': 9, 'stroke-linecap': 'round' }, g), drops = el('g', {}, g);
+      for (let i = 0; i < 6; i++) el('circle', { r: 6, fill: '#ffd166' }, drops);
+      const nozzle = el('g', {}, g); el('rect', { x: -20, y: -14, width: 46, height: 28, rx: 8, fill: '#e76f51' }, nozzle); el('rect', { x: -44, y: -6, width: 30, height: 12, rx: 4, fill: '#9fb3c8' }, nozzle);
+      // Sam
+      const pw = el('g', {}, g), P = makePerson(pw, { shirt: '#4cc9f0', shirtB: '#3a9bbd' });
+      const card = el('g', { opacity: 0 }, g); { const w2 = el('g', { transform: 'scale(.42)' }, card); cardIcon(w2, 'card'); }
+      // bank (top right) with balance
+      const bank = el('g', { opacity: 0 }, g); el('circle', { cx: 0, cy: 0, r: 78, fill: '#0b1522', stroke: '#ffd166', 'stroke-width': 5 }, bank); { const w2 = el('g', { transform: 'scale(.72)' }, bank); cardIcon(w2, 'bank'); } txt(bank, 0, 116, 'Your bank', 30, 700, '#cfe3ff', { max: 260 });
+      const bal = el('g', {}, bank); const balR = el('rect', { x: -150, y: 138, width: 300, height: 52, rx: 26, fill: '#13263b', stroke: '#35577d', 'stroke-width': 3 }, bal), balT = txt(bal, 0, 175, L.balance || '', 28, 800, '#ffd166', { max: 280 });
+      const BX = 1640, BY = 400;
+      const link = el('path', { d: `M1230 420 Q1430 250 ${BX - 80} ${BY}`, fill: 'none', stroke: '#35577d', 'stroke-width': 4, 'stroke-dasharray': '10 12', opacity: 0 }, g);
+      const ask = pfBubble(g, 290, L.check || '', '#ffffff', '#1b2433'), yes = pfBubble(g, 280, L.okText || '', '#16a34a', '#ffffff'), note = pfBubble(g, 560, L.okNote || '', '#264653', '#ffffff');
+      const hold = pfBubble(g, 290, L.hold || '', '#ffffff', '#1b2433'), part = pfBubble(g, 300, L.partial || '', '#ffd166', '#1b2433'), rel = pfBubble(g, 320, L.release || '', '#264653', '#ffffff');
+      const bill = el('g', { opacity: 0 }, g); { const w2 = el('g', { transform: 'scale(.6)' }, bill); cardIcon(w2, 'receipt'); } const billP = pfBubble(bill, 240, L.bill || '', '#ffffff', '#1b2433'); billP.setAttribute('opacity', 1); billP.setAttribute('transform', 'translate(0,70) scale(.8)');
+      const think = el('g', { opacity: 0 }, g); el('circle', { cx: 0, cy: 0, r: 56, fill: '#ffffff', stroke: '#05101c', 'stroke-width': 3 }, think); el('circle', { cx: -46, cy: 62, r: 12, fill: '#ffffff' }, think); el('circle', { cx: -66, cy: 88, r: 7, fill: '#ffffff' }, think); txt(think, 0, 26, '?', 74, 800, '#1b2433');
+      const stamp = el('g', { opacity: 0 }, g); el('rect', { x: -330, y: -62, width: 660, height: 124, rx: 18, fill: 'none', stroke: '#e63946', 'stroke-width': 10 }, stamp); txt(stamp, 0, 24, (L.stamp || '').toUpperCase(), 62, 800, '#e63946', { max: 620 });
+      const flyAlong = (q, t, t0, d, x0, y0, x1, y1, arc) => { const f = prog(t, t0, t0 + d); if (f <= 0 || f >= 1) { q.setAttribute('opacity', 0); return f >= 1; } q.setAttribute('opacity', 1); q.setAttribute('transform', `translate(${lerp(x0, x1, ease(f))},${lerp(y0, y1, ease(f)) - Math.sin(f * Math.PI) * (arc || 0)})`); return false; };
+      return u => {
+        const t = u * (ctx.dur || 8), A = ST.t0('arrive'), carIn = ST.has('arrive') ? ease(prog(t, A, A + 1.3)) : 1;
+        car.setAttribute('transform', `translate(${lerp(-420, 660, carIn)},812)`);
+        // Sam gets out and walks to the pump
+        const tap = ST.t0('tap'), samW = ST.has('arrive') ? prog(t, A + 1.2, Math.min(tap, A + 2.6)) : 1, sx = lerp(760, 1010, ease(samW)), wk = samW > 0 && samW < 1 ? walk(t) : {};
+        const fillT = Math.min(ST.t0('fill'), ST.t0('stopfill')), fillOn = t >= fillT, armF = t >= tap && t < tap + 1.1 ? -70 * Math.sin(prog(t, tap, tap + 1.1) * Math.PI) : fillOn ? -60 : 0;
+        const q = ST.t0('question'), moodQ = t >= q ? -.6 : 1; P.set(fillOn ? lerp(sx, 900, ease(prog(t, fillT, fillT + .6))) : sx, 812, .78, Object.assign({ op: ST.has('arrive') ? ease(prog(t, A + 1, A + 1.4)) : 1, mood: moodQ, tilt: t >= q ? 8 : 0 }, wk, { armF: wk.armF != null && samW < 1 ? wk.armF : armF }));
+        // card to the pump
+        const cd = prog(t, tap, tap + .8); if (cd > 0 && cd < 1) { card.setAttribute('opacity', 1); card.setAttribute('transform', `translate(${lerp(1010, 1230, ease(cd))},${lerp(640, 580, ease(cd)) - Math.sin(cd * Math.PI) * 60})`); } else card.setAttribute('opacity', 0);
+        // screen words
+        const okT = ST.t0('ok'), partT = ST.t0('partial'), chk = Math.min(ST.t0('check'), ST.t0('hold'));
+        let top = 'PAY AT PUMP', topC = '#8ecae6'; if (t >= tap + .8) { top = 'CHECKING…'; topC = '#ffd166'; } if (t >= okT + .4 || (!ST.has('ok') && !ST.has('partial') && fillOn)) { top = 'UNLOCKED'; topC = '#52b788'; } if (t >= partT + .4) { top = 'MAX ' + cur + stopAt; topC = '#ffd166'; }
+        // the bank and the questions
+        const bankOn = Math.min(chk, ST.has('bill') ? ST.t0('bill') : 1e9, ST.has('arrive') ? 1e9 : 0); const bk = ease(prog(t, bankOn - .3, bankOn + .3)); bank.setAttribute('opacity', bk); bank.setAttribute('transform', `translate(${BX},${BY}) scale(${lerp(.7, 1, bk)})`); link.setAttribute('opacity', bk * .9);
+        const askT = ST.t0('check'); if (ST.has('check')) { if (t < okT) pfPop(ask, t, askT, lerp(1290, 1460, ease(prog(t, askT, askT + 1))), lerp(470, 300, ease(prog(t, askT, askT + 1)))); else ask.setAttribute('opacity', 0); }
+        if (ST.has('ok')) { pfPop(yes, t, okT, lerp(1460, 1330, ease(prog(t, okT, okT + 1))), lerp(300, 330, ease(prog(t, okT, okT + 1)))); if (ST.has('fill') && t > ST.t0('fill') + 1.5) yes.setAttribute('opacity', 0); if (L.okNote) { pfPop(note, t, okT + .8, 1360, 250, .9); if (t > Math.min(ST.t0('fill'), ST.t0('bill')) + .2) note.setAttribute('opacity', 0); } }
+        const hT = ST.t0('hold'); if (ST.has('hold')) { if (t < partT) pfPop(hold, t, hT, lerp(1290, 1460, ease(prog(t, hT, hT + 1))), lerp(470, 300, ease(prog(t, hT, hT + 1)))); else hold.setAttribute('opacity', 0); }
+        if (ST.has('partial')) pfPop(part, t, partT, lerp(1460, 1330, ease(prog(t, partT, partT + 1))), lerp(300, 330, ease(prog(t, partT, partT + 1))));
+        if (ST.has('release')) pfPop(rel, t, ST.t0('release'), 1640, 640, 1);
+        // filling: hose to the tank, drops along it, the pump counts up (to the limit, or to the approved amount and stop)
+        const stopping = ST.has('stopfill') && t >= ST.t0('stopfill'), goal = stopping ? stopAt : fillTo, fEnd = stopping ? ST.t1('stopfill') : (ST.has('fill') ? ST.t1('fill') : 1e9), f0 = fillOn ? prog(t, fillT + .6, Math.max(fillT + 2.2, fEnd - .4)) : 0;
+        const nzx = fillOn ? lerp(1350, 660 + 220, ease(prog(t, fillT, fillT + .6))) : 1350, nzy = fillOn ? lerp(505, 718, ease(prog(t, fillT, fillT + .6))) : 505; nozzle.setAttribute('transform', `translate(${nzx},${nzy}) rotate(${fillOn ? 160 : 90})`);
+        hose.setAttribute('d', `M1330 720 C1330 820 ${(nzx + 1330) / 2} ${Math.max(nzy, 760) + 90} ${nzx + (fillOn ? 18 : 0)} ${nzy + (fillOn ? 4 : 18)}`);
+        const flowing = f0 > 0 && f0 < 1; [...drops.childNodes].forEach((c, i) => { const k = ((t * .9 + i / 6) % 1); c.setAttribute('opacity', flowing ? .9 : 0); c.setAttribute('cx', lerp(1330, nzx, k)); c.setAttribute('cy', lerp(760, nzy, k) + Math.sin(k * Math.PI) * 70); });
+        const amt = goal * ease(f0); scrNum.textContent = cur + amt.toFixed(2); if (stopping && f0 >= 1) { top = 'STOPPED'; topC = '#e76f51'; } else if (flowing) { top = 'FILLING'; topC = '#52b788'; } else if (f0 >= 1) { top = 'FULL TANK'; topC = '#52b788'; }
+        scrTop.textContent = top; scrTop.setAttribute('fill', topC); gFill.setAttribute('width', 8 + 104 * ease(f0) * (goal / Math.max(fillTo, goal)));
+        // the bill arrives later, and the balance goes below zero
+        const bT = ST.t0('bill'), bdone = ST.has('bill') && flyAlong(bill, t, bT + .2, 1.3, 1230, 470, BX, BY - 160, 80);
+        if (bdone) { bill.setAttribute('opacity', 1); bill.setAttribute('transform', `translate(${BX - 200},${BY - 40}) scale(.85)`); }
+        const after = bdone && L.after; balT.textContent = after ? L.after : (L.balance || ''); balT.setAttribute('fill', after ? '#e76f51' : '#ffd166'); balR.setAttribute('stroke', after ? '#e76f51' : '#35577d');
+        if (ST.has('stamp')) { const s = prog(t, ST.t0('stamp'), ST.t0('stamp') + .4); stamp.setAttribute('opacity', Math.min(1, s * 2)); stamp.setAttribute('transform', `translate(700,340) rotate(-6) scale(${s <= 0 ? 1.6 : lerp(1.6, 1, easeOut(s))})`); }
+        if (ST.has('question')) pfPop(think, t, q, sx + 120, 380, 1);
+      };
+    },
+  };
+
+  const pfDeskDef = ['arrive | 1', 'unknown | 2', 'card | 2', 'check | 2', 'key | 2'];
+  SCENES.frontDesk = {
+    label: 'Hotel front desk: you hand over your card, it is checked, you get your key', base: 9, captions: true,
+    fields: [
+      { k: 'heading', per: 'lang', kind: 'text', label: 'Heading on top' },
+      { k: 'steps', per: 'data', kind: 'lines', label: 'Steps, one per line as: step | spoken line. Steps: arrive, unknown, card, check, key' },
+      { k: 'sign', per: 'lang', kind: 'text', label: 'Sign above the desk' },
+      { k: 'unknown', per: 'lang', kind: 'text', label: 'What the desk does not know yet' },
+      { k: 'checkText', per: 'lang', kind: 'text', label: 'What the card reader shows' },
+      { k: 'checkNote', per: 'lang', kind: 'text', label: 'Small note with the check' },
+      { k: 'note', per: 'lang', kind: 'text', label: 'Small note or source at the bottom (optional)' },
+      { k: 'lines', per: 'lang', kind: 'lines', label: 'What you say' },
+    ],
+    defaults: { data: { steps: pfDeskDef }, lang: { heading: 'The hotel front desk', sign: 'RECEPTION', unknown: 'Room service? Not known yet', checkText: 'Card OK ✓', checkNote: 'Is it real and active?', lines: ['Think of it like checking into a hotel.', 'They check your card up front.'] } },
+    need(s) { const d = sceneData(s); return Math.max(6, (d.steps || pfDeskDef).length * 1.6 + 1); },
+    build(g, S, ctx) {
+      middleBg(g, ctx); headingOf(g, ctx, S.L.heading, 175); if (S.L.note) txt(g, 960, NOTE_Y, S.L.note, 24, 400, '#6c7f93', { max: 1700, attrs: { 'font-style': 'italic' } });
+      const D = S.data, L = S.L, ST = pfSteps(S, ctx, D.steps || pfDeskDef);
+      // back wall panel, sign, key board, plant: quiet brand colours
+      el('rect', { x: 760, y: 250, width: 960, height: 420, rx: 26, fill: '#13263b', stroke: '#1b3a5c', 'stroke-width': 4 }, g);
+      el('rect', { x: 1030, y: 278, width: 420, height: 70, rx: 14, fill: '#0b1522', stroke: '#ffd166', 'stroke-width': 4 }, g); txt(g, 1240, 326, L.sign || 'RECEPTION', 40, 800, '#ffd166', { max: 380, attrs: { 'letter-spacing': 6 } });
+      const kb = el('g', { transform: 'translate(1500,380)' }, g); el('rect', { x: 0, y: 0, width: 170, height: 200, rx: 12, fill: '#0b1522', stroke: '#35577d', 'stroke-width': 3 }, kb);
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) { el('circle', { cx: 34 + c * 51, cy: 40 + r * 60, r: 5, fill: '#9fb3c8' }, kb); el('rect', { x: 26 + c * 51, y: 48 + r * 60, width: 16, height: 22, rx: 4, fill: r === 1 && c === 2 ? 'none' : '#ffd166' }, kb); }
+      // Maya behind the desk
+      const mw = el('g', {}, g), M = makePerson(mw, { shirt: '#2a9d8f', shirtB: '#21867a', skin: '#8d5a3b', hair: '#1b1b1b' });
+      // the desk (front), bell and card reader
+      el('rect', { x: 860, y: 600, width: 760, height: 210, rx: 18, fill: '#1b3a5c', stroke: '#35577d', 'stroke-width': 4 }, g); el('rect', { x: 840, y: 584, width: 800, height: 28, rx: 10, fill: '#35577d' }, g);
+      el('path', { d: 'M1500 584 a34 30 0 0 1 68 0 z', fill: '#ffd166' }, g); el('rect', { x: 1494, y: 580, width: 80, height: 8, rx: 4, fill: '#9fb3c8' }, g); el('circle', { cx: 1534, cy: 548, r: 6, fill: '#9fb3c8' }, g);
+      const rd = el('g', { transform: 'translate(1110,512)' }, g); el('rect', { x: 0, y: 0, width: 110, height: 74, rx: 12, fill: '#0b1522', stroke: '#9fb3c8', 'stroke-width': 3 }, rd); const rdS = el('rect', { x: 12, y: 10, width: 86, height: 34, rx: 6, fill: '#1b3a5c' }, rd); const rdT = txt(rd, 55, 34, '', 18, 800, '#ffffff', { max: 80 });
+      // Sam with a suitcase
+      const sw = el('g', {}, g), P = makePerson(sw, { shirt: '#4cc9f0', shirtB: '#3a9bbd' }), bag = el('g', {}, g); el('rect', { x: -38, y: -110, width: 76, height: 110, rx: 12, fill: '#e76f51' }, bag); el('rect', { x: -16, y: -130, width: 32, height: 24, rx: 8, fill: 'none', stroke: '#9fb3c8', 'stroke-width': 6 }, bag);
+      const card = el('g', { opacity: 0 }, g); { const w2 = el('g', { transform: 'scale(.42)' }, card); cardIcon(w2, 'card'); }
+      const key = el('g', { opacity: 0 }, g); el('rect', { x: -44, y: -28, width: 88, height: 56, rx: 10, fill: '#ffd166', stroke: '#05101c', 'stroke-width': 3 }, key); txt(key, 0, 10, 'KEY', 24, 800, '#1b2433');
+      const think = el('g', { opacity: 0 }, g); el('rect', { x: -260, y: -46, width: 520, height: 92, rx: 46, fill: '#ffffff', stroke: '#05101c', 'stroke-width': 3 }, think); el('circle', { cx: 150, cy: 66, r: 13, fill: '#ffffff' }, think); el('circle', { cx: 175, cy: 96, r: 8, fill: '#ffffff' }, think);
+      { const iw = el('g', { transform: 'translate(-200,0) scale(.42)' }, think); cardIcon(iw, 'food'); } txt(think, 30, 12, L.unknown || '', 32, 800, '#1b2433', { max: 400 });
+      const ok = pfBubble(g, 300, L.checkText || '', '#16a34a', '#ffffff'), nt = pfBubble(g, 440, L.checkNote || '', '#264653', '#ffffff');
+      return u => {
+        const t = u * (ctx.dur || 8), A = ST.t0('arrive'), w0 = ST.has('arrive') ? prog(t, A, A + 2) : 1, sx = lerp(180, 700, ease(w0)), wk = w0 > 0 && w0 < 1 ? walk(t) : {};
+        const cT = ST.t0('card'), handing = t >= cT && t < cT + 1.2;
+        P.set(sx, 812, .8, Object.assign({}, wk, { armF: handing ? -80 * Math.sin(prog(t, cT, cT + 1.2) * Math.PI) : (wk.armF || 0), mood: 1 }));
+        bag.setAttribute('transform', `translate(${sx - 70},812)`);
+        M.set(1280, 640, .72, { mood: t >= ST.t0('check') ? 1 : .4, armF: t >= ST.t0('key') && t < ST.t0('key') + 1 ? -70 : 0 });
+        const cd = prog(t, cT, cT + 1); if (cd > 0 && cd < 1) { card.setAttribute('opacity', 1); card.setAttribute('transform', `translate(${lerp(sx + 60, 1165, ease(cd))},${lerp(620, 548, ease(cd)) - Math.sin(cd * Math.PI) * 70})`); } else if (cd >= 1 && t < ST.t0('key') + .2) { card.setAttribute('opacity', 1); card.setAttribute('transform', 'translate(1165,548)'); } else card.setAttribute('opacity', 0);
+        const chT = ST.t0('check'), on = t >= cT + 1; rdT.textContent = t >= chT + .3 ? '✓ OK' : on ? '…' : ''; rdS.setAttribute('fill', t >= chT + .3 ? '#16a34a' : '#1b3a5c');
+        if (ST.has('check')) { pfPop(ok, t, chT + .3, 1165, 440, 1); pfPop(nt, t, chT + .8, 1165, 372, .9); }
+        if (ST.has('unknown')) { const uT = ST.t0('unknown'); pfPop(think, t, uT, 980, 420, 1); if (t > chT) think.setAttribute('opacity', Math.max(0, 1 - prog(t, chT, chT + .4))); }
+        if (ST.has('key')) { const kT = ST.t0('key'), k = prog(t, kT, kT + 1); key.setAttribute('opacity', k > 0 ? 1 : 0); key.setAttribute('transform', `translate(${lerp(1240, sx + 90, ease(k))},${lerp(560, 640, ease(k)) - Math.sin(k * Math.PI) * 50})`); }
+      };
+    },
+  };
+
   SCENES.outro = {
     label: 'Like, share, subscribe (animated end scene)', base: 10, captions: true,
     fields: [

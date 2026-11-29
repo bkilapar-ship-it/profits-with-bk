@@ -40,7 +40,7 @@
   {
    "type": "act",
    "data": {
-    "backdrop": "station",
+    "backdrop": "",
     "sky": "day",
     "weather": "",
     "view": "auto"
@@ -67,7 +67,7 @@
   {
    "type": "act",
    "data": {
-    "backdrop": "cafe",
+    "backdrop": "",
     "sky": "day",
     "weather": "",
     "view": "auto"
