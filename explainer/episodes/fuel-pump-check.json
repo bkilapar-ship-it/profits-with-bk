@@ -27,36 +27,36 @@
    }
   },
   {
-   "type": "act",
+   "type": "pump",
    "data": {
-    "backdrop": "city",
-    "sky": "night",
-    "weather": "",
-    "view": "auto"
+    "steps": [
+     "arrive | 1",
+     "tap | 1",
+     "fill | 1",
+     "stamp | 2",
+     "question | 3"
+    ],
+    "fillTo": 70,
+    "stopAt": 40
    },
    "lang": {
     "en": {
      "heading": "The £1 Fuel Pump Mystery",
-     "cast": [
-      "Sam: man"
-     ],
      "lines": [
       "Today's topic: why a debit card with just one dollar, or one pound, in the account used to unlock a full tank at a self-service fuel pump.",
       "Before we start, this is how payment networks used to work. It doesn't work anymore, and trying to spend money you don't have can still land you in serious trouble.",
       "So how did a one dollar balance ever buy a seventy dollar tank of fuel?"
      ],
-     "acts": [
-      "pop up: card, money, car and Sam looks surprised",
-      "pop up: alert, stop and Sam shakes head",
-      "Sam thinks about money, pop up: question"
-     ]
+     "cur": "$",
+     "balance": "Balance $1.05",
+     "stamp": "No longer works"
     }
    }
   },
   {
    "type": "act",
    "data": {
-    "backdrop": "shop",
+    "backdrop": "",
     "sky": "day",
     "weather": "",
     "view": "auto"
@@ -74,41 +74,48 @@
      ],
      "acts": [
       "Sam walks to Raj, gives Raj a card, pop up: receipt, tick",
-      "on the streets, a car goes across, pop up: scooter, car, question"
+      "pop up: scooter, car, question"
      ]
     }
    }
   },
   {
-   "type": "act",
+   "type": "frontDesk",
    "data": {
-    "backdrop": "office",
-    "sky": "day",
-    "weather": "",
-    "view": "auto"
+    "steps": [
+     "arrive | 1",
+     "unknown | 2",
+     "card | 2",
+     "check | 2"
+    ]
    },
    "lang": {
     "en": {
      "heading": "The Hotel Analogy",
-     "cast": [
-      "Sam: man",
-      "Maya: shopkeeper"
-     ],
+     "sign": "RECEPTION",
+     "unknown": "Room service? Not known yet",
+     "checkText": "Card OK ✓",
+     "checkNote": "Is it real and active?",
      "lines": [
       "Think of it like checking into a hotel.",
       "The front desk doesn't know yet if you'll use room service, so they swipe your card up front just to check that it's real and active."
-     ],
-     "acts": [
-      "Sam comes in and walks to Maya",
-      "Sam gives Maya a card, Maya ticks, pop up: card, shield"
      ]
     }
    }
   },
   {
-   "type": "story",
+   "type": "pump",
    "data": {
-    "layout": "row"
+    "steps": [
+     "arrive | 1",
+     "tap | 1",
+     "check | 1",
+     "ok | 2",
+     "fill | 3",
+     "bill | 4"
+    ],
+    "fillTo": 70,
+    "stopAt": 40
    },
    "lang": {
     "en": {
@@ -119,12 +126,14 @@
       "So if you had one dollar and five cents in your account, your bank could say yes, and the pump unlocked up to its limit, about one hundred dollars in the US at the time.",
       "Only after you hung up the nozzle did the real bill arrive."
      ],
-     "beats": [
-      "globe | $1 or £1 check | pop",
-      "card | Checks the card is active | zoom",
-      "tick | Unlocks up to about $100 | rise",
-      "receipt | Real bill comes later | drop"
-     ]
+     "cur": "$",
+     "balance": "Balance $1.05",
+     "check": "$1 check?",
+     "okText": "Yes ✓",
+     "okNote": "Only checks the card is real and active",
+     "bill": "Bill: $70",
+     "after": "Balance −$68.95",
+     "note": "Sources: Visa (US), Which? and Asda (UK)."
     }
    }
   },
@@ -174,22 +183,30 @@
    }
   },
   {
-   "type": "cards",
+   "type": "pump",
    "data": {
-    "arrows": "yes"
+    "steps": [
+     "arrive | 1",
+     "tap | 1",
+     "hold | 1",
+     "partial | 1",
+     "stopfill | 2"
+    ],
+    "fillTo": 70,
+    "stopAt": 40
    },
    "lang": {
     "en": {
      "heading": "How Card Networks Closed the Loophole",
-     "items": [
-      "lock | Bigger holds | About $175 in the US, / about £100 in the UK | 1",
-      "stop | Partial approvals | The pump stops at what / your bank approves | 2"
-     ],
-     "note": "Sources: Visa, NACS (2022), Which? (2021). Amounts vary by shop and card.",
      "lines": [
       "To close the loophole, the card networks replaced the tiny check with bigger holds: about one hundred and seventy five dollars in the US, and about one hundred pounds in the UK.",
       "And the pump can stop at the amount your bank approves."
-     ]
+     ],
+     "cur": "£",
+     "balance": "Balance £40",
+     "hold": "Hold about £100?",
+     "partial": "OK up to £40",
+     "note": "Sources: Visa, NACS (2022), Which? (2021). Amounts vary by shop and card."
     }
    }
   },
