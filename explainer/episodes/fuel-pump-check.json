@@ -1,0 +1,118 @@
+{
+ "id": "fuel-pump-check",
+ "title": {
+  "en": "Why does the petrol pump hold £99 on your card?"
+ },
+ "languages": {
+  "en": { "name": "English", "currency": "£", "locale": "en-GB", "decimals": 2 }
+ },
+ "scenes": [
+  {
+   "type": "presenter",
+   "data": { "layout": "side", "side": "right" },
+   "lang": {
+    "en": {
+     "title": "Why the pump checks your card first",
+     "lines": [
+      "Hello, and welcome to Oh, I Get It! Complex things, explained with everyday life.",
+      "You pay at the pump, fill up for forty pounds, and your banking app shows ninety nine pounds.",
+      "Have you been overcharged? No. Let's see why."
+     ],
+     "popups": [
+      "1 | bulb | Complex made simple",
+      "2 | card | Pay at pump",
+      "2 | phone | £99 on hold?",
+      "3 | question | Overcharged?"
+     ]
+    }
+   }
+  },
+  {
+   "type": "cards",
+   "data": { "arrows": "yes" },
+   "lang": {
+    "en": {
+     "heading": "How it used to work",
+     "items": [
+      "card | £1 check | Is the card real? | 1",
+      "tick | Fill up | Any amount | 2",
+      "pound | Charged later | The full amount | 2",
+      "alert! | The risk | Spending more than you have | 3"
+     ],
+     "note": "Source: Which? and YourMoney, 2021.",
+     "lines": [
+      "Before, many pumps checked your card for just one pound.",
+      "You filled up, and the full amount was taken later.",
+      "That one pound only showed the card was real. It didn't show you could pay for a full tank."
+     ]
+    }
+   }
+  },
+  {
+   "type": "cards",
+   "data": { "arrows": "yes" },
+   "lang": {
+    "en": {
+     "heading": "What changed",
+     "items": [
+      "network | Card companies | New rules | 1",
+      "lock | Hold about £99 | About a full tank | 2",
+      "scales | Pump limit | Only what you can pay | 3"
+     ],
+     "note": "Rolled out around 2021 to 2022. Amounts vary by shop and card.",
+     "lines": [
+      "Visa and Mastercard changed their rules.",
+      "Now the pump reserves about a full tank's worth first, often around ninety nine pounds.",
+      "If you have less, the pump only lets you take as much fuel as you can pay for."
+     ]
+    }
+   }
+  },
+  {
+   "type": "cards",
+   "data": {},
+   "lang": {
+    "en": {
+     "heading": "It's a hold, not a charge",
+     "items": [
+      "lock | Money on hold | Not taken | 1",
+      "pound | You pay | Only what you used | 2",
+      "bank | The rest | Released by your bank | 3",
+      "shop | No hold | Pay in the kiosk | 4"
+     ],
+     "note": "The check doesn't count your arranged overdraft (Which?).",
+     "lines": [
+      "The ninety nine pounds isn't taken. It's put on hold, like a deposit.",
+      "You only pay for the fuel you used.",
+      "Your bank releases the rest, usually quickly, but sometimes it takes longer.",
+      "If money is tight, pay in the kiosk instead, and there's no hold."
+     ]
+    }
+   }
+  },
+  {
+   "type": "outro",
+   "data": { "cam": "side-right" },
+   "lang": {
+    "en": {
+     "heading": "Want complex things in simple language?",
+     "likeLabel": "Like",
+     "shareLabel": "Share",
+     "subLabel": "Subscribe",
+     "subbedLabel": "Subscribed",
+     "small": "Education only. Facts from Which?, YourMoney and Asda, checked November 2026.",
+     "lines": [
+      "So the ninety nine pounds is a hold, not a charge.",
+      "Has a pump hold ever caught you out? Comment below.",
+      "If you want to know the complex things in simple language, please like, share, and hit the bell button to subscribe."
+     ],
+     "head1": "A hold, not a charge",
+     "head2": "Caught out by a pump hold? Comment below"
+    }
+   }
+  }
+ ],
+ "shorts": [
+  { "title": { "en": "Why the petrol pump holds £99" }, "scenes": [0, 2, 3] }
+ ]
+}
