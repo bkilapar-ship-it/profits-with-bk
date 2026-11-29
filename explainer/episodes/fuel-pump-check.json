@@ -1,69 +1,170 @@
 {
  "id": "fuel-pump-check",
  "title": {
-  "en": "Why does the petrol pump hold £99 on your card?"
+  "en": "A full tank of fuel with £1 in the bank?"
  },
  "languages": {
-  "en": { "name": "English", "currency": "£", "locale": "en-GB", "decimals": 2 }
+  "en": {
+   "name": "English",
+   "currency": "£",
+   "locale": "en-GB",
+   "decimals": 2
+  }
  },
+ "motion": "beta",
  "scenes": [
   {
-   "type": "presenter",
-   "data": { "layout": "side", "side": "right" },
+   "type": "endCard",
    "lang": {
     "en": {
-     "title": "Why the pump checks your card first",
+     "kicker": "OH, I GET IT!!",
+     "main": "A full tank of fuel with £1 in the bank?",
+     "small": "Complex things, explained with everyday life",
      "lines": [
-      "Hello, and welcome to Oh, I Get It! Complex things, explained with everyday life.",
-      "You pay at the pump, fill up for forty pounds, and your banking app shows ninety nine pounds.",
-      "Have you been overcharged? No. Let's see why."
-     ],
-     "popups": [
-      "1 | bulb | Complex made simple",
-      "2 | card | Pay at pump",
-      "2 | phone | £99 on hold?",
-      "3 | question | Overcharged?"
+      "Hello, welcome to Oh, I Get It!! Complex things, explained with everyday life."
      ]
     }
    }
   },
   {
    "type": "cards",
-   "data": { "arrows": "yes" },
+   "data": {
+    "arrows": "yes"
+   },
    "lang": {
     "en": {
-     "heading": "How it used to work",
+     "heading": "The £1 Fuel Pump Mystery",
      "items": [
-      "card | £1 check | Is the card real? | 1",
-      "tick | Fill up | Any amount | 2",
-      "pound | Charged later | The full amount | 2",
-      "alert! | The risk | Spending more than you have | 3"
+      "card | A debit card | £1 in the account | 1",
+      "fuel | A full tank | The pump unlocked | 1",
+      "stop | Not any more | And it can mean trouble | 2",
+      "question | So how? | $1 for a $70 tank | 3"
      ],
-     "note": "Source: Which? and YourMoney, 2021.",
+     "note": "",
      "lines": [
-      "Before, many pumps checked your card for just one pound.",
-      "You filled up, and the full amount was taken later.",
-      "That one pound only showed the card was real. It didn't show you could pay for a full tank."
+      "Today's topic: why a debit card with just one dollar, or one pound, in the account used to unlock a full tank at a self-service fuel pump.",
+      "Before we start, this is how payment networks used to work. It doesn't work anymore, and trying to spend money you don't have can still land you in serious trouble.",
+      "So how did a one dollar balance ever buy a seventy dollar tank of fuel?"
      ]
     }
    }
   },
   {
    "type": "cards",
-   "data": { "arrows": "yes" },
+   "data": {
+    "arrows": "yes"
+   },
    "lang": {
     "en": {
-     "heading": "What changed",
+     "heading": "Why Pumps Are Different",
      "items": [
-      "network | Card companies | New rules | 1",
-      "lock | Hold about £99 | About a full tank | 2",
-      "scales | Pump limit | Only what you can pay | 3"
+      "shop | A normal shop | Fixed total, / say $15.40 | 1",
+      "receipt | Exact amount | Asked from your bank | 1",
+      "scooter | $5 for a scooter? | | 2",
+      "car | $80 for a truck? | The pump can't know | 2"
      ],
-     "note": "Rolled out around 2021 to 2022. Amounts vary by shop and card.",
+     "note": "",
      "lines": [
-      "Visa and Mastercard changed their rules.",
-      "Now the pump reserves about a full tank's worth first, often around ninety nine pounds.",
-      "If you have less, the pump only lets you take as much fuel as you can pay for."
+      "In a normal store, the cashier scans your items, sees a fixed total, say fifteen dollars forty, and asks your bank for that exact amount.",
+      "A self-service pump has a problem: before you lift the nozzle, it doesn't know whether you're buying five dollars of fuel for a scooter or eighty dollars for a truck."
+     ]
+    }
+   }
+  },
+  {
+   "type": "cards",
+   "data": {
+    "arrows": "yes"
+   },
+   "lang": {
+    "en": {
+     "heading": "The Hotel Analogy",
+     "items": [
+      "hotel | Hotel check-in | Room service? / Not known yet | 1",
+      "card | Card swiped | Up front | 2",
+      "shield | Just a check | Is it real and active? | 2"
+     ],
+     "note": "",
+     "lines": [
+      "Think of it like checking into a hotel.",
+      "The front desk doesn't know yet if you'll use room service, so they swipe your card up front just to check that it's real and active."
+     ]
+    }
+   }
+  },
+  {
+   "type": "cards",
+   "data": {
+    "arrows": "yes"
+   },
+   "lang": {
+    "en": {
+     "heading": "The $1 / £1 Status Check",
+     "items": [
+      "globe | $1 or £1 check | US and UK | 1",
+      "card | Is the card active? | Not: can you pay? | 2",
+      "tick | Pump unlocks | Up to about $100 | 3",
+      "receipt | Real bill | Comes later | 4"
+     ],
+     "note": "Sources: Visa (US), Which? and Asda (UK).",
+     "lines": [
+      "For years, card networks solved this in the US and the UK with a tiny pre-authorisation status check, usually just one dollar or one pound.",
+      "It wasn't designed to check if you could afford a full tank. It only checked whether the card was real and active.",
+      "So if you had one dollar and five cents in your account, your bank could say yes, and the pump unlocked up to its limit, about one hundred dollars in the US at the time.",
+      "Only after you hung up the nozzle did the real bill arrive."
+     ]
+    }
+   }
+  },
+  {
+   "type": "cards",
+   "data": {
+    "arrows": "yes"
+   },
+   "lang": {
+    "en": {
+     "heading": "Two Headaches",
+     "items": [
+      "bank | Everyday customers | Spent more than / they had, by mistake | 1",
+      "alert | Fraudsters | Stolen or copied cards / at the pump | 1"
+     ],
+     "note": "No single figure has been published for the $1 balance trick.",
+     "lines": [
+      "That gap created headaches. Everyday customers could spend more than they had by mistake, and fraudsters used stolen or copied cards at pumps.",
+      "Card companies never published one single figure just for the one dollar balance trick."
+     ]
+    }
+   }
+  },
+  {
+   "type": "endCard",
+   "lang": {
+    "en": {
+     "kicker": "US FUEL INDUSTRY CARD FRAUD, 2020 ESTIMATE",
+     "main": "$451 million",
+     "small": "Estimate by the industry group Conexxus (Bloomberg, Jan 2020). Chip vs magnetic stripe: Visa.",
+     "lines": [
+      "In the US, one industry group estimated that fuel stations would face around four hundred and fifty one million dollars of card fraud in 2020, before chip readers came to most pumps.",
+      "Visa says chip cards cut counterfeit card fraud by more than eighty percent compared with magnetic stripe cards."
+     ]
+    }
+   }
+  },
+  {
+   "type": "cards",
+   "data": {
+    "arrows": "yes"
+   },
+   "lang": {
+    "en": {
+     "heading": "How Card Networks Closed the Loophole",
+     "items": [
+      "lock | Bigger holds | About $175 in the US, / about £100 in the UK | 1",
+      "stop | Partial approvals | The pump stops at what / your bank approves | 1"
+     ],
+     "note": "Sources: Visa, NACS (2022), Which? (2021). Amounts vary by shop and card.",
+     "lines": [
+      "To close the loophole, the card networks replaced the tiny check with bigger holds, about one hundred and seventy five dollars in the US and about one hundred pounds in the UK, and the pump can stop at the amount your bank approves."
      ]
     }
    }
@@ -73,26 +174,22 @@
    "data": {},
    "lang": {
     "en": {
-     "heading": "It's a hold, not a charge",
+     "heading": "The Takeaway",
      "items": [
-      "lock | Money on hold | Not taken | 1",
-      "pound | You pay | Only what you used | 2",
-      "bank | The rest | Released by your bank | 3",
-      "shop | No hold | Pay in the kiosk | 4"
+      "lock | Real balance checks | Closed the door | 1"
      ],
-     "note": "The check doesn't count your arranged overdraft (Which?).",
+     "note": "",
      "lines": [
-      "The ninety nine pounds isn't taken. It's put on hold, like a deposit.",
-      "You only pay for the fuel you used.",
-      "Your bank releases the rest, usually quickly, but sometimes it takes longer.",
-      "If money is tight, pay in the kiosk instead, and there's no hold."
+      "So the old pump trick wasn't magic. It was just a machine checking if a card was awake before it knew the final bill, until real balance checks closed the door."
      ]
     }
    }
   },
   {
    "type": "outro",
-   "data": { "cam": "side-right" },
+   "data": {
+    "cam": "side-right"
+   },
    "lang": {
     "en": {
      "heading": "Want complex things in simple language?",
@@ -100,19 +197,29 @@
      "shareLabel": "Share",
      "subLabel": "Subscribe",
      "subbedLabel": "Subscribed",
-     "small": "Education only. Facts from Which?, YourMoney and Asda, checked November 2026.",
+     "small": "Education only. Facts from Visa, Which?, Asda, NACS and Bloomberg, checked November 2026.",
      "lines": [
-      "So the ninety nine pounds is a hold, not a charge.",
-      "Has a pump hold ever caught you out? Comment below.",
-      "If you want to know the complex things in simple language, please like, share, and hit the bell button to subscribe."
+      "Have you ever noticed a temporary hold, like one hundred and seventy five dollars or one hundred pounds, on your banking app after filling up?",
+      "Let me know in the comments.",
+      "And if you enjoy complex things explained in simple language, hit like and subscribe to Oh, I Get It!!"
      ],
-     "head1": "A hold, not a charge",
-     "head2": "Caught out by a pump hold? Comment below"
+     "head1": "Spotted a pump hold on your app?",
+     "head2": "Tell me in the comments"
     }
    }
   }
  ],
  "shorts": [
-  { "title": { "en": "Why the petrol pump holds £99" }, "scenes": [0, 2, 3] }
+  {
+   "title": {
+    "en": "How £1 used to unlock a full tank"
+   },
+   "scenes": [
+    2,
+    3,
+    4,
+    5
+   ]
+  }
  ]
 }
