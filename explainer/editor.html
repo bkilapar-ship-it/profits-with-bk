@@ -93,6 +93,19 @@ canvas.camv{object-fit:contain}
       </details>
     </div>
     <div class="box" data-tab="edit" id="lenSum"></div>
+    <details class="box" data-tab="edit" id="aiBox"><summary><b>✨ Write the scenes with your AI</b> <span class="muted">(ChatGPT, Claude, Gemini...)</span></summary>
+      <p class="muted" style="margin:6px 0">1) Tap Copy for AI. 2) Paste it into your AI app and send. 3) Copy its answer, paste it below and tap Make scenes. Nothing is sent from this page, and no key is needed. Check every scene before you record: the AI is told not to add facts, prices or hype, but it can slip.</p>
+      <div class="fld"><label for="aiText">Your script <span class="pill" id="aiLang"></span></label><textarea id="aiText" rows="5" placeholder="Type or paste your script. Leave an empty line between parts. Leave this empty to use the words already in the scenes."></textarea></div>
+      <div class="row"><button class="pri" id="aiCopy">📋 Copy for AI</button><button class="sm" id="aiShare" style="display:none">Share to AI app</button></div>
+      <textarea id="aiPrompt" rows="4" readonly style="display:none;margin-top:8px" aria-label="Text to copy into your AI app"></textarea>
+      <div class="fld" style="margin-top:10px"><label for="aiAns">The AI's answer</label><textarea id="aiAns" rows="5" placeholder="Paste the whole answer here."></textarea></div>
+      <div class="row"><button class="pri" id="aiGo">Make scenes from the answer</button><button class="sm" id="aiPaste">Paste</button><button class="sm" id="aiClear">Clear</button><button class="sm" id="aiUndo" style="display:none">Undo AI scenes</button></div>
+      <details style="margin-top:10px"><summary class="muted" style="cursor:pointer">Change it: ask your AI to change the scenes you have now</summary>
+        <div class="fld" style="margin-top:6px"><label for="aiChange">What should change?</label><input id="aiChange" placeholder="For example: shorter lines, or split scene 3 into two"></div>
+        <button class="sm" id="aiRefine">📋 Copy change request</button>
+      </details>
+      <div id="aiMsg" class="msg"></div>
+    </details>
     <div id="scenes" data-tab="edit"></div>
     <div class="box row" data-tab="edit">
       <select id="addType" class="grow" style="width:auto"></select>
@@ -205,6 +218,7 @@ canvas.camv{object-fit:contain}
 <script src="engine.js?v=0046"></script>
 <script src="vendor/mp4-muxer.js"></script>
 <script src="cutout.js?v=0046"></script>
+<script src="aibridge.js?v=0046"></script>
 <script>
 (() => {
 'use strict';
@@ -274,7 +288,7 @@ async function deleteEpisode(id) {
     const files = new Set(); ((src && src.scenes) || []).forEach(s => Object.values(s.lang || {}).forEach(L => { if (L && L.take && L.take.file) { files.add(L.take.file); files.add(L.take.file + '.aud'); } }));
     for (const f of files) { try { await DB.del(f); } catch (e) {} delete blobs[f]; }
   } catch (e) {}
-  store.set('ex.draft.' + id, null); try { localStorage.removeItem('ex.timing.' + id); } catch (x) {}
+  store.set('ex.draft.' + id, null); try { localStorage.removeItem('ex.timing.' + id); localStorage.removeItem('ex.aiundo.' + id); localStorage.removeItem('ex.aians.' + id); } catch (x) {}
   let note = '';
   if (hasGH) {
     try {
@@ -314,6 +328,7 @@ function blankEpisode(id, tpl) {
 function renderAll() { renderEpList(); renderShortList(); renderLangTabs(); renderLangSettings(); renderScenes(); renderChannel(); remount(); try { thRefresh(); } catch (e) {} }
 function renderLangTabs() {
   const L = ep.languages; $('mkLang').textContent = (L[lang] || {}).name || lang;
+  $('aiLang').textContent = (L[lang] || {}).name || lang; $('aiUndo').style.display = store.get('ex.aiundo.' + ep.id, null) ? '' : 'none';
   $('langTabs').innerHTML = Object.keys(L).map(k => `<button class="tab${k === lang ? ' on' : ''}" data-l="${k}">${L[k].name || k}</button>`).join('') + `<button class="tab" id="addLang">+ Add language</button>`;
   $('langTabs').querySelectorAll('[data-l]').forEach(b => b.onclick = () => { lang = b.dataset.l; renderAll(); });
   $('addLang').onclick = addLanguage;
@@ -504,6 +519,65 @@ $('delLang').onclick = () => {
   lang = Object.keys(ep.languages)[0]; changed(); renderAll();
 };
 $('addType').innerHTML = Object.entries(E.SCENES).map(([k, T]) => `<option value="${k}">${esc(T.label)}</option>`).join('');
+// ---------- "Copy for AI": your own AI writes the scenes (aibridge.js, ported from OneTake Studio) ----------
+const aiMsg = (s, cls) => { const m = $('aiMsg'); m.textContent = s || ''; m.className = 'msg ' + (cls || ''); };
+const aiLines = s => (((s.lang || {})[lang] || {}).lines || []).filter(x => String(x).trim());
+function aiScript() { const t = $('aiText').value.trim(); if (t) return t; return ep.scenes.map(s => aiLines(s).join('\n')).filter(Boolean).join('\n\n'); }
+/** Copies text, or shows it selected for copying by hand when the phone does not allow it. */
+async function aiCopyOut(text, done) {
+  let ok = false; try { await navigator.clipboard.writeText(text); ok = true; } catch (e) { /* older phones: copy by hand below */ }
+  const box = $('aiPrompt'); box.value = text;
+  if (ok) { box.style.display = 'none'; aiMsg(done, 'good'); return; }
+  box.style.display = ''; box.focus(); box.select(); try { ok = document.execCommand('copy'); } catch (e) {}
+  aiMsg(ok ? done : 'Your phone did not allow copying. The text is selected in the box: tap Copy, then paste it into your AI app.', ok ? 'good' : '');
+}
+const aiReady = () => { if (window.AIBridge) return true; aiMsg('This part did not load. Reload the page and try again.', 'bad'); return false; };
+$('aiCopy').onclick = () => { if (!aiReady()) return; const sc = aiScript(); if (!sc) { aiMsg('Type your script in the box first.', 'bad'); $('aiText').focus(); return; }
+  aiCopyOut(AIBridge.prompt(E, sc), 'Copied. Paste it into your AI app (ChatGPT, Claude, Gemini...), send it, then paste its answer in the box below.'); };
+if (navigator.share) { $('aiShare').style.display = ''; $('aiShare').onclick = () => { if (!aiReady()) return; const sc = aiScript(); if (!sc) return aiMsg('Type your script in the box first.', 'bad'); navigator.share({ text: AIBridge.prompt(E, sc) }).catch(() => {}); }; }
+$('aiRefine').onclick = () => { if (!aiReady()) return; const c = $('aiChange').value.trim(); if (!c) { aiMsg('Type what should change first.', 'bad'); $('aiChange').focus(); return; }
+  aiCopyOut(AIBridge.refine(E, ep, lang, c), 'Copied. Paste it into your AI app, send it, then paste its answer in the box above and tap Make scenes.'); };
+// the answer is kept on this device, so a refresh or a slow paste never loses it
+const aiAnsKey = () => 'ex.aians.' + (ep && ep.id);
+const aiAnsSet = v => { $('aiAns').value = v; try { localStorage.setItem(aiAnsKey(), v.slice(0, 200000)); } catch (e) {} };
+$('aiAns').addEventListener('input', () => { try { localStorage.setItem(aiAnsKey(), $('aiAns').value.slice(0, 200000)); } catch (e) {} });
+$('aiBox').addEventListener('toggle', () => { if ($('aiBox').open && !$('aiAns').value) { try { $('aiAns').value = localStorage.getItem(aiAnsKey()) || ''; } catch (e) {} } });
+$('aiClear').onclick = () => { aiAnsSet(''); $('aiAns').focus(); aiMsg('Cleared. Paste the new answer in the box.', ''); };
+$('aiPaste').onclick = async () => { let t = ''; try { t = await navigator.clipboard.readText(); } catch (e) {}
+  if (t && t.trim()) { aiAnsSet(t); aiMsg('Pasted. Tap Make scenes from the answer.', 'good'); }
+  else { $('aiAns').focus(); aiMsg('Your phone did not allow reading the clipboard. Press and hold in the box, then tap Paste.', ''); } };
+/** Replaces the scenes with the AI's, for the language open now. Keeps recordings, camera and other languages for scenes whose words did not change. */
+function aiApply(plan) {
+  const langs = Object.keys(ep.languages), old = ep.scenes, used = new Set(), map = {}, clone = o => JSON.parse(JSON.stringify(o));
+  const keyOf = s => aiLines(s).join('\n').trim().toLowerCase(); let kept = 0, fresh = 0;
+  const scenes = plan.map((p, ni) => {
+    const want = p.lines.join('\n').trim().toLowerCase(), oi = old.findIndex((o, i) => !used.has(i) && keyOf(o) === want);
+    let s;
+    if (oi >= 0) { used.add(oi); map[oi] = ni; const o = clone(old[oi]); kept++;
+      if (o.type === p.type) s = o;
+      else { s = E.newScene(p.type, langs); if ((o.data || {}).cam && !E.SCENES[p.type].camera) s.data.cam = o.data.cam; if (o.duration != null) s.duration = o.duration;
+        langs.forEach(l => { const L = (o.lang || {})[l]; if (!L) return; if (L.lines) s.lang[l].lines = L.lines.slice(); if (L.take) s.lang[l].take = L.take; }); } }
+    else { s = E.newScene(p.type, langs); fresh++; langs.forEach(l => { if (l !== lang) Object.assign(s.lang[l], clone(p.lang), { lines: p.lines.slice() }); }); }
+    s.data = Object.assign(s.data || {}, p.data); s.lang = s.lang || {}; s.lang[lang] = Object.assign(s.lang[lang] || {}, p.lang, { lines: p.lines.slice() });
+    return s;
+  });
+  store.set('ex.aiundo.' + ep.id, { scenes: old, shorts: ep.shorts || null });
+  if (Array.isArray(ep.shorts)) ep.shorts = ep.shorts.map(x => Object.assign({}, x, { scenes: (x.scenes || []).filter(i => map[i] != null).map(i => map[i]) })).filter(x => x.scenes.length);
+  ep.scenes = scenes; openScene = 0; tNow = 0;
+  return { kept, fresh, others: langs.filter(l => l !== lang) };
+}
+$('aiGo').onclick = () => {
+  if (!aiReady()) return;
+  let r; try { r = AIBridge.read($('aiAns').value, E); } catch (e) { aiMsg(e.message, 'bad'); $('aiAns').focus(); return; }
+  const takes = ep.scenes.some(s => Object.values(s.lang || {}).some(L => L && L.take));
+  if (!confirm(`Replace the ${ep.scenes.length} scenes in this episode with the AI's ${r.plan.length} scenes?${takes ? '\n\nRecordings are kept for scenes whose words did not change.' : ''}\n\nYou can undo this, and nothing is saved to GitHub until you tap Save.`)) return;
+  const o = aiApply(r.plan); changed(); renderAll(); seekScene(0);
+  const other = o.fresh && o.others.length ? ` ${o.others.map(l => ep.languages[l].name || l).join(', ')}: ${o.fresh} new scene${o.fresh === 1 ? ' has' : 's have'} a copy of these words, so translate them.` : '';
+  aiMsg(`Made ${ep.scenes.length} scenes${o.kept ? ` (${o.kept} kept their recording and settings)` : ''}. Tap ▶ Play to watch and check every scene.${other}${r.notes.length ? ' Adjusted: ' + r.notes.slice(0, 3).join(' ') + (r.notes.length > 3 ? ` (and ${r.notes.length - 3} more)` : '') : ''}`, 'good');
+};
+$('aiUndo').onclick = () => { const u = store.get('ex.aiundo.' + ep.id, null); if (!u || !Array.isArray(u.scenes)) return aiMsg('There is nothing to undo.', '');
+  if (!confirm('Go back to the scenes you had before the AI scenes?')) return;
+  ep.scenes = u.scenes; if (u.shorts) ep.shorts = u.shorts; else delete ep.shorts; store.set('ex.aiundo.' + ep.id, null); openScene = 0; tNow = 0; changed(); renderAll(); seekScene(0); aiMsg('Back to your earlier scenes.', 'good'); };
 $('addScene').onclick = () => {
   const s = E.newScene($('addType').value, Object.keys(ep.languages));
   const pos = $('addAt').value, at = pos === 'top' ? 0 : pos === 'end' ? ep.scenes.length : (ep.scenes.length && ep.scenes[ep.scenes.length - 1].type === 'endCard' ? ep.scenes.length - 1 : ep.scenes.length);
