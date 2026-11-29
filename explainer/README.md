@@ -93,6 +93,8 @@ EXPERIMENTAL and OFF by default (it made well-timed scenes worse). Tapping "Matc
 ## Custom Shorts (own script, own recording)
 `episodes/short-robot-shopping.json` and `short-cheapest-total.json` are one-scene episodes written for Shorts. Record the scene, set the line times, then Video tab, Shorts, tick scene 1. New presenter stories (data.story): `agentshop` (you say what you need, the agent visits both shops, totals, limit, winner, question) and `compare` (two price boards, totals, winner, agent). `storyFrom` is the line where the story starts (it uses that line plus the next four).
 
+Robot shopping Short script (29 Nov 2026): line 2 is now "That's called an agentic payment." (popup 2 label "Agentic payment") and line 6 adds that item prices differ and the agent buys from Shop B if the total is within budget. Still 7 lines, so the agentshop story (storyFrom 3) is unchanged. Line 6 is long: on a Short it fills the caption area (about 6 caption rows) for the whole line.
+
 ## Instagram Reels
 Configuration > Instagram connection (account ID, token, token type, API version; stored only on the device). Video tab: "Post Reel to Instagram" under the YouTube card. Flow: the video is committed to a spare `ig-media` branch of the repo via the GitHub connection, Instagram is asked to fetch it (`video_url`), the container is polled until FINISHED, published, and the temporary file is deleted. Needs a Professional Instagram account. Unverified on a real account: browser CORS to graph.instagram.com/graph.facebook.com, and whether Instagram accepts the raw.githubusercontent.com content type (application/octet-stream).
 
