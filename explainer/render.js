@@ -17,7 +17,7 @@
 const fs = require('fs'), path = require('path'), http = require('http'), { spawn } = require('child_process');
 const os = require('os'), { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
-require('./engine.js'); const Explainer = globalThis.Explainer;
+require('./icons.js'); require('./engine.js'); const Explainer = globalThis.Explainer;
 
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i > -1 && args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : d; };

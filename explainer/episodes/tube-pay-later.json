@@ -4,12 +4,20 @@
   "en": "How does the Tube charge you after you've travelled?"
  },
  "languages": {
-  "en": { "name": "English", "currency": "£", "locale": "en-GB", "decimals": 2 }
+  "en": {
+   "name": "English",
+   "currency": "£",
+   "locale": "en-GB",
+   "decimals": 2
+  }
  },
  "scenes": [
   {
    "type": "presenter",
-   "data": { "layout": "side", "side": "right" },
+   "data": {
+    "layout": "side",
+    "side": "right"
+   },
    "lang": {
     "en": {
      "title": "Tap in, travel now, pay later",
@@ -30,48 +38,65 @@
    }
   },
   {
-   "type": "cards",
-   "data": { "arrows": "yes" },
+   "type": "act",
+   "data": {
+    "backdrop": "station",
+    "sky": "day",
+    "weather": "",
+    "view": "auto"
+   },
    "lang": {
     "en": {
      "heading": "Step 1: The fare isn't known yet",
-     "items": [
-      "card | Tap in | Your journey starts | 1",
-      "question | Where will you get off? | Not known yet | 2",
-      "list | How many trips today? | There is a daily cap | 3"
+     "cast": [
+      "Sam: man"
      ],
-     "note": "Source: TfL contactless conditions of use.",
      "lines": [
       "Step one: when you tap in, TfL doesn't know your fare yet.",
       "It depends on where you get off.",
       "And on how many journeys you make that day, because there's a daily cap."
+     ],
+     "acts": [
+      "Sam walks to the train, pop up: card, tick",
+      "Sam looks confused, pop up: question",
+      "pop up: list, clock"
      ]
     }
    }
   },
   {
-   "type": "cards",
-   "data": { "arrows": "yes" },
+   "type": "act",
+   "data": {
+    "backdrop": "cafe",
+    "sky": "day",
+    "weather": "",
+    "view": "auto"
+   },
    "lang": {
     "en": {
      "heading": "Step 2: One bill for the whole day",
-     "items": [
-      "list | Your day's journeys | Added up | 1",
-      "pound | One charge | After your day's travel | 3",
-      "bank | Your bank | Pays TfL | 3"
+     "cast": [
+      "Sam: man",
+      "Raj: barista"
      ],
-     "note": "Banks say it usually shows within three days of travel.",
      "lines": [
       "Step two: it's like a tab at your local café.",
       "TfL adds up all your journeys for the day.",
       "Then it charges your card once, after your day of travel."
+     ],
+     "acts": [
+      "Sam comes in and walks to Raj, pop up: cup",
+      "Raj points, pop up: list",
+      "Sam pays, pop up: money, tick"
      ]
     }
    }
   },
   {
    "type": "cards",
-   "data": { "arrows": "yes" },
+   "data": {
+    "arrows": "yes"
+   },
    "lang": {
     "en": {
      "heading": "Step 3: If the payment fails",
@@ -112,7 +137,9 @@
   },
   {
    "type": "outro",
-   "data": { "cam": "side-right" },
+   "data": {
+    "cam": "side-right"
+   },
    "lang": {
     "en": {
      "heading": "Want complex things in simple language?",
@@ -133,7 +160,24 @@
   }
  ],
  "shorts": [
-  { "title": { "en": "The Tube gate opens before you've paid" }, "scenes": [0, 1, 2] },
-  { "title": { "en": "What if your Tube payment fails?" }, "scenes": [3, 4] }
+  {
+   "title": {
+    "en": "The Tube gate opens before you've paid"
+   },
+   "scenes": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "title": {
+    "en": "What if your Tube payment fails?"
+   },
+   "scenes": [
+    3,
+    4
+   ]
+  }
  ]
 }
