@@ -114,3 +114,9 @@ Episodes with `"sfx": true` (both Shorts) get small synthesized effects in the f
 
 ## Voice styles (pitch change)
 Under a scene's recording: **Voice in the finished video** = My own voice / Higher, lighter (+4 semitones) / Much higher, child-like (+8) / Deeper (−3). It changes only the pitch of your recording when the video is made (speed and timing stay the same), per scene and per language. It is not heard in the live preview. It is an effect on your own voice, not a different person or a text-to-speech voice.
+
+## Write the scenes with your AI (29 Nov 2026)
+Scenes tab, **✨ Write the scenes with your AI**: type a script (or leave it empty to use the words already in the scenes), tap **Copy for AI**, paste it into ChatGPT, Claude or Gemini, then paste the answer back and tap **Make scenes from the answer**. **Change it** sends the current scenes with your instruction. No server and no key; nothing is sent from the page. The answer is kept on the device (`ex.aians.<id>`), and **Undo AI scenes** brings back the scenes from before (`ex.aiundo.<id>`). Nothing goes to GitHub until Save.
+- Works on the language open now. A scene whose words did not change keeps its recording, camera and other languages. New scenes get a copy of the words in the other languages, to translate. Suggested Shorts follow their scenes; ones whose scenes are gone are dropped.
+- The AI is told to keep your words and add no facts, prices, predictions or hype. Check every scene anyway.
+- Code: `explainer/aibridge.js`, ported from OneTake Studio's `aibridge.js` (separate repo). Same: `extract()` (reads messy answers: code fences, extra words, smart quotes, trailing commas). Different: scene types and fields come from this engine's `SCENES`, pictures from `Explainer.CARD_ICONS` (unknown ones become the nearest picture or "question", with a note). A fix to `extract()` in one copy should go into the other.
