@@ -13,6 +13,7 @@ header h1{font-size:17px;margin:0 8px 0 0;display:flex;align-items:center;gap:8p
 select,input,textarea,button{font:inherit;color:inherit}
 select,input,textarea{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 9px;width:100%}
 textarea{min-height:64px;resize:vertical}
+.tts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;font-size:14px}.tts select{width:auto;max-width:52vw;font-size:14px;padding:5px 6px;min-height:36px}#ttsNote{font-size:12px;flex-basis:100%}
 textarea.lines{min-height:150px;font-size:17px;line-height:1.5;padding:10px 12px}
 .sum{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}.sum .seg{border-radius:8px;padding:5px 9px;font-size:13px;background:var(--bg);border:1px solid var(--line)}.sum .seg.i{border-color:#2a9d8f}.sum .seg.m{border-color:#ffd166}.sum .seg.e{border-color:#7d8aa0}.warn{color:#ffb347}
 button{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}
@@ -145,12 +146,21 @@ canvas.camv{object-fit:contain}
         <input id="scrub" type="range" min="0" max="1000" value="0" class="grow" style="width:auto">
         <span id="time" class="pill">0.0 / 0.0s</span>
       </div>
+      <div id="ttsRow" class="tts" style="display:none"><button id="ttsOn" class="sm" aria-pressed="true" aria-label="Computer voice on or off" title="Computer voice on or off">🔊</button>
+        <select id="ttsStyle" aria-label="Voice type"><option value="">All voices</option><option value="male">Male</option><option value="female">Female</option><option value="jrmale">Junior male</option><option value="jrfemale">Junior female</option></select><select id="ttsVoice" aria-label="Which computer voice"></select><select id="ttsRate" aria-label="How fast it speaks"><option value="0.85">0.85×</option><option value="1">1×</option><option value="1.15">1.15×</option></select>
+        <span class="muted" id="ttsNote"></span></div>
       <div class="row" style="margin-top:8px"><span class="muted grow" id="sceneAt"></span><button id="copyScript" class="sm">Copy script (this language)</button></div>
       <div id="msg" class="msg"></div>
     </div>
     <div class="box" id="makeBox" data-tab="video">
       <b>Make the final video</b> <span class="pill" id="mkLang"></span>
       <p class="muted" style="margin:4px 0 8px">Makes the finished video right here on your phone: the animation, your voice and your camera. No GitHub and no waiting for a build. Keep this page open and the screen on until it is done (a minute of video takes a few minutes). Then save it, share it, or upload it.</p>
+      <div class="row" style="gap:8px;align-items:flex-end;flex-wrap:wrap;margin-bottom:10px">
+        <div class="fld" style="margin:0"><label for="muMood">🎵 Music (made on this phone, free to use)</label><select id="muMood" style="width:auto"></select></div>
+        <div class="fld" style="margin:0"><label for="muVol">Music volume</label><input id="muVol" type="range" min="0.1" max="1" step="0.05" value="0.6" style="width:120px"></div>
+        <label style="display:flex;gap:6px;align-items:center;font-size:14px;width:auto"><input type="checkbox" id="muWhoosh" style="width:auto;flex:none;margin:0"> Soft whoosh between scenes</label>
+      </div>
+      <p class="muted" style="margin:-4px 0 10px;font-size:13px">The music goes quieter while you speak. It is in ▶ Play, the video made on this device and Shorts (not in "Use the GitHub build instead").</p>
       <button class="pri" id="mkGo">🎬 Make video on this device</button>
       <button class="sm" id="mkGo2" style="margin-left:6px" title="The older method: needs Save to GitHub and a finished build">Use the GitHub build instead</button>
       <p class="muted" id="ytHint" style="margin:6px 0">Uploading to YouTube needs a one-time Google setup in the <b>⚙️ Configuration</b> tab.</p>
@@ -220,6 +230,7 @@ canvas.camv{object-fit:contain}
 <script src="vendor/mp4-muxer.js"></script>
 <script src="cutout.js?v=0046"></script>
 <script src="aibridge.js?v=0046"></script>
+<script src="music.js?v=0046"></script>
 <script>
 (() => {
 'use strict';
@@ -326,7 +337,7 @@ function blankEpisode(id, tpl) {
 }
 
 // ---------- UI ----------
-function renderAll() { renderEpList(); renderShortList(); renderLangTabs(); renderLangSettings(); renderScenes(); renderChannel(); remount(); try { thRefresh(); } catch (e) {} }
+function renderAll() { try { musicUI(); ttsUI(); } catch (e) {} renderEpList(); renderShortList(); renderLangTabs(); renderLangSettings(); renderScenes(); renderChannel(); remount(); try { thRefresh(); } catch (e) {} }
 function renderLangTabs() {
   const L = ep.languages; $('mkLang').textContent = (L[lang] || {}).name || lang;
   $('aiLang').textContent = (L[lang] || {}).name || lang; $('aiUndo').style.display = store.get('ex.aiundo.' + ep.id, null) ? '' : 'none';
@@ -494,9 +505,101 @@ function loop(ts) { if (!playing) return; tNow = (ts - t0) / 1000;
     if (cur && !cur.paused && !cur.seeking && cur.readyState >= 2 && cur.currentTime >= o.take.in + .05 && cur.currentTime < o.take.out) {
       const tm = o.start + E.LEAD + (cur.currentTime - o.take.in); if (Math.abs(tm - tNow) < 4) { tNow = tm; t0 = ts - tNow * 1000; }
     }
-  } if (tNow >= app.duration) { tNow = app.duration; stop(); } draw(); raf = requestAnimationFrame(loop); }
-function play() { unlockMedia(); if (tNow >= app.duration - .05) tNow = 0; playing = true; t0 = performance.now() - tNow * 1000; $('play').textContent = '❚❚ Pause'; raf = requestAnimationFrame(loop); }
-function stop() { playing = false; cancelAnimationFrame(raf); $('play').textContent = '▶ Play'; syncMedia(null); }
+  } if (ttsActive()) ttsTick(ts); if (tNow >= app.duration) { tNow = app.duration; stop(); } draw(); raf = requestAnimationFrame(loop); }
+function play() { unlockMedia(); if (tNow >= app.duration - .05) tNow = 0; ttsBegin(); playing = true; t0 = performance.now() - tNow * 1000; $('play').textContent = '❚❚ Pause'; raf = requestAnimationFrame(loop); musicStart(); }
+function stop() { playing = false; cancelAnimationFrame(raf); $('play').textContent = '▶ Play'; syncMedia(null); musicStop(); ttsEnd(); }
+// ---- computer voice in the preview: the phone's own voice reads each line that has no recording of yours.
+// Nothing is recorded or sent. A line that takes longer to say than its slot holds the animation until it is said.
+const TTS = { ok: typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined', cur: -1, gen: 0, talking: false, since: 0, max: 0 };
+const ttsPrefs = () => { let p = {}; try { p = JSON.parse(localStorage.getItem('ex.tts') || '{}') || {}; } catch (e) {} return { style: ['male', 'female', 'jrmale', 'jrfemale'].includes(p.style) ? p.style : '', on: p.on !== false, voice: (p.voice && typeof p.voice === 'object') ? p.voice : {}, rate: [0.85, 1, 1.15].includes(+p.rate) ? +p.rate : 1 }; };
+const ttsSave = p => { try { localStorage.setItem('ex.tts', JSON.stringify(p)); } catch (e) {} };
+const ttsActive = () => TTS.ok && ttsPrefs().on;
+function ttsLocale() { const L = (ep && ep.languages && ep.languages[lang]) || {}, loc = String(L.locale || ''); return loc.toLowerCase().split('-')[0] === String(lang).toLowerCase() ? loc : String(lang); }
+function ttsVoices() {
+  if (!TTS.ok) return []; let all = []; try { all = speechSynthesis.getVoices() || []; } catch (e) {}
+  const loc = ttsLocale().toLowerCase().replace('_', '-'), base = loc.split('-')[0], tag = v => String(v.lang || '').toLowerCase().replace('_', '-');
+  const score = v => (tag(v) === loc ? 8 : 0) + (base === 'en' && /-gb$/.test(tag(v)) ? 4 : 0) + (v.localService ? 2 : 0) + (/enhanced|premium|natural|neural/i.test(v.name) ? 2 : 0) + (v.default ? 1 : 0) - (/novelty|whisper|bells|bubbles|cellos|zarvox|trinoids|organ|bad news|good news|jester|superstar|wobble|boing|albert|hysterical|deranged|pipe/i.test(v.name) ? 20 : 0);
+  return all.filter(v => tag(v).split('-')[0] === base).sort((a, b) => score(b) - score(a));
+}
+const TTS_F = /female|woman|samantha|kate\b|serena|martha|stephanie|karen|moira|fiona|tessa|victoria|allison|\bava\b|susan|zira|hazel|catherine|nicky|joanna|amy|emma|sonia|libby|salli|kendra|kimberly|ivy|ellen|veena|lekha|sara|laura|anna|lucia|paulina|monica|alice|amelie|marie/i, TTS_M = /\bmale\b|daniel|oliver|arthur|alex\b|fred\b|tom\b|aaron|ryan|george|brian|russell|david|mark\b|james|joey|matthew|justin|guy\b|thomas|rishi|diego|jorge|luca|paul\b/i;
+const ttsGender = v => TTS_F.test(v.name) ? 'f' : TTS_M.test(v.name) ? 'm' : '';
+/** Voices that fit the chosen style (male, female, junior male, junior female). With none on this phone, all voices are offered and the pitch is moved instead. */
+function ttsStyled() { const all = ttsVoices(), st = ttsPrefs().style; if (!st) return { list: all, exact: true }; const want = /male$/.test(st) && !/female$/.test(st) ? 'm' : 'f', pick = all.filter(v => ttsGender(v) === want); return pick.length ? { list: pick, exact: true } : { list: all, exact: false }; }
+function ttsPitch() { const st = ttsPrefs().style; if (!st) return 1; const ex = ttsStyled().exact; return st === 'jrfemale' ? 1.65 : st === 'jrmale' ? 1.45 : ex ? 1 : st === 'female' ? 1.3 : .8; }
+const ttsAllVoices = () => { try { return (TTS.ok && speechSynthesis.getVoices()) || []; } catch (e) { return []; } };
+const ttsCan = () => !ttsAllVoices().length || ttsVoices().length > 0; // no list yet (some phones load it late): let the phone choose; a list with no voice for this language: stay quiet
+function ttsVoice() { const p = ttsPrefs(), vs = ttsStyled().list; return vs.find(v => v.voiceURI === p.voice[lang]) || vs[0] || null; }
+function ttsDuck(on) { try { if (MU.duckG && MU.ctx) MU.duckG.gain.setTargetAtTime(on ? .3 : 1, MU.ctx.currentTime, .12); } catch (e) {} }
+/* Long lines are said in short pieces: some phones stop a long sentence part-way, or never start it */
+function ttsChunks(t) { t = String(t).replace(/\s+/g, ' ').replace(/[—–]/g, ', ').trim(); const out = []; (t.match(/[^.!?;:]+[.!?;:]*\s*/g) || [t]).forEach(p => { p = p.trim(); while (p.length > 160) { let k = p.lastIndexOf(', ', 160); if (k < 60) k = p.lastIndexOf(' ', 160); if (k < 20) k = 160; out.push(p.slice(0, k + 1).trim()); p = p.slice(k + 1).trim(); } if (p) out.push(p); }); const o2 = out.map(x => x.replace(/^[,;:\s]+/, '')).filter(x => /[\p{L}\p{N}]/u.test(x)); return o2.length ? o2 : [t]; }
+function ttsSay(text) {
+  const g = ++TTS.gen, v = ttsVoice(), parts = ttsChunks(text), rate = /^jr/.test(ttsPrefs().style) ? Math.min(1.3, ttsPrefs().rate * 1.08) : ttsPrefs().rate;
+  TTS.talking = true; TTS.since = performance.now(); TTS.max = 2500 + 700 * String(text).split(/\s+/).length / rate; // some phones forget to say "finished": never hold longer than this
+  parts.forEach((part, k) => { const u = new SpeechSynthesisUtterance(part), last = k === parts.length - 1;
+    if (v) u.voice = v; u.lang = v ? v.lang : ttsLocale(); u.rate = rate; u.pitch = ttsPitch();
+    u.onstart = () => { if (g === TTS.gen) ttsDuck(true); };
+    u.onend = () => { if (g !== TTS.gen || !last) return; TTS.talking = false; ttsDuck(false); };
+    u.onerror = () => { if (g !== TTS.gen) return; TTS.talking = false; ttsDuck(false); };
+    try { speechSynthesis.speak(u); } catch (e) { TTS.talking = false; } });
+}
+/* Safari can drop a line spoken straight after cancel(), so only cancel when something is still being said */
+function ttsHush() { try { if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel(); } catch (e) {} }
+const sceneAtT = t => app && app.timeline.scenes.find(x => t >= x.start && t < x.end);
+function ttsTick(ts) {
+  const tl = app.timeline, c0 = TTS.cur >= 0 ? tl.captions[TTS.cur] : null;
+  if (c0 && TTS.talking && tNow >= c0.end - .05) { // still saying the last line: wait for it
+    let busy = true; try { busy = speechSynthesis.speaking || speechSynthesis.pending; } catch (e) {}
+    if (busy && performance.now() - TTS.since < TTS.max) { tNow = c0.end - .05; t0 = ts - tNow * 1000; return; }
+    TTS.talking = false; ttsDuck(false);
+  }
+  const k = tl.captions.findIndex(c => tNow >= c.start && tNow < c.end); if (k < 0 || k === TTS.cur) return;
+  TTS.cur = k; const o = sceneAtT(tl.captions[k].start); if (!o || o.take || !ttsCan()) return; // your own recording always wins
+  ttsHush(); ttsSay(tl.captions[k].text);
+}
+function ttsBegin() { // called from the tap on Play: phones only allow speech that starts from a tap
+  TTS.cur = -1; if (!ttsActive() || !app) return;
+  const tl = app.timeline, k = tl.captions.findIndex(c => tNow >= c.start - .3 && tNow < c.end), o = k >= 0 && sceneAtT(tl.captions[k].start);
+  ttsHush();
+  if (k >= 0 && o && !o.take && ttsCan()) { tNow = Math.max(tNow, tl.captions[k].start); if (tNow > tl.captions[k].start + .3) tNow = tl.captions[k].start; TTS.cur = k; ttsSay(tl.captions[k].text); } // start the line from its beginning
+  else { try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) {} } // wakes the voice up for later lines
+}
+function ttsEnd() { TTS.gen++; TTS.cur = -1; TTS.talking = false; try { if (TTS.ok) speechSynthesis.cancel(); } catch (e) {} ttsDuck(false); }
+function ttsUI() {
+  const row = $('ttsRow'); if (!row) return; if (!TTS.ok) { row.style.display = 'none'; return; } row.style.display = '';
+  const p = ttsPrefs(), vs = ttsStyled().list, v = ttsVoice(), nm = (ep && ep.languages[lang] && ep.languages[lang].name) || lang;
+  const tb = $('ttsOn'); tb.textContent = p.on ? '🔊' : '🔇'; tb.setAttribute('aria-pressed', String(p.on)); tb.title = p.on ? 'Computer voice is on: tap to turn it off' : 'Computer voice is off: tap to turn it on'; $('ttsVoice').style.display = $('ttsRate').style.display = p.on && vs.length ? '' : 'none'; $('ttsStyle').style.display = p.on && ttsVoices().length ? '' : 'none'; $('ttsStyle').value = p.style; const none = ttsAllVoices().length && !vs.length; $('ttsRate').value = String(p.rate);
+  const sel = $('ttsVoice'), sig = vs.map(x => x.voiceURI).join('|') + lang; if (sel.dataset.sig !== sig) { sel.dataset.sig = sig; sel.innerHTML = vs.slice(0, 40).map(x => `<option value="${esc(x.voiceURI)}">${esc(x.name.replace(/\s*\(.*\)$/, ''))} (${esc(x.lang)})</option>`).join(''); }
+  if (v) sel.value = v.voiceURI;
+  const own = ep ? ep.scenes.filter(s => takeOf(s)).length : 0, n = ep ? ep.scenes.length : 0;
+  $('ttsNote').textContent = !p.on ? 'Computer voice off: tap 🔇 to hear your lines.' : none ? `No computer voice for ${nm} on this phone: captions only.` : `${p.style && !ttsStyled().exact ? 'No ' + (/female$/.test(p.style) ? 'female' : 'male') + ' voice on this phone, so the pitch is changed. ' : ''}Preview only: the video uses your recordings${own < n ? ` (${n - own} of ${n} scenes not recorded)` : ''}.`;
+}
+if (TTS.ok) { try { speechSynthesis.addEventListener ? speechSynthesis.addEventListener('voiceschanged', () => ttsUI()) : (speechSynthesis.onvoiceschanged = () => ttsUI()); } catch (e) {} }
+$('ttsOn') && ($('ttsOn').onclick = () => { const p = ttsPrefs(); p.on = !p.on; ttsSave(p); if (!p.on) ttsEnd(); else if (playing) { stop(); play(); } ttsUI(); });
+$('ttsStyle') && ($('ttsStyle').onchange = () => { const p = ttsPrefs(); p.style = $('ttsStyle').value; ttsSave(p); delete p.voice[lang]; ttsSave(p); ttsUI(); if (playing) { stop(); play(); } });
+$('ttsVoice') && ($('ttsVoice').onchange = () => { const p = ttsPrefs(); p.voice[lang] = $('ttsVoice').value; ttsSave(p); if (playing) { stop(); play(); } });
+$('ttsRate') && ($('ttsRate').onchange = () => { const p = ttsPrefs(); p.rate = +$('ttsRate').value; ttsSave(p); if (playing) { stop(); play(); } });
+// ---- music in the preview: the same music as the video, started where the preview is
+// ---- music in the preview and the video (music.js, ported from OneTake Studio): made on the device, nothing to license
+const MU = { ctx: null, nodes: [], gen: 0 };
+const musicOf = () => Object.assign({ mood: '', vol: .6, whoosh: false }, (ep && ep.music) || {});
+/** Where your recordings speak, in video seconds: the music goes quieter there. */
+const voiceSpans = tl => tl.scenes.filter(o => o.take).map(o => [o.start + E.LEAD, o.start + E.LEAD + (o.take.out - o.take.in)]);
+async function musicStart() {
+  const m = musicOf(); if (!window.Music || !app || (!m.mood && !m.whoosh)) return; const gen = ++MU.gen;
+  try { if (!MU.ctx) { const A = window.AudioContext || window.webkitAudioContext; MU.ctx = new A(); } if (MU.ctx.state === 'suspended') await MU.ctx.resume(); } catch (e) { return; }
+  const ctx = MU.ctx, tl = app.timeline, from = tNow, at = ctx.currentTime + .08;
+  try {
+    if (!MU.duckG) { MU.duckG = ctx.createGain(); MU.duckG.connect(ctx.destination); } MU.duckG.gain.cancelScheduledValues(ctx.currentTime); MU.duckG.gain.setValueAtTime(TTS.talking ? .3 : 1, ctx.currentTime); // the computer voice ducks the music live
+    if (m.mood) { const n = await Music.play(ctx, MU.duckG, m.mood, { from, dur: tl.duration, at: ctx.currentTime + .05, voice: voiceSpans(tl), vol: m.vol }); if (gen !== MU.gen || !playing) { try { n && n.stop(); } catch (e) {} return; } if (n) MU.nodes.push(n); }
+    if (m.whoosh) { const w = Music.whoosh(ctx); tl.scenes.slice(1).forEach(o => { if (o.start - .25 < from) return; const s2 = ctx.createBufferSource(), g = ctx.createGain(); s2.buffer = w; g.gain.value = .35; s2.connect(g); g.connect(ctx.destination); s2.start(at + (o.start - .25 - from)); MU.nodes.push(s2); }); }
+  } catch (e) { console.error(e); }
+}
+function musicStop() { MU.gen++; MU.nodes.splice(0).forEach(n => { try { n.stop(); } catch (e) {} }); }
+function musicUI() {
+  const sel = $('muMood'); if (!sel || !window.Music) return; if (!sel.options.length) sel.innerHTML = Music.MOODS.map(([k, l]) => `<option value="${k}">${esc(l)}</option>`).join('');
+  const m = musicOf(); sel.value = m.mood || ''; $('muVol').value = m.vol; $('muWhoosh').checked = !!m.whoosh; $('muVol').disabled = !m.mood;
+}
+['muMood', 'muVol', 'muWhoosh'].forEach(id => { const n = $(id); if (!n) return; n.oninput = n.onchange = () => { if (!ep) return; ep.music = { mood: $('muMood').value, vol: +$('muVol').value, whoosh: $('muWhoosh').checked }; if (!ep.music.mood && !ep.music.whoosh) delete ep.music; $('muVol').disabled = !$('muMood').value; changed(); if (playing) { musicStop(); musicStart(); } }; });
 $('play').onclick = () => (playing ? stop() : play());
 $('scrub').oninput = () => { stop(); tNow = app.duration * $('scrub').value / 1000; draw(); };
 
@@ -1519,6 +1622,11 @@ async function makeOnDevice(opts) {
     tl.cues.filter(x => x.sound && x.sound !== 'beep').forEach(c => segs.forEach(sg => { if (c.t >= sg.a && c.t < sg.b) FX(c.sound, sg.off + c.t - sg.a); }));
     const beeps = []; tl.cues.filter(x => x.sound === 'beep').forEach(c => segs.forEach(sg => { if (c.t >= sg.a && c.t < sg.b) beeps.push({ t: sg.off + c.t - sg.a }); }));
     for (const c of beeps) { const os = off.createOscillator(), g = off.createGain(); os.frequency.value = 1800; g.gain.setValueAtTime(0, c.t); g.gain.linearRampToValueAtTime(.35, c.t + .01); g.gain.setValueAtTime(.35, c.t + .14); g.gain.linearRampToValueAtTime(0, c.t + .16); os.connect(g); g.connect(off.destination); os.start(c.t); os.stop(c.t + .2); }
+    { const m = musicOf(); // background music and whooshes, placed where each kept stretch lands in the output
+      if (window.Music && (m.mood || m.whoosh)) { const toOut = t => { for (const sg of segs) if (t >= sg.a && t <= sg.b) return sg.off + t - sg.a; return null; };
+        if (m.mood) { mkSt('Making the music…'); const spans = voiceSpans(tl).map(([a, b]) => [toOut(a), toOut(b)]).filter(v => v[0] != null && v[1] != null);
+          try { await Music.play(off, off.destination, m.mood, { from: 0, dur: SD, at: 0, voice: spans, vol: m.vol }); } catch (e) { console.error(e); voiceNote.push('music failed: ' + (e.message || e)); } }
+        if (m.whoosh) { const w = Music.whoosh(off); tl.scenes.slice(1).forEach(o => { const t = o.start - .25, at = toOut(t); if (at == null) return; const s2 = off.createBufferSource(), g = off.createGain(); s2.buffer = w; g.gain.value = .35; s2.connect(g); g.connect(off.destination); s2.start(at); }); } } }
     let mixed = await off.startRendering();
     if (SPEED !== 1) { mkSt(`Speeding the voice up to ${SPEED}× (keeping its pitch)…`); mixed = await speedUp(mixed, SPEED, ac); }
     // 4. encoder and file
