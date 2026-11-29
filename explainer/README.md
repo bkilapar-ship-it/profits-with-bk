@@ -109,3 +109,6 @@ Scenes tab, scene with a recording, open "Line timing": **Save this scene's timi
 
 ## Sound effects (Shorts)
 Episodes with `"sfx": true` (both Shorts) get small synthesized effects in the finished video: a pop when a popup or story step appears, soft ticks while the agent hops between shops, a coin sound when it pays, a chime when the winner shows, and a whoosh between scenes. Nothing to license, no files. They are mixed quietly under your voice. They are not played in the live preview, only in the made video. Set `"sfx": false` or remove it to turn them off.
+
+## Voice styles (pitch change)
+Under a scene's recording: **Voice in the finished video** = My own voice / Higher, lighter (+4 semitones) / Much higher, child-like (+8) / Deeper (−3). It changes only the pitch of your recording when the video is made (speed and timing stay the same), per scene and per language. It is not heard in the live preview. It is an effect on your own voice, not a different person or a text-to-speech voice.

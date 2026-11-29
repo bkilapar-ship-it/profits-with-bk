@@ -74,7 +74,7 @@ canvas.camv{object-fit:contain}
 <header>
   <h1>💡 Episode Editor</h1>
   <label class="muted" style="font-size:12px;white-space:nowrap"><input type="checkbox" id="motionBeta" style="width:auto"> Motion beta</label>
-  <select id="epSel" style="width:auto"></select><span class="muted" style="font-size:12px">build 18:00 Sound effects</span>
+  <select id="epSel" style="width:auto"></select><span class="muted" style="font-size:12px">build 10:00 Voice styles</span>
 </header>
 <nav class="tabs" id="mainTabs" style="padding:10px 16px 0;max-width:1500px;margin:0 auto"><button class="tab on" data-main="edit">✏️ Scenes</button><button class="tab" data-main="video">🎬 Video</button><button class="tab" data-main="shorts">📱 Shorts</button><button class="tab" data-main="config">⚙️ Configuration</button></nav>
 <main>
@@ -202,9 +202,9 @@ canvas.camv{object-fit:contain}
   </div>
   <div class="msg" id="recMsg"></div>
 </div></div>
-<script src="engine.js?v=0045"></script>
+<script src="engine.js?v=0046"></script>
 <script src="vendor/mp4-muxer.js"></script>
-<script src="cutout.js?v=0045"></script>
+<script src="cutout.js?v=0046"></script>
 <script>
 (() => {
 'use strict';
@@ -619,6 +619,7 @@ function takeHTML(s, i, o) {
       <div class="row" style="align-items:center;gap:6px"><span class="muted" style="width:40px">Start</span><button class="sm" data-tn="${i}:in:-0.2">−</button><input type="range" data-tin="${i}" min="0" max="${t.dur}" step="0.05" value="${t.in}" style="flex:1"><button class="sm" data-tn="${i}:in:0.2">+</button><input type="number" inputmode="decimal" step="0.01" min="0" max="${t.dur}" data-tinn="${i}" value="${t.in.toFixed(2)}" style="width:86px" title="seconds"><span class="muted">s</span></div>
       <div class="row" style="align-items:center;gap:6px"><span class="muted" style="width:40px">End</span><button class="sm" data-tn="${i}:out:-0.2">−</button><input type="range" data-tout="${i}" min="0" max="${t.dur}" step="0.05" value="${t.out}" style="flex:1"><button class="sm" data-tn="${i}:out:0.2">+</button><input type="number" inputmode="decimal" step="0.01" min="0" max="${t.dur}" data-toutn="${i}" value="${t.out.toFixed(2)}" style="width:86px" title="seconds"><span class="muted">s</span></div>
       ${t.auto ? `<button class="sm" data-tauto="${i}" style="margin-top:4px">↺ Back to the automatic trim</button>` : ''}</div>` : ''}
+    ${t ? `<div class="row" style="align-items:center;gap:8px;margin:8px 0"><label class="muted" for="tv_${i}">Voice in the finished video</label><select id="tv_${i}" data-tvoice="${i}" style="width:auto"><option value="">My own voice</option>${Object.keys(VOICES).map(k => `<option value="${k}"${(((s.lang || {})[lang] || {}).voice) === k ? ' selected' : ''}>${VOICES[k][0]}</option>`).join('')}</select></div><div class="muted" style="font-size:12px;margin-bottom:6px">Changes the pitch of your recording when the video is made (not heard in the preview). Try it on a short scene first.</div>` : ''}
     ${t && timingHTML(s, i, t)}
     <div id="tpv_${i}"></div>
     <div class="ref">Record ${what} reading this scene's lines. The scene stretches to fit, and quiet bits at the start and end are trimmed. Recordings stay on this device; only their timings are saved.</div></div>`;
@@ -626,6 +627,7 @@ function takeHTML(s, i, o) {
 function wireTake(s, i) {
   const box = $('scenes'), q = k => box.querySelector(`[data-${k}="${i}"]`);
   const r = q('rec'); if (r) r.onclick = e => { e.stopPropagation(); openRecorder(i); };
+  { const vs = q('tvoice'); if (vs) vs.onchange = () => { const l = ((s.lang = s.lang || {})[lang] = s.lang[lang] || {}); if (vs.value) l.voice = vs.value; else delete l.voice; changed(); }; }
   const f = q('tfile'); if (f) { f.onclick = e => e.stopPropagation(); f.onchange = () => { const file = f.files[0]; f.value = ''; if (file) useFile(i, file); }; }
   const p = q('tplay'); if (p) p.onclick = e => { e.stopPropagation(); seekScene(i); play(); };
   const trimSet = (which, v, commit) => { const t = (((s.lang || {})[lang]) || {}).take; if (!t || !takeOf(s)) return; v = Math.max(0, Math.min(t.dur, +v));
@@ -997,6 +999,7 @@ async function makeVideo() {
     const bsrc = ac.createMediaElementSource(bv); bsrc.connect(mix); // sound effects from the animation (the card beep)
     for (const k of takes) {
       try { k.buf = await ac.decodeAudioData(await k.blob.arrayBuffer()); } catch (e) { k.buf = null; }
+      { const vc = k.buf && VOICES[(((ep.scenes[k.scene] || {}).lang || {})[lang] || {}).voice]; if (vc) { try { k.buf = await pitchShift(k.buf, vc[1], ac); } catch (e) {} } }
       if (k.buf) { // even out loudness: aim every recording at the same level
         const d = k.buf.getChannelData(0), a = Math.floor(k.in * k.buf.sampleRate), b = Math.min(d.length, Math.floor(k.out * k.buf.sampleRate)); let sq = 0;
         for (let i = a; i < b; i++) sq += d[i] * d[i];
@@ -1357,6 +1360,13 @@ async function speedUp(buf, rate, ac) {
   for (let c = 0; c < nch; c++) { const o = outs[c]; for (let i = 0; i < outLen; i++) o[i] /= Math.max(norm[i], .25); out.copyToChannel(o, c); }
   return out;
 }
+const VOICES = { female: ['Higher, lighter (woman-like)', 4], kid: ['Much higher (child-like)', 8], deep: ['Deeper', -3] };
+/** Changes the pitch of a voice (not its speed): stretch it in time without changing pitch, then play it faster or slower so the length comes back. */
+async function pitchShift(buf, semis, ac) {
+  const r = Math.pow(2, semis / 12), long = await speedUp(buf, 1 / r, ac), sr = buf.sampleRate, nch = buf.numberOfChannels;
+  const off = new OfflineAudioContext(nch, buf.length, sr), src = off.createBufferSource(); src.buffer = long; src.playbackRate.value = r; src.connect(off.destination); src.start(0);
+  return off.startRendering();
+}
 /** Which stretches of the episode go into the output: the whole thing, or for a Short the chosen start and end of each ticked scene. */
 function mkSegs(tl, SHORT) {
   if (!SHORT) return [{ a: 0, b: tl.duration, off: 0 }];
@@ -1399,6 +1409,7 @@ async function makeOnDevice(opts) {
       voiceNote.push(`scene ${n}: voice ${lvl > 0 ? Math.round(20 * Math.log10(lvl)) + ' dB' : 'silent'}`);
       if (buf && lvl < .0005) throw new Error(`The voice of scene ${n} is silent in the saved recording (this phone did not keep the microphone sound). Record scene ${n} again, and tell me if it happens again.`);
       if (!buf) throw new Error(`This browser could not read the sound of scene ${n}. Record that scene again (new recordings keep a separate voice copy that always works).`);
+      { const vc = VOICES[((o.scene.lang || {})[lang] || {}).voice]; if (vc) { mkSt(`Changing the voice of scene ${n} (${vc[0].toLowerCase()})…`); try { buf = await pitchShift(buf, vc[1], ac); } catch (err) { voiceNote.push(`scene ${n}: voice change failed, original voice used`); } } }
       const d = buf.getChannelData(0), a0 = Math.floor(t.in * buf.sampleRate), b0 = Math.min(d.length, Math.floor(t.out * buf.sampleRate)); let sq = 0;
       for (let i = a0; i < b0; i++) sq += d[i] * d[i];
       const rms = Math.sqrt(sq / Math.max(1, b0 - a0)) || .05;
