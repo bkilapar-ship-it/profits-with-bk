@@ -33,16 +33,20 @@
   // Asked for twice (top and bottom), because chat apps only show a Copy button for a code block
   const FORMAT = 'Reply with ONLY one JSON code block (start it with ```json and end it with ```), with nothing before or after it, so I can copy it in one tap. Shape: {"scenes":[ {scene}, {scene} ]}';
   const FORMAT_END = 'Answer format (important): ONE code block that starts with ```json and ends with ```. Put the whole JSON inside it: every scene, complete, not cut short. No other words, no notes, no second block.';
+  /** Scene types that act something out (everything except the talking, text and closing ones). New animated types in engine.js appear here by themselves. */
+  const animated = E => Object.keys(E.SCENES).filter(t => !['presenter', 'cards', 'endCard', 'outro'].includes(t)).map(t => `"${t}": ${E.SCENES[t].label}`).join('; ');
   function rules(E, o) {
     return `Rules
 1. Every scene has "type" (from the list below) and "lines": the exact words I will say in that scene, split into short lines (about 5 to 20 words each). Each line is one caption. Keep my words and their order.
 2. This is an educational channel. Do not add facts, numbers, prices, predictions, advice or hype that are not in my script. Any prices are examples only.
-3. Start with a "presenter" scene (me on camera, with a short "title"). Use "cards" scenes to explain steps with pictures. End with an "outro" (like, share, subscribe) or an "endCard". The other types only fit the topic their name says.
-4. Pictures: use only these names: ${(E.CARD_ICONS || []).join(', ')}. These are plain drawings (no brand logos). Pick the closest one.
-5. In "cards", each item is "picture | title | small words | line number" (the line number of "lines", from 1, that the card appears with). 2 to 4 cards per scene.
-6. In "presenter", "popups" are optional pictures that appear behind me: "line number | picture | word".
-7. Keep on-screen words short (titles under 8 words, card words under 6 words).
-8. ${o.maxScenes || 12} scenes at most.
+3. Start with a "presenter" scene (me on camera, with a short "title"). End with an "outro" (like, share, subscribe) or an "endCard".
+4. Show descriptions and everyday analogies as animations: when a part describes a situation or compares the idea to everyday life (going to a shop, paying, a basket of shopping, prices going up, people doing things), use the animated scene type that acts it out (${animated(E)}), or a "presenter" scene with "popups" if none fits. Do not turn an analogy into plain text cards.
+5. Show data points as "cards": numbers, facts, steps, rules and lists. One card per point, 2 to 4 cards per scene; split longer lists into more scenes.
+6. Pictures: use only these names: ${(E.CARD_ICONS || []).join(', ')}. These are plain drawings (no brand logos). Pick the closest one.
+7. In "cards", each item is "picture | title | small words | line number" (the line number of "lines", from 1, that the card appears with). 2 to 4 cards per scene.
+8. In "presenter", "popups" are optional pictures that appear behind me: "line number | picture | word".
+9. Keep on-screen words short (titles under 8 words, card words under 6 words).
+10. ${o.maxScenes || 12} scenes at most.
 
 `;
   }
