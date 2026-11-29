@@ -215,7 +215,8 @@ canvas.camv{object-fit:contain}
   </div>
   <div class="msg" id="recMsg"></div>
 </div></div>
-<script src="engine.js?v=0046"></script>
+<script src="icons.js?v=0047"></script>
+<script src="engine.js?v=0047"></script>
 <script src="vendor/mp4-muxer.js"></script>
 <script src="cutout.js?v=0046"></script>
 <script src="aibridge.js?v=0046"></script>
@@ -365,6 +366,7 @@ function fieldHTML(f, si) {
   let input = '';
   if (f.kind === 'text') input = `<input id="${id}" value="${esc(v ?? '')}">`;
   else if (f.kind === 'lines') input = `<textarea class="lines" id="${id}" rows="${Math.max(4, (v || []).length + 2)}">${esc((v || []).join('\n'))}</textarea>`;
+  else if (f.kind === 'acts' || f.kind === 'beats') { const rows = (v || []).map(b => typeof b === 'string' ? b : [b.pic || '', b.word || '', b.motion || ''].join(' | ').replace(/( \| )+$/, '')); input = `<textarea class="lines" id="${id}" rows="${Math.max(4, rows.length + 2)}" placeholder="${f.kind === 'acts' ? 'One line for each spoken line, for example: Sam walks to the shop, pop up: card, tick' : 'One per line: picture | word | motion (pop, zoom, rise, drop)'}">${esc(rows.join('\n'))}</textarea>`; }
   else if (f.kind === 'number') input = `<input id="${id}" type="number" step="any" value="${v ?? ''}">`;
   else if (f.kind === 'money') input = `<div class="money"><span>${esc(ep.languages[lang].currency || '')}</span><input id="${id}" type="number" step="any" value="${v ?? ''}"></div>`;
   else if (f.kind === 'select') input = `<select id="${id}">${f.options.map(o => { const a2 = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(a2[0])}"${a2[0] === v ? ' selected' : ''}>${esc(a2[1])}</option>`; }).join('')}</select>`;
@@ -448,6 +450,8 @@ function renderScenes() {
       n[ev] = () => {
         let v = n.value;
         if (f.kind === 'lines') v = v.split('\n').map(x => x.trim()).filter(Boolean);
+        if (f.kind === 'beats') v = v.split('\n').map(x => x.trim()).filter(Boolean);
+        if (f.kind === 'acts') v = v.replace(/\s+$/, '').split('\n').map(x => x.trim()); // keeps empty lines, so each stays with its spoken line
         if (f.kind === 'number' || f.kind === 'money') v = v === '' ? 0 : +v;
         put(v);
       };

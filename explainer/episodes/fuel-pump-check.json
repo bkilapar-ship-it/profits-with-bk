@@ -27,106 +27,125 @@
    }
   },
   {
-   "type": "cards",
+   "type": "act",
    "data": {
-    "arrows": "yes"
+    "backdrop": "city",
+    "sky": "night",
+    "weather": "",
+    "view": "auto"
    },
    "lang": {
     "en": {
      "heading": "The £1 Fuel Pump Mystery",
-     "items": [
-      "card | A debit card | £1 in the account | 1",
-      "fuel | A full tank | The pump unlocked | 1",
-      "stop | Not any more | And it can mean trouble | 2",
-      "question | So how? | $1 for a $70 tank | 3"
+     "cast": [
+      "Sam: man"
      ],
-     "note": "",
      "lines": [
       "Today's topic: why a debit card with just one dollar, or one pound, in the account used to unlock a full tank at a self-service fuel pump.",
       "Before we start, this is how payment networks used to work. It doesn't work anymore, and trying to spend money you don't have can still land you in serious trouble.",
       "So how did a one dollar balance ever buy a seventy dollar tank of fuel?"
+     ],
+     "acts": [
+      "pop up: card, money, car and Sam looks surprised",
+      "pop up: alert, stop and Sam shakes head",
+      "Sam thinks about money, pop up: question"
      ]
     }
    }
   },
   {
-   "type": "cards",
+   "type": "act",
    "data": {
-    "arrows": "yes"
+    "backdrop": "shop",
+    "sky": "day",
+    "weather": "",
+    "view": "auto"
    },
    "lang": {
     "en": {
      "heading": "Why Pumps Are Different",
-     "items": [
-      "shop | A normal shop | Fixed total, / say $15.40 | 1",
-      "receipt | Exact amount | Asked from your bank | 1",
-      "scooter | $5 for a scooter? | | 2",
-      "car | $80 for a truck? | The pump can't know | 2"
+     "cast": [
+      "Sam: man",
+      "Raj: cashier"
      ],
-     "note": "",
      "lines": [
       "In a normal store, the cashier scans your items, sees a fixed total, say fifteen dollars forty, and asks your bank for that exact amount.",
       "A self-service pump has a problem: before you lift the nozzle, it doesn't know whether you're buying five dollars of fuel for a scooter or eighty dollars for a truck."
+     ],
+     "acts": [
+      "Sam walks to Raj, gives Raj a card, pop up: receipt, tick",
+      "on the streets, a car goes across, pop up: scooter, car, question"
      ]
     }
    }
   },
   {
-   "type": "cards",
+   "type": "act",
    "data": {
-    "arrows": "yes"
+    "backdrop": "office",
+    "sky": "day",
+    "weather": "",
+    "view": "auto"
    },
    "lang": {
     "en": {
      "heading": "The Hotel Analogy",
-     "items": [
-      "hotel | Hotel check-in | Room service? / Not known yet | 1",
-      "card | Card swiped | Up front | 2",
-      "shield | Just a check | Is it real and active? | 2"
+     "cast": [
+      "Sam: man",
+      "Maya: shopkeeper"
      ],
-     "note": "",
      "lines": [
       "Think of it like checking into a hotel.",
       "The front desk doesn't know yet if you'll use room service, so they swipe your card up front just to check that it's real and active."
+     ],
+     "acts": [
+      "Sam comes in and walks to Maya",
+      "Sam gives Maya a card, Maya ticks, pop up: card, shield"
      ]
     }
    }
   },
   {
-   "type": "cards",
+   "type": "story",
    "data": {
-    "arrows": "yes"
+    "layout": "row"
    },
    "lang": {
     "en": {
      "heading": "The $1 / £1 Status Check",
-     "items": [
-      "globe | $1 or £1 check | US and UK | 1",
-      "card | Is the card active? | Not: can you pay? | 2",
-      "tick | Pump unlocks | Up to about $100 | 3",
-      "receipt | Real bill | Comes later | 4"
-     ],
-     "note": "Sources: Visa (US), Which? and Asda (UK).",
      "lines": [
       "For years, card networks solved this in the US and the UK with a tiny pre-authorisation status check, usually just one dollar or one pound.",
       "It wasn't designed to check if you could afford a full tank. It only checked whether the card was real and active.",
       "So if you had one dollar and five cents in your account, your bank could say yes, and the pump unlocked up to its limit, about one hundred dollars in the US at the time.",
       "Only after you hung up the nozzle did the real bill arrive."
+     ],
+     "beats": [
+      "globe | $1 or £1 check | pop",
+      "card | Checks the card is active | zoom",
+      "tick | Unlocks up to about $100 | rise",
+      "receipt | Real bill comes later | drop"
      ]
     }
    }
   },
   {
-   "type": "cards",
+   "type": "compare",
    "data": {
-    "arrows": "yes"
+    "leftPic": "bank",
+    "rightPic": "alert"
    },
    "lang": {
     "en": {
      "heading": "Two Headaches",
-     "items": [
-      "bank | Everyday customers | Spent more than / they had, by mistake | 1",
-      "alert | Fraudsters | Stolen or copied cards / at the pump | 1"
+     "leftTitle": "Everyday customers",
+     "left": [
+      "Spent more than they had",
+      "By mistake"
+     ],
+     "rightTitle": "Fraudsters",
+     "right": [
+      "Stolen or copied cards",
+      "At the pump"
      ],
      "note": "No single figure has been published for the $1 balance trick.",
      "lines": [
@@ -137,12 +156,16 @@
    }
   },
   {
-   "type": "endCard",
+   "type": "bigNumber",
+   "data": {
+    "pic": "shield"
+   },
    "lang": {
     "en": {
-     "kicker": "US FUEL INDUSTRY CARD FRAUD, 2020 ESTIMATE",
-     "main": "$451 million",
-     "small": "Estimate by the industry group Conexxus (Bloomberg, Jan 2020). Chip vs magnetic stripe: Visa.",
+     "kicker": "US fuel industry card fraud, 2020 estimate",
+     "number": "$451M",
+     "label": "Chip cards cut counterfeit fraud by more than 80% (Visa)",
+     "source": "Estimate: Conexxus, reported by Bloomberg, Jan 2020. Chip figure: Visa.",
      "lines": [
       "In the US, one industry group estimated that fuel stations would face around four hundred and fifty one million dollars of card fraud in 2020, before chip readers came to most pumps.",
       "Visa says chip cards cut counterfeit card fraud by more than eighty percent compared with magnetic stripe cards."
@@ -160,27 +183,29 @@
      "heading": "How Card Networks Closed the Loophole",
      "items": [
       "lock | Bigger holds | About $175 in the US, / about £100 in the UK | 1",
-      "stop | Partial approvals | The pump stops at what / your bank approves | 1"
+      "stop | Partial approvals | The pump stops at what / your bank approves | 2"
      ],
      "note": "Sources: Visa, NACS (2022), Which? (2021). Amounts vary by shop and card.",
      "lines": [
-      "To close the loophole, the card networks replaced the tiny check with bigger holds, about one hundred and seventy five dollars in the US and about one hundred pounds in the UK, and the pump can stop at the amount your bank approves."
+      "To close the loophole, the card networks replaced the tiny check with bigger holds: about one hundred and seventy five dollars in the US, and about one hundred pounds in the UK.",
+      "And the pump can stop at the amount your bank approves."
      ]
     }
    }
   },
   {
-   "type": "cards",
-   "data": {},
+   "type": "story",
+   "data": {
+    "layout": "row"
+   },
    "lang": {
     "en": {
      "heading": "The Takeaway",
-     "items": [
-      "lock | Real balance checks | Closed the door | 1"
-     ],
-     "note": "",
      "lines": [
       "So the old pump trick wasn't magic. It was just a machine checking if a card was awake before it knew the final bill, until real balance checks closed the door."
+     ],
+     "beats": [
+      "lock | Real balance checks | pop"
      ]
     }
    }
