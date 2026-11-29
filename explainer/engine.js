@@ -151,7 +151,7 @@
     return { n: lines.length, st, en: st.map((x, j) => j + 1 < st.length ? st[j + 1] : offT + spanT + .35) };
   }
 
-  const CARD_ICONS = ['card', 'phone', 'fingerprint', 'list', 'shop', 'basket', 'lock', 'tick', 'stop', 'bank', 'question', 'pound', 'agent', 'network', 'shield', 'id', 'alert', 'scales', 'bulb', 'detergent', 'soap', 'milk', 'cheese'];
+  const CARD_ICONS = ['card', 'phone', 'fingerprint', 'list', 'shop', 'basket', 'lock', 'tick', 'stop', 'bank', 'question', 'pound', 'agent', 'network', 'shield', 'id', 'alert', 'scales', 'bulb', 'detergent', 'soap', 'milk', 'cheese', 'fuel', 'car', 'scooter', 'receipt', 'globe', 'hotel', 'person', 'dollar'];
   // Layouts for the presenter scene, like the ones common on YouTube. Your camera picture always sits in the "slot" box.
   const PRES_LAYOUTS = {
     talking: { label: 'Talking head: big and centred, title across the top', slot: { x: 480, y: 200, w: 960, h: 720, r: 36 } },
@@ -772,6 +772,14 @@
       case 'soap': el('g', { transform: 'rotate(-14)' }, g).appendChild(el('rect', { x: -58, y: -28, width: 116, height: 62, rx: 26, fill: '#f7a8d8' })); [[40, -46, 16], [58, -20, 10], [24, -66, 9]].forEach(([x, y, r]) => el('circle', { cx: x, cy: y, r, fill: 'none', stroke: blue, 'stroke-width': 5 }, g)); el('rect', { x: -34, y: -6, width: 62, height: 10, rx: 5, fill: '#fff', opacity: .6, transform: 'rotate(-14)' }, g); break;
       case 'milk': item('milk', g).setAttribute('transform', 'translate(0,64) scale(.62)'); break;
       case 'cheese': item('cheese', g).setAttribute('transform', 'translate(0,46) scale(1)'); break;
+      case 'fuel': el('rect', { x: -44, y: -62, width: 64, height: 124, rx: 10, fill: '#e76f51' }, g); el('rect', { x: -34, y: -50, width: 44, height: 30, rx: 5, fill: '#e9f5fb' }, g); el('rect', { x: -50, y: 56, width: 76, height: 10, rx: 4, fill: '#9fb3c8' }, g); el('path', { d: 'M20 -30 h18 q10 0 10 10 v52 q0 10 -8 10 q-8 0 -8 -10 v-26', fill: 'none', stroke: '#c9d3df', 'stroke-width': 7, 'stroke-linecap': 'round' }, g); el('rect', { x: 36, y: -44, width: 16, height: 18, rx: 4, fill: ink }, g); break;
+      case 'car': el('path', { d: 'M-66 22 v-20 q0 -10 10 -12 l16 -26 q4 -6 12 -6 h52 q8 0 12 6 l16 26 q10 2 10 12 v20 z', fill: '#4cc9f0' }, g); el('path', { d: 'M-30 -10 l10 -20 h40 l10 20 z', fill: '#e9f5fb' }, g); [-38, 38].forEach(x => { el('circle', { cx: x, cy: 26, r: 16, fill: ink }, g); el('circle', { cx: x, cy: 26, r: 6, fill: '#c9d3df' }, g); }); break;
+      case 'scooter': [-44, 44].forEach(x => { el('circle', { cx: x, cy: 36, r: 18, fill: ink, stroke: '#c9d3df', 'stroke-width': 5 }, g); }); el('path', { d: 'M-44 36 h60 l20 -40', fill: 'none', stroke: gold, 'stroke-width': 10, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g); el('path', { d: 'M36 -4 l-10 -44 h-14', fill: 'none', stroke: gold, 'stroke-width': 8, 'stroke-linecap': 'round' }, g); el('rect', { x: -40, y: 6, width: 52, height: 20, rx: 8, fill: '#e76f51' }, g); break;
+      case 'receipt': el('path', { d: 'M-42 -64 h84 v128 l-14 -10 l-14 10 l-14 -10 l-14 10 l-14 -10 l-14 10 z', fill: '#fff' }, g); [-40, -18, 4].forEach(y => el('rect', { x: -28, y, width: 56, height: 9, rx: 4, fill: '#9fb3c8' }, g)); el('rect', { x: -28, y: 28, width: 56, height: 12, rx: 4, fill: gold }, g); break;
+      case 'globe': el('circle', { r: 58, fill: '#2a9d8f' }, g); el('ellipse', { rx: 26, ry: 58, fill: 'none', stroke: '#e9f5fb', 'stroke-width': 5 }, g); el('line', { x1: -58, y1: 0, x2: 58, y2: 0, stroke: '#e9f5fb', 'stroke-width': 5 }, g); [-30, 30].forEach(y => el('line', { x1: -50, y1: y, x2: 50, y2: y, stroke: '#e9f5fb', 'stroke-width': 4 }, g)); break;
+      case 'hotel': el('rect', { x: -50, y: -60, width: 100, height: 124, rx: 6, fill: '#1b3a5c', stroke: gold, 'stroke-width': 5 }, g); for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) el('rect', { x: -36 + c * 26, y: -46 + r * 28, width: 18, height: 18, rx: 3, fill: (r + c) % 2 ? gold : blue }, g); el('rect', { x: -12, y: 38, width: 24, height: 26, fill: gold }, g); break;
+      case 'person': el('circle', { cx: 0, cy: -34, r: 26, fill: '#e0b48a' }, g); el('path', { d: 'M-50 64 q0 -62 50 -62 q50 0 50 62 z', fill: '#4cc9f0' }, g); break;
+      case 'dollar': el('circle', { r: 58, fill: gold }, g); txt(g, 0, 28, '$', 84, 800, ink); break;
       default: el('circle', { r: 46, fill: gold }, g);
     }
     return g;
