@@ -75,7 +75,7 @@ canvas.camv{object-fit:contain}
 <header>
   <h1>💡 Episode Editor</h1>
   <label class="muted" style="font-size:12px;white-space:nowrap"><input type="checkbox" id="motionBeta" style="width:auto"> Motion beta</label>
-  <select id="epSel" style="width:auto"></select><span class="muted" style="font-size:12px">build 30 Nov 07:30 · shop checkout scene</span>
+  <select id="epSel" style="width:auto"></select><span class="muted" style="font-size:12px">build 30 Nov 21:30 · Shorts for Reels</span>
 </header>
 <nav class="tabs" id="mainTabs" style="padding:10px 16px 0;max-width:1500px;margin:0 auto"><button class="tab on" data-main="edit">✏️ Scenes</button><button class="tab" data-main="video">🎬 Video</button><button class="tab" data-main="shorts">📱 Shorts</button><button class="tab" data-main="config">⚙️ Configuration</button></nav>
 <main>
@@ -192,7 +192,7 @@ canvas.camv{object-fit:contain}
     </div>
     <div class="box" id="shortsBox" data-tab="video">
       <b>Make Shorts</b> <span class="pill" id="shLang"></span>
-      <p class="muted" style="margin:4px 0 8px">A Short is vertical (9:16): the title on top, the scene pictures in the middle, big captions underneath, and your voice. Pick a suggested Short or tick your own scenes. Under 60 seconds works best. Make the full video first, or in any order: both use the same recordings.</p>
+      <p class="muted" style="margin:4px 0 8px">A Short is a full-size vertical video (1080 × 1920) made for Instagram Reels and YouTube Shorts. When you are on camera beside a story, you fill the top and the story sits underneath; other scenes sit in a rounded card. Big captions show a few words at a time, and all words stay clear of the Reels buttons and caption area. Pick a suggested Short or tick your own scenes. Under 60 seconds works best. Make the full video first, or in any order: both use the same recordings.</p>
       <div id="shSug"></div>
       <div id="shPick" style="margin:8px 0"></div>
       <div id="shTot" class="muted"></div>
@@ -1397,10 +1397,66 @@ const igCaptionDefault = short => { const name = ((channel.names || {})[lang] ||
 function igCard(short) {
   return `<div class="box" style="margin-top:10px"><b>Post to Instagram as a Reel</b>
     <div class="fld"><label>Caption</label><textarea id="igCap" rows="6">${esc(igCaptionDefault(short))}</textarea></div>
+    ${igCoverCard(short)}
     <label class="row" style="gap:8px;align-items:center"><input type="checkbox" id="igFeed" checked style="width:auto"> Also show on my profile grid</label>
     <div class="row" style="margin-top:6px"><button class="pri" id="igGo">📸 Post Reel to Instagram</button></div>
     <div id="igSt" class="msg"></div>
     <p class="muted">Needs the <b>Instagram connection</b> and <b>GitHub connection</b> in the Configuration tab (once). A Reel is vertical (9:16), 3 to 90 seconds long. Posts appear on your account straight away, so check the caption first.</p></div>`;
+}
+// ---- Reel cover: the picture shown on your profile grid and in the Reels feed. Instagram's API takes a cover picture
+// at a web address (cover_url) or a moment of the video (thumb_offset, in milliseconds).
+const IGC = { cv: null, mode: 'auto', t: 0, img: null, tick: 0 };
+function igCoverCard(short) {
+  return `<div class="fld"><label for="igCov">Cover picture (on your profile and in the Reels feed)</label>
+      <select id="igCov"><option value="thumb">My Short thumbnail (Thumbnails card, with my photo)</option><option value="frame">A moment from the video</option><option value="file">Upload a picture</option><option value="auto">Let Instagram choose</option></select></div>
+    <div class="fld" id="igCovFr" style="display:none"><label for="igCovT">Which moment: <b id="igCovTv">0.0 s</b></label><input type="range" id="igCovT" min="0" max="1" step="0.1" value="0"></div>
+    <div class="row" id="igCovUp" style="display:none"><button class="sm" id="igCovPick">🖼 Choose a picture</button><input type="file" id="igCovFile" accept="image/*" style="display:none"></div>
+    <div class="row" style="align-items:flex-start;gap:10px"><canvas id="igCovCv" width="1080" height="1920" style="width:120px;border-radius:8px;background:#0d1b2a;display:none"></canvas><p class="muted" id="igCovNote" style="flex:1;margin:0"></p></div>`;
+}
+async function igCoverRender() {
+  const id = ++IGC.tick, sel = $('igCov'); if (!sel) return; IGC.mode = sel.value;
+  const cv = $('igCovCv'), note = $('igCovNote'), c = cv.getContext('2d');
+  $('igCovFr').style.display = IGC.mode === 'frame' ? '' : 'none'; $('igCovUp').style.display = IGC.mode === 'file' ? '' : 'none';
+  cv.style.display = IGC.mode === 'auto' ? 'none' : ''; IGC.ready = false;
+  const coverFit = (src, sw, sh) => { const k = Math.max(1080 / sw, 1920 / sh); c.fillStyle = '#0d1b2a'; c.fillRect(0, 0, 1080, 1920); c.drawImage(src, (1080 - sw * k) / 2, (1920 - sh * k) / 2, sw * k, sh * k); };
+  try {
+    if (IGC.mode === 'auto') { note.textContent = 'Instagram picks a frame itself (often the first one).'; return; }
+    if (IGC.mode === 'thumb') {
+      note.textContent = 'Making the cover…'; try { await document.fonts.load("800 60px 'DM Sans'", 'ABC?!'); } catch (e) {}
+      const d = thGet(), photo = await thPhoto(), cut = d.cut !== false ? await thCutOut() : null; if (id !== IGC.tick) return;
+      const out = thDraw({ W: 1080, H: 1920, short: true, safe: true, l1: d.l1, l2: d.l2, l3: d.l3, tag: d.tag, side: d.side, robot: !!d.robot, photo: cut || photo, cut: !!cut });
+      c.drawImage(out, 0, 0); note.textContent = 'Your Short thumbnail, with the words kept in the middle so the profile grid (which shows the middle 3:4) does not cut them. Change the words in the Thumbnails card.';
+    } else if (IGC.mode === 'frame') {
+      const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.src = mk.url;
+      await new Promise(res => { v.onloadeddata = res; v.onerror = res; setTimeout(res, 4000); });
+      const dur = isFinite(v.duration) ? v.duration : 0, r = $('igCovT'); r.max = Math.max(.1, dur - .1).toFixed(1); if (!IGC.tSet) { IGC.tSet = true; r.value = (dur * .3).toFixed(1); } IGC.t = Math.min(+r.value || 0, +r.max); $('igCovTv').textContent = IGC.t.toFixed(1) + ' s';
+      await new Promise(res => { let done = false; const f = () => { if (!done) { done = true; res(); } }; v.onseeked = f; try { v.currentTime = Math.max(.05, IGC.t); } catch (e) { f(); } setTimeout(f, 1500); });
+      if (id !== IGC.tick) return; if (!v.videoWidth) throw new Error('This browser could not show that moment. Pick "My Short thumbnail" instead.');
+      coverFit(v, v.videoWidth, v.videoHeight); note.textContent = 'Instagram uses this moment of the video as the cover.';
+    } else if (IGC.mode === 'file') {
+      if (!IGC.img) { c.fillStyle = '#0d1b2a'; c.fillRect(0, 0, 1080, 1920); note.textContent = 'Choose a picture. A tall one (1080 × 1920) fits best; others are trimmed to fit.'; return; }
+      coverFit(IGC.img, IGC.img.naturalWidth, IGC.img.naturalHeight); note.textContent = 'Your picture, trimmed to 9:16. Keep words in the middle: the profile grid shows only the middle part.';
+    }
+    IGC.ready = true;
+  } catch (e) { note.textContent = (e && e.message) || String(e); }
+}
+function igCoverInit(short) {
+  const sel = $('igCov'); if (!sel) return; IGC.tSet = false; sel.value = store.get('ex.igCov', short ? 'thumb' : 'auto'); if (!sel.value) sel.value = 'auto';
+  sel.onchange = () => { store.set('ex.igCov', sel.value); igCoverRender(); };
+  $('igCovT').oninput = () => { IGC.tSet = true; $('igCovTv').textContent = (+$('igCovT').value).toFixed(1) + ' s'; clearTimeout(IGC.tt); IGC.tt = setTimeout(igCoverRender, 200); };
+  $('igCovPick').onclick = () => $('igCovFile').click();
+  $('igCovFile').onchange = async () => { const f = $('igCovFile').files[0]; $('igCovFile').value = ''; if (!f) return;
+    if (f.size > 25e6) { $('igCovNote').textContent = 'That picture is very large. Pick a smaller one (a screenshot works).'; return; }
+    try { IGC.img = await thLoadImg(URL.createObjectURL(f)); } catch (e) { $('igCovNote').textContent = 'Could not open that picture. Try a JPEG or PNG.'; return; } igCoverRender(); };
+  igCoverRender();
+}
+/** The cover for posting: { cover: JPEG blob } or { offset: ms } or {}. */
+async function igCoverFor() {
+  if (!$('igCov') || IGC.mode === 'auto') return {};
+  if (!IGC.ready) await igCoverRender(); if (!IGC.ready) throw new Error('The cover picture is not ready. Choose a cover again, or pick "Let Instagram choose".');
+  if (IGC.mode === 'frame') return { offset: Math.round(IGC.t * 1000) };
+  const blob = await new Promise(res => $('igCovCv').toBlob(res, 'image/jpeg', .9)); if (!blob) throw new Error('Could not make the cover picture on this device. Pick "A moment from the video" instead.');
+  return { cover: blob };
 }
 async function igPost() {
   const st = (h, c) => { const n = $('igSt'); n.innerHTML = h || ''; n.className = 'msg ' + (c || ''); }, btn = $('igGo');
@@ -1410,9 +1466,10 @@ async function igPost() {
   if (!repo || !gtok) return st('Open Configuration, then GitHub connection, and add your repository and token first. The video is placed there briefly so Instagram can fetch it.', 'bad');
   if (mk.blob.size > 45 * 1048576) return st('This video is over 45 MB, which is too big to place on GitHub this way. Make a shorter Short.', 'bad');
   btn.disabled = true; const ghh = { Authorization: 'Bearer ' + gtok, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' }, api = p => `https://api.github.com/repos/${repo}/${p}`;
-  let fileSha = null, path = null; const base = `https://${host}/${ver}`;
+  let fileSha = null, path = null, covSha = null, covPath = null, cov = {}; const base = `https://${host}/${ver}`;
   const graph = async (url, opt) => { const r = await fetch(url, opt), j = await r.json().catch(() => ({})); if (!r.ok || j.error) throw new Error((j.error && (j.error.error_user_msg || j.error.message)) || ('Instagram said ' + r.status)); return j; };
   try {
+    try { cov = await igCoverFor(); } catch (e) { throw new Error(e.message); }
     st('Step 1 of 5: putting the video where Instagram can fetch it…');
     const br = await fetch(api('branches/ig-media'), { headers: ghh });
     if (br.status === 404) { const m = await (await fetch(api('git/ref/heads/main'), { headers: ghh })).json(); const cr = await fetch(api('git/refs'), { method: 'POST', headers: ghh, body: JSON.stringify({ ref: 'refs/heads/ig-media', sha: m.object.sha }) }); if (!cr.ok) throw new Error('Could not create the spare branch on GitHub (' + cr.status + '). Check the token can write to the repository.'); }
@@ -1422,8 +1479,14 @@ async function igPost() {
     const up = await fetch(api('contents/' + path), { method: 'PUT', headers: ghh, body: JSON.stringify({ message: 'Temporary video for Instagram [skip scan]', content: b64v, branch: 'ig-media' }) });
     if (!up.ok) throw new Error('GitHub said ' + up.status + ' while saving the video: ' + (await up.text()).slice(0, 140)); fileSha = (await up.json()).content.sha;
     const url = `https://raw.githubusercontent.com/${repo}/ig-media/${path}`;
+    let coverUrl = '';
+    if (cov.cover) { covPath = path.replace(/\.mp4$/, '-cover.jpg');
+      const b64c = await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1]); fr.onerror = () => rej(fr.error); fr.readAsDataURL(cov.cover); });
+      const cu = await fetch(api('contents/' + covPath), { method: 'PUT', headers: ghh, body: JSON.stringify({ message: 'Temporary Reel cover for Instagram [skip scan]', content: b64c, branch: 'ig-media' }) });
+      if (!cu.ok) throw new Error('GitHub said ' + cu.status + ' while saving the cover picture. Try again, or pick "Let Instagram choose".'); covSha = (await cu.json()).content.sha;
+      coverUrl = `https://raw.githubusercontent.com/${repo}/ig-media/${covPath}`; }
     st('Step 2 of 5: asking Instagram to fetch it…');
-    const cont = await graph(`${base}/${id}/media`, { method: 'POST', body: new URLSearchParams({ media_type: 'REELS', video_url: url, caption: $('igCap').value.slice(0, 2150), share_to_feed: $('igFeed').checked ? 'true' : 'false', access_token: tok }) });
+    const cont = await graph(`${base}/${id}/media`, { method: 'POST', body: new URLSearchParams(Object.assign({ media_type: 'REELS', video_url: url, caption: $('igCap').value.slice(0, 2150), share_to_feed: $('igFeed').checked ? 'true' : 'false', access_token: tok }, coverUrl ? { cover_url: coverUrl } : cov.offset != null ? { thumb_offset: String(cov.offset) } : {})) });
     st('Step 3 of 5: Instagram is processing the video (this can take a minute or two)…');
     let done = false, last = '';
     for (let k = 0; k < 72 && !done; k++) { await new Promise(r => setTimeout(r, 5000)); const s = await graph(`${base}/${cont.id}?fields=status_code,status&access_token=${encodeURIComponent(tok)}`); last = s.status_code + (s.status ? ' (' + s.status + ')' : '');
@@ -1436,6 +1499,7 @@ async function igPost() {
   } catch (err) { st(esc(err.message || String(err)) + ' If this says the request was blocked, the browser may not be allowed to call Instagram directly; tell Claude exactly what it says.', 'bad'); }
   finally {
     if (fileSha && path) { try { await fetch(api('contents/' + path), { method: 'DELETE', headers: ghh, body: JSON.stringify({ message: 'Remove temporary video [skip scan]', sha: fileSha, branch: 'ig-media' }) }); } catch (e) {} }
+    if (covSha && covPath) { try { await fetch(api('contents/' + covPath), { method: 'DELETE', headers: ghh, body: JSON.stringify({ message: 'Remove temporary cover [skip scan]', sha: covSha, branch: 'ig-media' }) }); } catch (e) {} }
     btn.disabled = false;
   }
 }
@@ -1473,7 +1537,7 @@ function mkResult(blob, type, name, info, restored) {
     <button class="sm pri" id="mkShare">Share… (Save Video, YouTube, WhatsApp)</button></div>
     <p class="muted">Watch it once before publishing. If Save does nothing on iPhone, tap Share and choose Save Video.</p>${isSh ? shUpCard() : ytCard()}${igCard(isSh)}`;
   if (isSh) $('shUp').onclick = shUpload; else $('ytGo').onclick = () => ytUpload();
-  $('igGo').onclick = igPost;
+  $('igGo').onclick = igPost; igCoverInit(isSh);
   $('mkShare').onclick = async () => {
     const f = new File([blob], name, { type });
     if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: (ep.title || {})[lang] || ep.id }); } catch (e) {} }
@@ -1499,28 +1563,72 @@ function aacChunk(c, m, st, muxer, aname, SR) {
   muxer.addAudioChunk(chunk, { decoderConfig: { codec: 'mp4a.40.2', sampleRate: SR, numberOfChannels: 2, description: asc } });
 }
 
-// ---- Shorts (vertical 9:16): backdrop with title and footer, and big captions drawn over the frame
+// ---- Shorts (vertical 9:16, made for Reels and YouTube Shorts)
+// Everything is laid out on a 1080 x 1920 grid and scaled (U). Words stay inside the Reels "safe zone": nothing important in
+// the top 250 px (account name, camera icon), the bottom 20% (caption, username, music) or the right edge where the
+// like / comment / share buttons sit (x > 960 from about y 1100 down).
+// Two layouts: "split" when you are on camera beside an animated story (you on top, the story underneath, big captions over
+// the bottom of your picture), and "card" for every other scene (the whole scene in a rounded card, captions underneath).
+const SH = { top: 250, bottom: 1536, right: 960, buttonsY: 1100 };
 function fitFont(x, text, weight, size, maxW, fam) { let f = size; x.font = `${weight} ${f}px ${fam}`; while (x.measureText(text).width > maxW && f > 12) { f -= 1; x.font = `${weight} ${f}px ${fam}`; } return f; }
 function wrapCanvas(x, text, maxW) { const out = []; let line = ''; String(text || '').split(/\s+/).filter(Boolean).forEach(w => { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t; }); if (line) out.push(line); return out; }
-function shortBackdrop(W2, H2, fam, title, name) {
-  const b = document.createElement('canvas'); b.width = W2; b.height = H2; const x = b.getContext('2d'), U = W2 / 1080;
-  const g = x.createLinearGradient(0, 0, W2, H2); g.addColorStop(0, '#0d1b2a'); g.addColorStop(1, '#10294a'); x.fillStyle = g; x.fillRect(0, 0, W2, H2);
-  x.fillStyle = 'rgba(255,209,102,.13)'; for (let i = 0; i < 30; i++) { x.beginPath(); x.arc(((i * 337) % 1080) * U, ((i * 211) % 1920) * U, (3 + (i % 4) * 2) * U, 0, 7); x.fill(); }
-  x.textAlign = 'center'; x.textBaseline = 'alphabetic';
-  const gg = x.createLinearGradient(0, 60 * U, 0, 150 * U); gg.addColorStop(0, '#fff3c4'); gg.addColorStop(1, '#e8c15a');
-  x.font = `800 ${fitFont(x, name.toUpperCase(), 800, 92 * U, 960 * U, fam)}px ${fam}`; x.lineWidth = 6 * U; x.strokeStyle = '#0b1522'; x.lineJoin = 'round'; x.strokeText(name.toUpperCase(), W2 / 2, 140 * U); x.fillStyle = gg; x.fillText(name.toUpperCase(), W2 / 2, 140 * U);
-  x.font = `800 ${54 * U}px ${fam}`; x.fillStyle = '#cfe3ff'; const tl2 = wrapCanvas(x, title, 940 * U).slice(0, 3); tl2.forEach((l, i) => x.fillText(l, W2 / 2, (225 + i * 66) * U));
-  x.font = `800 ${54 * U}px ${fam}`; x.fillStyle = '#ffd166'; x.fillText('Like · Share · Subscribe', W2 / 2, 1790 * U);
-  x.font = `500 ${36 * U}px ${fam}`; x.fillStyle = '#8fa6bd'; x.fillText('The full video is on the channel', W2 / 2, 1850 * U);
+/** Which Short layout a scene gets, and the part of the scene to show. Split only when your camera box sits on one side with a story on the other. */
+function shortMode(scene) {
+  const r = scene ? E.camSlot(scene) : null;
+  if (!r || r.mode || r.w < 500 || r.w > 1020) return { split: false };
+  const onRight = r.x >= 900, onLeft = r.x + r.w <= 1020; if (!onRight && !onLeft) return { split: false };
+  const sx = onRight ? 0 : r.x + r.w + 10, sw = onRight ? r.x - 10 : E.W - sx;
+  return { split: true, crop: { x: sx, y: 30, w: sw, h: 920 } };
+}
+/** Boxes (in 1080-grid units) for one layout. */
+function shortBoxes(m) {
+  if (m.split) { const pres = { x: 40, y: 470, w: 1000, h: 430 }, area = { x: 40, y: 920, w: 1000, h: SH.bottom - 10 - 920 }, k = Math.min(area.w / m.crop.w, area.h / m.crop.h), w = m.crop.w * k, h = m.crop.h * k;
+    return { pres, story: { x: 540 - w / 2, y: area.y + (area.h - h) / 2, w, h }, cap: { cx: 540, cy: 870, w: 920, h: 170 } }; }
+  return { card: { x: 40, y: 520, w: 1000, h: 562.5 }, cap: { cx: 500, cy: 1300, w: 820, h: 380 } };
+}
+function shortBackdrop(W2, H2, fam, title, name, m) {
+  const b = document.createElement('canvas'); b.width = W2; b.height = H2; const x = b.getContext('2d'), U = W2 / 1080, B = shortBoxes(m);
+  const g = x.createLinearGradient(0, 0, 0, H2); g.addColorStop(0, '#0b1830'); g.addColorStop(.55, '#0f2747'); g.addColorStop(1, '#081222'); x.fillStyle = g; x.fillRect(0, 0, W2, H2);
+  const glow = x.createRadialGradient(540 * U, 700 * U, 40 * U, 540 * U, 700 * U, 900 * U); glow.addColorStop(0, 'rgba(58,110,165,.45)'); glow.addColorStop(1, 'rgba(58,110,165,0)'); x.fillStyle = glow; x.fillRect(0, 0, W2, H2);
+  x.fillStyle = '#ffd166'; for (let i = 0; i < 34; i++) { x.globalAlpha = .08 + (i % 4) * .03; x.beginPath(); x.arc(((i * 337) % 1080) * U, ((i * 211) % 1920) * U, (3 + (i % 4) * 2) * U, 0, 7); x.fill(); } x.globalAlpha = 1;
+  // channel name in a small gold pill, then the title (one or two lines, as big as fits)
+  x.textAlign = 'center'; x.textBaseline = 'middle';
+  const nm = name.toUpperCase(); x.font = `800 ${30 * U}px ${fam}`; const pw = x.measureText(nm).width + 48 * U;
+  x.fillStyle = 'rgba(255,209,102,.14)'; rrect(x, 540 * U - pw / 2, 262 * U, pw, 50 * U, 25 * U); x.fill(); x.strokeStyle = 'rgba(255,209,102,.6)'; x.lineWidth = 2 * U; x.stroke();
+  x.fillStyle = '#ffd166'; x.fillText(nm, 540 * U, 288 * U);
+  x.textBaseline = 'alphabetic'; x.lineJoin = 'round';
+  let ts = 62 * U, tl2; for (; ;) { x.font = `800 ${ts}px ${fam}`; tl2 = wrapCanvas(x, title, 960 * U); if (tl2.length <= 2 || ts < 36 * U) break; ts -= 2 * U; } tl2 = tl2.slice(0, 2);
+  const tTop = tl2.length === 1 ? 405 * U : 375 * U; tl2.forEach((l, i) => { const yy = tTop + i * ts * 1.12; x.lineWidth = ts * .14; x.strokeStyle = '#06101e'; x.strokeText(l, 540 * U, yy); x.fillStyle = '#fff'; x.fillText(l, 540 * U, yy); });
+  // soft shadows under the boxes (the boxes themselves are drawn each frame)
+  const shadowBox = r => { x.save(); x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 40 * U; x.shadowOffsetY = 14 * U; x.fillStyle = '#0d1b2a'; rrect(x, r.x * U, r.y * U, r.w * U, r.h * U, 36 * U); x.fill(); x.restore(); };
+  if (m.split) { shadowBox(B.pres); shadowBox(B.story); } else shadowBox(B.card);
   return b;
 }
-function shortCaption(c, tl, t, W2, fam) {
+function shortFrame(c, r, U) { c.save(); c.strokeStyle = 'rgba(255,209,102,.55)'; c.lineWidth = 3 * U; rrect(c, r.x * U, r.y * U, r.w * U, r.h * U, 36 * U); c.stroke(); c.restore(); }
+/** A spoken line split into short bites (up to about six words, breaking after commas and full stops), each timed by its length. */
+const shChunkCache = new Map();
+function shortChunks(cap) {
+  const key = cap.start + '|' + cap.text; if (shChunkCache.has(key)) return shChunkCache.get(key);
+  const words = String(cap.text || '').split(/\s+/).filter(Boolean), groups = []; let cur = [];
+  words.forEach((w, i) => { cur.push(w); const left = words.length - i - 1, brk = /[,.;:?!]$/.test(w) && cur.length >= 2; const nx = words[i + 1] || ''; if ((brk || (cur.length >= 6 && !(nx.length <= 2 && cur.length < 8))) && left !== 1) { groups.push(cur); cur = []; } });
+  if (cur.length) groups.push(cur);
+  const lenOf = g => g.join(' ').length + 3, tot = groups.reduce((a, g) => a + lenOf(g), 0) || 1, span = cap.end - cap.start; let t0 = cap.start;
+  const out = groups.map(g => { const d = span * lenOf(g) / tot, wl = g.map(w => w.length + 1), wt = wl.reduce((a, b) => a + b, 0); let acc = 0; const o = { start: t0, end: t0 + d, words: g, wStart: wl.map(l => { const s = t0 + d * acc / wt; acc += l; return s; }) }; t0 += d; return o; });
+  shChunkCache.set(key, out); return out;
+}
+function shortCaption(c, tl, t, W2, fam, m) {
   const U = W2 / 1080, cap = tl.captions.find(k => k.show && t >= k.start && t < k.end); if (!cap) return;
-  const a = Math.min(mkProg(t, cap.start, cap.start + .2), 1 - mkProg(t, cap.end - .2, cap.end)); if (a <= 0) return;
-  c.save(); c.globalAlpha = a; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.lineJoin = 'round';
-  let size = 70 * U, lines; for (; ;) { c.font = `800 ${size}px ${fam}`; lines = wrapCanvas(c, cap.text, 940 * U); if (lines.length * size * 1.22 <= 560 * U || size < 40 * U) break; size -= 2 * U; }
-  const lh = size * 1.22, top = 1040 * U + (560 * U - lines.length * lh) / 2 + size * .85;
-  lines.forEach((l, i) => { c.lineWidth = size * .2; c.strokeStyle = '#05101c'; c.strokeText(l, W2 / 2, top + i * lh); c.fillStyle = '#fff'; c.fillText(l, W2 / 2, top + i * lh); });
+  const ch = shortChunks(cap).find(k => t >= k.start && t < k.end); if (!ch) return;
+  const box = shortBoxes(m).cap, a = Math.min(mkProg(t, cap.start, cap.start + .15), 1 - mkProg(t, cap.end - .15, cap.end)), pop = .9 + .1 * mkEase(mkProg(t, ch.start, ch.start + .14)); if (a <= 0) return;
+  let size = (m.split ? 72 : 76) * U, lines, sp; const maxW = box.w * U;
+  for (; ;) { c.font = `800 ${size}px ${fam}`; sp = c.measureText(' ').width; lines = []; let line = [], lw = 0;
+    ch.words.forEach((w, i) => { const ww = c.measureText(w).width; if (line.length && lw + sp + ww > maxW) { lines.push({ items: line, w: lw }); line = []; lw = 0; } line.push({ w, ww, i }); lw += (line.length > 1 ? sp : 0) + ww; });
+    if (line.length) lines.push({ items: line, w: lw });
+    if (lines.length * size * 1.18 <= box.h * U || size < 40 * U) break; size -= 2 * U; }
+  const lh = size * 1.18, cx = box.cx * U, cy = box.cy * U, top = cy - lines.length * lh / 2 + size * .82, cur = ch.wStart.reduce((k, s, i) => (t >= s ? i : k), 0);
+  c.save(); c.globalAlpha = a; c.translate(cx, cy); c.scale(pop, pop); c.translate(-cx, -cy); c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.lineJoin = 'round';
+  lines.forEach((ln, li) => { let xx = cx - ln.w / 2; const yy = top + li * lh;
+    ln.items.forEach(it => { c.lineWidth = size * .2; c.strokeStyle = '#05101c'; c.strokeText(it.w, xx, yy); c.fillStyle = it.i === cur ? '#ffd166' : '#fff'; c.fillText(it.w, xx, yy); xx += it.ww + sp; }); });
   c.restore();
 }
 /** Speeds speech up without raising its pitch (overlap-add with the best-matching overlap, "WSOLA"). Returns a new, shorter AudioBuffer. */
@@ -1563,7 +1671,8 @@ async function makeOnDevice(opts) {
   try {
     if (!window.VideoEncoder || !window.VideoFrame || !window.AudioEncoder || !window.AudioData) throw new Error('This browser cannot make videos on the device. On iPhone you need iOS 17 or newer in Safari; on Android use a recent Chrome. You can use "Use the GitHub build instead".');
     if (!window.Mp4Muxer) throw new Error('The video tool did not load. Reload the page and try again.');
-    const tl = E.timeline(epU, lang), DUR = tl.duration, FPS = 30, segs = mkSegs(tl, SHORT), SD = segs.reduce((a, x) => a + (x.b - x.a), 0), SPEED = SHORT && SHORT.speed > 1 ? SHORT.speed : 1, OUTD = SD / SPEED, N = Math.round(OUTD * FPS), [W2, H2] = SHORT ? (matchMedia('(pointer:coarse)').matches ? [720, 1280] : [1080, 1920]) : mkFrame(), SR = 48000, U = W2 / 1080, Y0 = SHORT ? Math.round(380 * U) : 0, HS = SHORT ? Math.round(W2 * 9 / 16) : H2;
+    const tl = E.timeline(epU, lang), DUR = tl.duration, FPS = 30, segs = mkSegs(tl, SHORT), SD = segs.reduce((a, x) => a + (x.b - x.a), 0), SPEED = SHORT && SHORT.speed > 1 ? SHORT.speed : 1, OUTD = SD / SPEED, N = Math.round(OUTD * FPS), SR = 48000;
+    let [W2, H2] = SHORT ? [1080, 1920] : mkFrame(); // a Short is always full-size 1080 x 1920 (what Instagram and YouTube expect), 720 x 1280 only if this phone cannot encode that
     if (SHORT && (OUTD > 180 || !N)) throw new Error('A Short can be up to 3 minutes. Untick a scene or two.');
     if (SHORT && !tl.scenes.some(o => o.take)) throw new Error('Record the scenes of this Short first (Scenes tab). A Short needs your voice.');
     const A = window.AudioContext || window.webkitAudioContext; ac = new A();
@@ -1571,8 +1680,12 @@ async function makeOnDevice(opts) {
     mkSt('Checking this device…');
     const vCands = [{ codec: 'avc1.640028', name: 'avc' }, { codec: 'avc1.4d0028', name: 'avc' }, { codec: 'avc1.42001f', name: 'avc' }, { codec: 'vp09.00.40.08', name: 'vp9' }];
     let vcfg = null, vname = '';
-    for (const c of vCands) { const cfg = { codec: c.codec, width: W2, height: H2, bitrate: H2 >= 1080 ? 8e6 : 5e6, framerate: FPS }; try { const r = await VideoEncoder.isConfigSupported(cfg); if (r && r.supported) { vcfg = r.config || cfg; vname = c.name; break; } } catch (e) {} }
+    for (const [w0, h0] of SHORT ? [[1080, 1920], [720, 1280]] : [[W2, H2]]) {
+      for (const c of vCands) { const cfg = { codec: c.codec, width: w0, height: h0, bitrate: h0 >= 1920 ? 10e6 : h0 >= 1080 ? 8e6 : 5e6, framerate: FPS }; try { const r = await VideoEncoder.isConfigSupported(cfg); if (r && r.supported) { vcfg = r.config || cfg; vname = c.name; break; } } catch (e) {} }
+      if (vcfg) { W2 = w0; H2 = h0; break; }
+    }
     if (!vcfg) throw new Error('This browser cannot encode video.');
+    const U = W2 / 1080, Y0 = 0, HS = H2;
     let acfg = null, aname = '';
     for (const c of [{ codec: 'mp4a.40.2', name: 'aac', extra: { aac: { format: 'aac' } } }, { codec: 'mp4a.40.2', name: 'aac' }, { codec: 'opus', name: 'opus' }]) { const cfg = Object.assign({ codec: c.codec, sampleRate: SR, numberOfChannels: 2, bitrate: 160000 }, c.extra || {}); try { const r = await AudioEncoder.isConfigSupported(cfg); if (r && r.supported) { acfg = Object.assign({}, cfg, r.config || {}); aname = c.name; break; } } catch (e) {} }
     if (!acfg) throw new Error('This browser cannot encode sound.');
@@ -1648,29 +1761,46 @@ async function makeOnDevice(opts) {
     const app = E.mount(svg, epU, lang, { channel, preview: false, noCaptions: !!SHORT, motion: motionBeta() ? 'beta' : 'off' }); svg.style.cssText = 'font-family:' + fam.replace(/"/g, "'") + ';';
     const ser = new XMLSerializer(), styleTag = `<defs><style>${fontCss}</style></defs>`;
     const cv = $(IDS.cv); cv.width = W2; cv.height = H2; cv.style.display = 'block'; const c = cv.getContext('2d');
-    const shBg = SHORT ? shortBackdrop(W2, H2, fam, SHORT.title, ((channel.names || {})[lang] || (channel.names || {}).en || 'Oh, I Get It!!')) : null;
-    const raster = async () => {
-      if (shBg) c.drawImage(shBg, 0, 0);
+    // Shorts: the scene is drawn once per frame onto a spare canvas, then placed (or cropped) into the vertical layout
+    const shName = (channel.names || {})[lang] || (channel.names || {}).en || 'Oh, I Get It!!', shBgs = {}, SS = .72 * U, scv = SHORT ? document.createElement('canvas') : null;
+    if (scv) { scv.width = Math.round(E.W * SS); scv.height = Math.round(E.H * SS); }
+    const modeAt = t => { const o = tl.scenes.find(x => t >= x.start && t < x.end) || tl.scenes[tl.scenes.length - 1]; return (o && (o.shMode || (o.shMode = shortMode(o.scene)))) || { split: false }; };
+    const shBgFor = m => shBgs[m.split ? 's' : 'c'] || (shBgs[m.split ? 's' : 'c'] = shortBackdrop(W2, H2, fam, SHORT.title, shName, m));
+    let curMode = { split: false };
+    const raster = async t => {
+      if (SHORT) { curMode = modeAt(t || 0); c.drawImage(shBgFor(curMode), 0, 0); }
       const str = ser.serializeToString(svg).replace(/^<svg[^>]*>/, m => m + styleTag), u = URL.createObjectURL(new Blob([str], { type: 'image/svg+xml;charset=utf-8' }));
-      try { const im = new Image(); im.src = u; try { await im.decode(); } catch (e) { await new Promise((res, rej) => { im.onload = res; im.onerror = () => rej(new Error('The browser could not draw a frame.')); }); } c.drawImage(im, 0, Y0, W2, HS); }
+      try { const im = new Image(); im.src = u; try { await im.decode(); } catch (e) { await new Promise((res, rej) => { im.onload = res; im.onerror = () => rej(new Error('The browser could not draw a frame.')); }); }
+        if (!SHORT) { c.drawImage(im, 0, Y0, W2, HS); return; }
+        const sx = scv.getContext('2d'); sx.clearRect(0, 0, scv.width, scv.height); sx.drawImage(im, 0, 0, scv.width, scv.height);
+        const B = shortBoxes(curMode), box = curMode.split ? B.story : B.card, cr = curMode.split ? curMode.crop : { x: 0, y: 0, w: E.W, h: E.H };
+        c.save(); rrect(c, box.x * U, box.y * U, box.w * U, box.h * U, 36 * U); c.clip(); c.drawImage(scv, cr.x * SS, cr.y * SS, cr.w * SS, cr.h * SS, box.x * U, box.y * U, box.w * U, box.h * U); c.restore(); shortFrame(c, box, U);
+        if (curMode.split) { c.save(); c.fillStyle = '#13263b'; rrect(c, B.pres.x * U, B.pres.y * U, B.pres.w * U, B.pres.h * U, 36 * U); c.fill(); c.restore(); }
+      }
       finally { URL.revokeObjectURL(u); }
     };
     const cutCv = document.createElement('canvas'), feather = document.createElement('canvas'); let cutOK = false, cutNote = '';
     if (takes.some(k => k.slot && k.slot.mode === 'cut')) { mkSt('Loading the cut-out tool (a few MB, first time only)…'); try { await Cutout.ready(); cutOK = true; } catch (err) { cutNote = ' (the cut-out tool could not start on this device: ' + String((err && err.message) || err).slice(0, 140) + '. Soft edges were used instead)'; } }
-    app.render(0); for (let i = 0; i < 3; i++) { await raster(); await new Promise(r => setTimeout(r, 120)); } // lets the fonts settle before the first real frame
+    app.render(0); for (let i = 0; i < 3; i++) { await raster(0); await new Promise(r => setTimeout(r, 120)); } // lets the fonts settle before the first real frame
     const seekTo = (v, t) => new Promise(res => { if (Math.abs(v.currentTime - t) < .002) return res(); let done = false; const f = () => { if (!done) { done = true; v.removeEventListener('seeked', f); res(); } }; v.addEventListener('seeked', f); try { v.currentTime = t; } catch (e) { f(); } setTimeout(f, 800); });
     try { if (navigator.wakeLock) wake = await navigator.wakeLock.request('screen'); } catch (e) {}
     const F = E.FADE, lastScene = tl.scenes.length ? tl.scenes[tl.scenes.length - 1].i : -1, tStart = performance.now();
     for (let f = 0; f < N; f++) {
       if (encErr) throw new Error('The video encoder stopped: ' + (encErr.message || encErr));
-      const tOut = f / FPS * SPEED, sg = segs.find(x => tOut < x.off + (x.b - x.a)) || segs[segs.length - 1], t = sg.a + (tOut - sg.off); app.render(t); await raster();
+      const tOut = f / FPS * SPEED, sg = segs.find(x => tOut < x.off + (x.b - x.a)) || segs[segs.length - 1], t = sg.a + (tOut - sg.off); app.render(t); await raster(t);
       for (const k of takes) {
         if (!k.slot || !k.el) continue; const st = k.o.start, en = k.o.end;
         if (!(t >= st - F / 2 && t < en + F / 2)) continue;
         const op = (k.o === tl.scenes[0] ? 1 : mkEase(mkProg(t, st - F / 2, st + F / 2))) * (k.o.i === lastScene ? 1 : 1 - mkEase(mkProg(t, en - F / 2, en + F / 2))) * mkEase(mkProg(t - st, 0, .35));
         if (op <= 0) continue;
         await seekTo(k.el, Math.min(k.t.out - .04, k.t.in + Math.max(0, t - k.at)));
-        const v = k.el, r = k.slot, sc = W2 / E.W, x = r.x * sc, y = Y0 + r.y * sc, w = r.w * sc, h = r.h * sc, s2 = Math.max(w / k.vw, h / k.vh), dw = k.vw * s2, dh = k.vh * s2;
+        const v = k.el, r = k.slot; let sc = W2 / E.W, x = r.x * sc, y = Y0 + r.y * sc, w = r.w * sc, h = r.h * sc;
+        if (SHORT) { const B = shortBoxes(curMode);
+          if (curMode.split) { // you, big, in the top box: filled edge to edge, keeping your head in view
+            const p = B.pres, px = p.x * U, py = p.y * U, pw = p.w * U, ph = p.h * U, s5 = Math.max(pw / k.vw, ph / k.vh), dw5 = k.vw * s5, dh5 = k.vh * s5;
+            c.save(); c.globalAlpha = op; rrect(c, px, py, pw, ph, 36 * U); c.clip(); c.drawImage(v, px + (pw - dw5) / 2, py + (ph - dh5) * .3, dw5, dh5); c.restore(); shortFrame(c, p, U); continue; }
+          sc = B.card.w * U / E.W; x = B.card.x * U + r.x * sc; y = B.card.y * U + r.y * sc; w = r.w * sc; h = r.h * sc; }
+        const s2 = Math.max(w / k.vw, h / k.vh), dw = k.vw * s2, dh = k.vh * s2;
         if (r.mode === 'cut' && cutOK) { // only you, cut out of your picture, standing on the banner scene
           try { await Cutout.cut(v, cutCv, { w: k.vw, h: k.vh }); } catch (err) { cutOK = false; cutNote = ' (the cut-out stopped part-way: ' + String((err && err.message) || err).slice(0, 140) + '. The rest uses soft edges)'; }
           if (cutOK) { const s4 = Math.min(w / cutCv.width, h / cutCv.height); cutNote = ' (cut-out mask: ' + Cutout.maskMode + ')'; c.save(); c.globalAlpha = op; c.beginPath(); c.rect(x, y, w, h); c.clip(); c.drawImage(cutCv, x + (w - cutCv.width * s4) / 2, y + (h - cutCv.height * s4) / 2, cutCv.width * s4, cutCv.height * s4); c.restore(); continue; }
@@ -1686,7 +1816,7 @@ async function makeOnDevice(opts) {
         }
         c.save(); c.globalAlpha = op; rrect(c, x, y, w, h, r.r * sc); c.clip(); c.drawImage(v, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh); c.restore();
       }
-      if (SHORT) shortCaption(c, tl, t, W2, fam);
+      if (SHORT) shortCaption(c, tl, t, W2, fam, curMode);
       const vf = new VideoFrame(cv, { timestamp: Math.round(f * 1e6 / FPS), duration: Math.round(1e6 / FPS) }); encV.encode(vf, { keyFrame: f % (FPS * 2) === 0 }); vf.close();
       while (encV.encodeQueueSize > 8) await new Promise(r => setTimeout(r, 5));
       if (f % 6 === 0) {
@@ -1770,6 +1900,7 @@ function thRobot(c, x, y, s) { // friendly shopping robot, feet at (x, y)
 }
 function thDraw(o) {
   const W = o.W, H = o.H, sh = o.short, right = o.side === 'right', cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
+  const T0 = sh && o.safe ? H * .125 : 0, CH = sh && o.safe ? H * .75 : H; // words band: whole picture, or the middle 3:4 for a Reel cover
   const fam = (getComputedStyle(document.documentElement).getPropertyValue('--ex-font').trim() || "'DM Sans', sans-serif"), F = px => `800 ${px}px ${fam}`;
   const ph = sh ? H * .46 : H * 1.0, asp = o.photo ? (o.photo.width || o.photo.naturalWidth) / (o.photo.height || o.photo.naturalHeight) : 1, pw = ph * asp;
   const px = sh ? (right ? W - pw * .94 : -pw * .06) : (right ? W - pw * .93 : -pw * .07), py = H - ph * (sh ? .98 : .97), fx = px + pw / 2, fy = py + ph * .33;
@@ -1779,7 +1910,7 @@ function thDraw(o) {
   // words
   const col0 = sh ? W * .06 : (right ? W * .045 : W * .43), colW = sh ? W * .88 : W * .53, lines = [o.l1, o.l2, o.l3].map(x => String(x || '').toUpperCase().trim());
   const mx = sh ? [190, 150, 190] : [108, 88, 104], sz = lines.map((t, i) => t ? thFit(c, t, F, mx[i], colW - (i === 2 ? 60 : 0)) : 0);
-  let y = sh ? H * .055 : H * .07;
+  let y = sh ? T0 + CH * .055 : H * .07;
   if (o.tag) { c.font = F(sh ? 44 : 28); const tw = c.measureText(o.tag).width + 40, th = sh ? 70 : 46; c.fillStyle = '#ffd166'; c.beginPath(); c.roundRect(col0, y, tw, th, th / 2); c.fill(); c.fillStyle = '#0b1522'; c.textBaseline = 'middle'; c.fillText(o.tag, col0 + 20, y + th / 2 + 2); y += th + (sh ? 30 : 18); }
   c.textBaseline = 'alphabetic'; c.lineJoin = 'round';
   lines.forEach((t, i) => { if (!t) return; const s = sz[i]; y += s * .88 + (i === 2 ? s * .26 : 0); c.font = F(s);
@@ -1788,8 +1919,8 @@ function thDraw(o) {
   // robot and question marks
   const rs = sh ? 1.7 : .72; if (o.robot) thRobot(c, sh ? (right ? W * .22 : W * .78) : (right ? W * .17 : W * .83), H - (sh ? H * .035 : H * .012), rs);
   if (o.robot) { c.font = F(sh ? 220 : 120); c.textAlign = 'center'; c.lineWidth = 14; c.strokeStyle = '#050b16'; c.fillStyle = '#ffd166';
-  (sh ? [[W * .1, H * .6, -.2], [W * .46, H * .56, .15]] : [[W * (right ? .33 : .67), H * .8, .2], [W * (right ? .44 : .56), H * .9, -.15]]).forEach(([a, b, r]) => { c.save(); c.translate(a, b); c.rotate(r); c.strokeText('?', 0, 0); c.fillText('?', 0, 0); c.restore(); }); c.textAlign = 'left'; }
-  c.font = F(sh ? 46 : 28); c.fillStyle = '#ffd166'; c.strokeStyle = '#050b16'; c.lineWidth = 8; const brand = 'OH, I GET IT!!'; const bx = sh ? W * .94 - c.measureText(brand).width : (right ? W * .04 : W * .96 - c.measureText(brand).width); const by = sh ? H * .055 + 48 : H - 22; c.strokeText(brand, bx, by); c.fillText(brand, bx, by);
+  (sh ? [[W * .1, T0 + CH * .6, -.2], [W * .46, T0 + CH * .56, .15]] : [[W * (right ? .33 : .67), H * .8, .2], [W * (right ? .44 : .56), H * .9, -.15]]).forEach(([a, b, r]) => { c.save(); c.translate(a, b); c.rotate(r); c.strokeText('?', 0, 0); c.fillText('?', 0, 0); c.restore(); }); c.textAlign = 'left'; }
+  c.font = F(sh ? 46 : 28); c.fillStyle = '#ffd166'; c.strokeStyle = '#050b16'; c.lineWidth = 8; const brand = 'OH, I GET IT!!'; const bx = sh ? W * .94 - c.measureText(brand).width : (right ? W * .04 : W * .96 - c.measureText(brand).width); const by = sh ? T0 + CH * .055 + 48 : H - 22; c.strokeText(brand, bx, by); c.fillText(brand, bx, by);
   // you: glowing sticker outline when cut out, a framed photo otherwise
   if (o.photo) {
     if (o.cut) { const sil = document.createElement('canvas'); sil.width = Math.ceil(pw) + 40; sil.height = Math.ceil(ph) + 40; const sx = sil.getContext('2d'); sx.drawImage(o.photo, 20, 20, pw, ph); sx.globalCompositeOperation = 'source-in'; sx.fillStyle = '#fff'; sx.fillRect(0, 0, sil.width, sil.height);
