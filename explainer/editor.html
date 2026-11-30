@@ -75,7 +75,7 @@ canvas.camv{object-fit:contain}
 <header>
   <h1>💡 Episode Editor</h1>
   <label class="muted" style="font-size:12px;white-space:nowrap"><input type="checkbox" id="motionBeta" style="width:auto"> Motion beta</label>
-  <select id="epSel" style="width:auto"></select><span class="muted" style="font-size:12px">build 30 Nov 23:10 · Logo on posters, robot tapping card</span>
+  <select id="epSel" style="width:auto"></select><span class="muted" style="font-size:12px">build 30 Nov 23:40 · Reel: story fills the frame, Make Reel first</span>
 </header>
 <nav class="tabs" id="mainTabs" style="padding:10px 16px 0;max-width:1500px;margin:0 auto"><button class="tab on" data-main="edit">✏️ Scenes</button><button class="tab" data-main="video">🎬 Video</button><button class="tab" data-main="shorts">📱 Shorts</button><button class="tab" data-main="config">⚙️ Configuration</button></nav>
 <main>
@@ -195,14 +195,14 @@ canvas.camv{object-fit:contain}
       <div class="row"><button class="pri" id="thDl">⬇ Save this thumbnail</button><button id="thDlAll">⬇ Save both</button></div>
     </div>
     <div class="box" id="shortsBox" data-tab="video">
-      <b>Make Shorts</b> <span class="pill" id="shLang"></span>
-      <p class="muted" style="margin:4px 0 8px">A Short is a full-size vertical video (1080 × 1920) made for Instagram Reels and YouTube Shorts. When you are on camera beside a story, you fill the top and the story sits underneath; other scenes sit in a rounded card. Big captions show a few words at a time, and all words stay clear of the Reels buttons and caption area. Pick a suggested Short or tick your own scenes. Under 60 seconds works best. Make the full video first, or in any order: both use the same recordings.</p>
+      <b style="font-size:18px">📱 Make the Reel / Short</b> <span class="pill" id="shLang"></span>
+      <p class="muted" style="margin:4px 0 8px">Makes the vertical video (1080 × 1920) for Instagram Reels and YouTube Shorts on this phone. Pick the Short below (or tick scenes), then tap Make. When it is done: Share, then Save Video, then post it from the Instagram app. Under 60 seconds works best. Make the full video first, or in any order: both use the same recordings.</p>
       <div id="shSug"></div>
       <div id="shPick" style="margin:8px 0"></div>
       <div id="shTot" class="muted"></div>
       <div class="fld"><label for="shSpeed">Speed (voice keeps its normal pitch)</label><select id="shSpeed"><option value="1">Normal speed (1×)</option><option value="1.1">1.1× faster</option><option value="1.2">1.2× faster</option><option value="1.3">1.3× faster</option><option value="1.5">1.5× faster</option></select></div>
       <div class="fld"><label for="shTitle">Title shown at the top of the Short</label><input id="shTitle"></div>
-      <label class="row" style="gap:8px;align-items:center;margin:0 0 8px"><input type="checkbox" id="shIntro" checked style="width:auto"> Open with my Short thumbnail (first second), so the Reel starts on a title picture</label>
+      <label style="display:flex;gap:8px;align-items:flex-start;margin:0 0 8px"><input type="checkbox" id="shIntro" checked style="width:auto;margin-top:3px"> Open with my Short thumbnail (first second), so the Reel starts on a title picture</label>
       <button class="pri" id="shGo">📱 Make this Short on this device</button>
       <canvas id="shCanvas" style="display:none;width:60%;max-width:300px;border-radius:8px;margin-top:8px;background:#000"></canvas>
       <div id="shBar" style="height:6px;border-radius:3px;background:var(--line);margin-top:8px"><i style="display:block;height:100%;width:0;border-radius:3px;background:var(--good)"></i></div>
@@ -1573,7 +1573,8 @@ function aacChunk(c, m, st, muxer, aname, SR) {
 // ---- Short preview (Scenes tab): for a Short episode, a live 9:16 picture made the same way as the finished Short
 const SP = { app: null, svg: null, busy: false, again: false, css: '', cssKey: '', bgs: {}, t: 0, last: 0, face: {}, intro: null };
 const isShortEp = () => !!ep && (shortIds.includes(ep.id) || /^short-/.test(ep.id || ''));
-function spReset() { SP.app = null; SP.bgs = {}; SP.intro = null; if (SP.hold) { SP.hold.remove(); SP.hold = null; } spSoon(); }
+function shOrder() { const mb = $('makeBox'), sb = $('shortsBox'), tb = $('thumbBox'); if (!mb || !sb) return; if (isShortEp()) mb.parentNode.insertBefore(sb, mb); else tb.after(sb); }
+function spReset() { shOrder(); SP.app = null; SP.bgs = {}; SP.intro = null; if (SP.hold) { SP.hold.remove(); SP.hold = null; } spSoon(); }
 function spSoon() {
   const box = $('shPrevBox'); if (!box) return; const on = isShortEp(); box.style.display = on ? '' : 'none'; if (!on) return;
   const now = performance.now(); clearTimeout(SP.tm);
@@ -1601,14 +1602,15 @@ async function spRender() {
     const str = new XMLSerializer().serializeToString(SP.svg).replace(/^<svg[^>]*>/, x => x + `<defs><style>${SP.css}</style></defs>`), u = URL.createObjectURL(new Blob([str], { type: 'image/svg+xml;charset=utf-8' }));
     try { const im = new Image(); im.src = u; await im.decode(); const B = shortBoxes(m), box = m.split ? B.story : B.card, cr = m.split ? m.crop : { x: 0, y: 0, w: E.W, h: E.H }, k = .72 * U;
       const scv = SP.scv || (SP.scv = document.createElement('canvas')); if (scv.width !== Math.round(E.W * k)) { scv.width = Math.round(E.W * k); scv.height = Math.round(E.H * k); } const sx = scv.getContext('2d'); sx.clearRect(0, 0, scv.width, scv.height); sx.drawImage(im, 0, 0, scv.width, scv.height);
-      c.save(); rrect(c, box.x * U, box.y * U, box.w * U, box.h * U, 36 * U); c.clip(); c.drawImage(scv, cr.x * k, cr.y * k, cr.w * k, cr.h * k, box.x * U, box.y * U, box.w * U, box.h * U); c.restore(); shortFrame(c, box, U);
+      c.save(); rrect(c, box.x * U, box.y * U, box.w * U, box.h * U, (box.r ?? 36) * U); c.clip(); c.drawImage(scv, cr.x * k, cr.y * k, cr.w * k, cr.h * k, box.x * U, box.y * U, box.w * U, box.h * U); c.restore(); shortFrame(c, box, U);
       // your camera picture, from the recording the preview is playing
       const r = E.camSlot(o.scene), v = o.take ? media[o.take.file] : null, op = mkEase(mkProg(t - o.start, 0, .35));
-      if (m.split) { const p = B.pres; c.save(); c.fillStyle = '#13263b'; rrect(c, p.x * U, p.y * U, p.w * U, p.h * U, 36 * U); c.fill(); c.restore(); }
+      if (m.split) drawLogoBadge(c, 24 * U, (B.story.y + 18) * U, 64 * U, name, fam, false);
+      if (m.split) { const p = B.pres; c.save(); c.fillStyle = '#13263b'; rrect(c, p.x * U, p.y * U, p.w * U, p.h * U, (p.r ?? 36) * U); c.fill(); c.restore(); }
       if (r && v && v.tagName === 'VIDEO' && v.readyState >= 2 && v.videoWidth && op > 0) {
         let x, y, w, h; if (m.split) { const p = B.pres; x = p.x * U; y = p.y * U; w = p.w * U; h = p.h * U; } else { const sc = B.card.w * U / E.W; x = B.card.x * U + r.x * sc; y = B.card.y * U + r.y * sc; w = r.w * sc; h = r.h * sc; }
         const fk = o.take.file; if (m.split && !(fk in SP.face)) { SP.face[fk] = null; personBox(v).then(fb => { SP.face[fk] = fb; spSoon(); }); }
-        c.save(); c.globalAlpha = op; rrect(c, x, y, w, h, (m.split ? 36 * U : (r.r || 0) * B.card.w * U / E.W)); c.clip();
+        c.save(); c.globalAlpha = op; rrect(c, x, y, w, h, (m.split ? (B.pres.r ?? 36) * U : (r.r || 0) * B.card.w * U / E.W)); c.clip();
         if (m.split) drawFace(c, v, v.videoWidth, v.videoHeight, x, y, w, h, SP.face[fk]); else { const s2 = Math.max(w / v.videoWidth, h / v.videoHeight), dw = v.videoWidth * s2, dh = v.videoHeight * s2; c.drawImage(v, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh); } c.restore();
       }
       if (m.split) shortFrame(c, B.pres, U);
@@ -1634,14 +1636,16 @@ function shortMode(scene) {
   const r = scene ? E.camSlot(scene) : null;
   if (!r || r.mode || r.w < 500 || r.w > 1020) return { split: false };
   const onRight = r.x >= 900, onLeft = r.x + r.w <= 1020; if (!onRight && !onLeft) return { split: false };
-  const sx = onRight ? 0 : r.x + r.w + 10, sw = onRight ? r.x - 10 : E.W - sx;
-  return { split: true, crop: { x: sx, y: 112, w: sw, h: 818 } }; // from just under the logo to just under the small notes
+  let sx = onRight ? 0 : r.x + r.w + 10, sw = onRight ? r.x - 10 : E.W - sx;
+  if ((E.SCENES[scene.type] || {}).camera) { const cx = sx + sw / 2; sw = Math.min(sw, 1080); sx = cx - sw / 2; } // the story half, without its outer margin
+  return { split: true, crop: { x: sx, y: 150, w: sw, h: 780 } }; // from under the scene's own logo to just under the small notes // from just under the logo to just under the small notes
 }
 /** Boxes (in 1080-grid units) for one layout. */
 function shortBoxes(m) {
   if (m.split) { // you on top (tall enough for a phone picture's face), captions in their own band, the story as big as fits underneath
-    const pres = { x: 40, y: 330, w: 1000, h: 560 }, area = { x: 20, y: 1030, w: 1040, h: 580 }, k = Math.min(area.w / m.crop.w, area.h / m.crop.h), w = m.crop.w * k, h = m.crop.h * k;
-    return { pres, story: { x: 540 - w / 2, y: area.y, w, h }, cap: { cx: 525, cy: 960, w: 880, h: 130 } }; }
+    // edge to edge: the story is the main thing, so it gets the full width and most of the height; you sit above it, captions between
+    const pres = { x: 0, y: 96, w: 1080, h: 600, r: 0 }, k = 1080 / m.crop.w, h = Math.min(1920 - 860, m.crop.h * k);
+    return { pres, story: { x: 0, y: 860, w: 1080, h, r: 0 }, cap: { cx: 540, cy: 778, w: 980, h: 150 } }; }
   return { card: { x: 40, y: 520, w: 1000, h: 562.5 }, cap: { cx: 500, cy: 1300, w: 820, h: 380 } };
 }
 function shortBackdrop(W2, H2, fam, title, name, m) {
@@ -1651,16 +1655,17 @@ function shortBackdrop(W2, H2, fam, title, name, m) {
   x.fillStyle = '#ffd166'; for (let i = 0; i < 34; i++) { x.globalAlpha = .08 + (i % 4) * .03; x.beginPath(); x.arc(((i * 337) % 1080) * U, ((i * 211) % 1920) * U, (3 + (i % 4) * 2) * U, 0, 7); x.fill(); } x.globalAlpha = 1;
   // channel name in a small gold pill, then the title (one or two lines, as big as fits)
   x.textAlign = 'center'; x.textBaseline = 'middle';
-  { const bh = 62 * U; x.font = `800 ${Math.round(bh * .46)}px ${fam}`; const bw = bh * 1.05 + x.measureText(name).width + bh * .45; drawLogoBadge(x, 540 * U - bw / 2, 256 * U, bh, name, fam, false); } // the channel logo
+  if (!m.split) { const bh = 62 * U; x.font = `800 ${Math.round(bh * .46)}px ${fam}`; const bw = bh * 1.05 + x.measureText(name).width + bh * .45; drawLogoBadge(x, 540 * U - bw / 2, 256 * U, bh, name, fam, false); } // the channel logo
   x.textBaseline = 'alphabetic'; x.lineJoin = 'round';
   let ts = 62 * U, tl2 = []; if (!m.split) for (; ;) { x.font = `800 ${ts}px ${fam}`; tl2 = wrapCanvas(x, title, 960 * U); if (tl2.length <= 2 || ts < 36 * U) break; ts -= 2 * U; } tl2 = tl2.slice(0, 2); // the split layout shows the title inside the story, so it is not repeated here
   const tTop = tl2.length === 1 ? 405 * U : 375 * U; tl2.forEach((l, i) => { const yy = tTop + i * ts * 1.12; x.lineWidth = ts * .14; x.strokeStyle = '#06101e'; x.strokeText(l, 540 * U, yy); x.fillStyle = '#fff'; x.fillText(l, 540 * U, yy); });
   // soft shadows under the boxes (the boxes themselves are drawn each frame)
-  const shadowBox = r => { x.save(); x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 40 * U; x.shadowOffsetY = 14 * U; x.fillStyle = '#0d1b2a'; rrect(x, r.x * U, r.y * U, r.w * U, r.h * U, 36 * U); x.fill(); x.restore(); };
-  if (m.split) { shadowBox(B.pres); shadowBox(B.story); } else shadowBox(B.card);
+  const shadowBox = r => { x.save(); x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 40 * U; x.shadowOffsetY = 14 * U; x.fillStyle = '#0d1b2a'; rrect(x, r.x * U, r.y * U, r.w * U, r.h * U, (r.r ?? 36) * U); x.fill(); x.restore(); };
+  if (m.split) { shadowBox(B.pres); shadowBox(B.story); const y0 = (B.story.y + B.story.h) * U, gb = x.createLinearGradient(0, y0, 0, H2); gb.addColorStop(0, '#1a3858'); gb.addColorStop(1, '#0c1a2e'); x.fillStyle = gb; x.fillRect(0, y0 - 2 * U, W2, H2 - y0 + 2 * U); } // the story's background runs on to the bottom, under Instagram's caption
+  else shadowBox(B.card);
   return b;
 }
-function shortFrame(c, r, U) { c.save(); c.strokeStyle = 'rgba(255,209,102,.55)'; c.lineWidth = 3 * U; rrect(c, r.x * U, r.y * U, r.w * U, r.h * U, 36 * U); c.stroke(); c.restore(); }
+function shortFrame(c, r, U) { if (r.r === 0) return; c.save(); c.strokeStyle = 'rgba(255,209,102,.55)'; c.lineWidth = 3 * U; rrect(c, r.x * U, r.y * U, r.w * U, r.h * U, 36 * U); c.stroke(); c.restore(); }
 /** A spoken line split into short bites (up to about six words, breaking after commas and full stops), each timed by its length. */
 const shChunkCache = new Map();
 function shortChunks(cap) {
@@ -1862,8 +1867,9 @@ async function makeOnDevice(opts) {
         if (!SHORT) { c.drawImage(im, 0, Y0, W2, HS); return; }
         const sx = scv.getContext('2d'); sx.clearRect(0, 0, scv.width, scv.height); sx.drawImage(im, 0, 0, scv.width, scv.height);
         const B = shortBoxes(curMode), box = curMode.split ? B.story : B.card, cr = curMode.split ? curMode.crop : { x: 0, y: 0, w: E.W, h: E.H };
-        c.save(); rrect(c, box.x * U, box.y * U, box.w * U, box.h * U, 36 * U); c.clip(); c.drawImage(scv, cr.x * SS, cr.y * SS, cr.w * SS, cr.h * SS, box.x * U, box.y * U, box.w * U, box.h * U); c.restore(); shortFrame(c, box, U);
-        if (curMode.split) { c.save(); c.fillStyle = '#13263b'; rrect(c, B.pres.x * U, B.pres.y * U, B.pres.w * U, B.pres.h * U, 36 * U); c.fill(); c.restore(); }
+        c.save(); rrect(c, box.x * U, box.y * U, box.w * U, box.h * U, (box.r ?? 36) * U); c.clip(); c.drawImage(scv, cr.x * SS, cr.y * SS, cr.w * SS, cr.h * SS, box.x * U, box.y * U, box.w * U, box.h * U); c.restore(); shortFrame(c, box, U);
+        if (curMode.split) drawLogoBadge(c, 24 * U, (B.story.y + 18) * U, 64 * U, shName, fam, false);
+        if (curMode.split) { c.save(); c.fillStyle = '#13263b'; rrect(c, B.pres.x * U, B.pres.y * U, B.pres.w * U, B.pres.h * U, (B.pres.r ?? 36) * U); c.fill(); c.restore(); }
       }
       finally { URL.revokeObjectURL(u); }
     };
@@ -1887,7 +1893,7 @@ async function makeOnDevice(opts) {
         if (SHORT) { const B = shortBoxes(curMode);
           if (curMode.split) { // you, big, in the top box: filled edge to edge, keeping your head in view
             const p = B.pres, px = p.x * U, py = p.y * U, pw = p.w * U, ph = p.h * U;
-            c.save(); c.globalAlpha = op; rrect(c, px, py, pw, ph, 36 * U); c.clip(); drawFace(c, v, k.vw, k.vh, px, py, pw, ph, k.face); c.restore(); shortFrame(c, p, U); continue; }
+            c.save(); c.globalAlpha = op; rrect(c, px, py, pw, ph, (p.r ?? 36) * U); c.clip(); drawFace(c, v, k.vw, k.vh, px, py, pw, ph, k.face); c.restore(); shortFrame(c, p, U); continue; }
           sc = B.card.w * U / E.W; x = B.card.x * U + r.x * sc; y = B.card.y * U + r.y * sc; w = r.w * sc; h = r.h * sc; }
         const s2 = Math.max(w / k.vw, h / k.vh), dw = k.vw * s2, dh = k.vh * s2;
         if (r.mode === 'cut' && cutOK) { // only you, cut out of your picture, standing on the banner scene
