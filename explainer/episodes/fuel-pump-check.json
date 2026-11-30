@@ -54,27 +54,33 @@
    }
   },
   {
-   "type": "act",
+   "type": "checkout",
    "data": {
-    "backdrop": "",
-    "sky": "day",
-    "weather": "",
-    "view": "auto"
+    "steps": [
+     "arrive | 1",
+     "scan | 1",
+     "pay | 1",
+     "ok | 1",
+     "pumpq | 2"
+    ],
+    "items": [
+     "milk | 3.20",
+     "bread | 2.80",
+     "cheese | 5.90",
+     "apple | 3.50"
+    ]
    },
    "lang": {
     "en": {
      "heading": "Why Pumps Are Different",
-     "cast": [
-      "Sam: man",
-      "Raj: cashier"
-     ],
+     "cur": "$",
+     "sign": "CORNER SHOP",
+     "ask": "Exactly $15.40?",
+     "okText": "Yes ✓",
+     "pumpAsk": "$5 or $80?",
      "lines": [
       "In a normal store, the cashier scans your items, sees a fixed total, say fifteen dollars forty, and asks your bank for that exact amount.",
       "A self-service pump has a problem: before you lift the nozzle, it doesn't know whether you're buying five dollars of fuel for a scooter or eighty dollars for a truck."
-     ],
-     "acts": [
-      "Sam walks to Raj, gives Raj a card, pop up: receipt, tick",
-      "pop up: scooter, car, question"
      ]
     }
    }
