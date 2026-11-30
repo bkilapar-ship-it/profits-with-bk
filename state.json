@@ -2,7 +2,7 @@
  "version": 1,
  "status": "running",
  "startedAt": "2026-09-26",
- "lastEntryRunDate": "2026-11-27",
+ "lastEntryRunDate": "2026-11-30",
  "lastExitRunDate": "2026-11-25",
  "spyBaseline": 764.95,
  "positions": {
@@ -19,7 +19,7 @@
    "target": 60.63,
    "stop": 46,
    "ocoOrderId": "d7b2ba9c-0295-4406-a6b1-ff6939a9d77d",
-   "now": 57.46
+   "now": 59.44
   },
   "VEEV": {
    "strategy": "dip",
@@ -34,10 +34,27 @@
    "target": 281.29,
    "stop": 239.9,
    "ocoOrderId": "3f3408af-1bf8-4f78-8777-f04398ac5d9a",
-   "now": 271.6
+   "now": 268.13
   }
  },
- "pendingEntries": {},
+ "pendingEntries": {
+  "CHTR": {
+   "orderId": "d2ae0d9b-10bc-4bf9-9fa0-eea960fe6a7f",
+   "strategy": "rip",
+   "side": "short",
+   "tag": "normal",
+   "pool": "sp500",
+   "size": 5204.051280000001,
+   "shares": 34,
+   "limit": 150.79,
+   "opg": false,
+   "forDate": "2026-11-30",
+   "signalDate": "2026-11-27",
+   "signalClose": 153.87,
+   "atr": 7.97,
+   "placedAt": "2026-11-30T14:32:16.513Z"
+  }
+ },
  "pendingCloses": {},
  "trades": [
   {
@@ -1656,23 +1673,32 @@
    "value": 96268,
    "pct": -3.73,
    "spy": null
+  },
+  {
+   "d": "2026-11-30",
+   "value": 96371,
+   "pct": -3.63,
+   "spy": -4.16
   }
  ],
  "lastOrders": {
-  "forDate": "2026-11-27",
-  "entries": [],
-  "skipped": [
+  "forDate": "2026-11-30",
+  "entries": [
    {
-    "ticker": "5 non-S&P",
-    "strategy": "dip",
-    "reason": "Signals outside the S&P 500 below the $100M/day floor for stocks outside the S&P 500"
-   },
-   {
-    "ticker": "2 non-S&P",
-    "strategy": "dip",
-    "reason": "Signals outside the S&P 500 limit of 2 open positions outside the S&P 500 reached (keeping room for S&P signals)"
+    "rank": 1,
+    "ticker": "CHTR",
+    "strategy": "rip",
+    "tag": "normal",
+    "pool": "sp500",
+    "opg": false,
+    "size": 5204.05,
+    "shares": 34,
+    "limit": 150.79,
+    "vs200": -2.45,
+    "chg5d": 15.54
    }
   ],
+  "skipped": [],
   "queued": false
  },
  "lastExits": {
