@@ -303,7 +303,7 @@
           el('rect', { x: -10, y: 560, width: 920, height: 14, rx: 7, fill: '#3a4a60', opacity: .9 }, sg);
           const tg1 = pill(sg, 160, 118, 330, 'Cheapest: detergent, soap', '#2a9d8f', '#fff'), tg2 = pill(sg, 740, 118, 330, 'Best quality: milk, cheese', '#ffd166', '#1b2433');
           const pw = el('g', {}, sg), PP = makePerson(pw, { shirt: '#4cc9f0', shirtB: '#3a9bbd' });
-          const bub = el('g', {}, sg); el('rect', { x: 280, y: 255, width: 340, height: 120, rx: 30, fill: '#fff', stroke: '#05101c', 'stroke-width': 4 }, bub); txt(bub, 450, 305, 'Two shops?', 36, 800, '#1b2433', { max: 300 }); txt(bub, 450, 350, 'Such a hassle…', 34, 800, '#1b2433', { max: 300 });
+          const bub = el('g', {}, sg); el('rect', { x: 280, y: 190, width: 340, height: 120, rx: 30, fill: '#fff', stroke: '#05101c', 'stroke-width': 4 }, bub); txt(bub, 450, 240, 'Two shops?', 36, 800, '#1b2433', { max: 300 }); txt(bub, 450, 285, 'Such a hassle…', 34, 800, '#1b2433', { max: 300 }); // above the walking person's head
           const ag = el('g', {}, sg); el('circle', { r: 62, fill: '#0b1522', stroke: '#ffd166', 'stroke-width': 6 }, ag); ico(ag, 'agent', .85);
           const t1 = pill(sg, 160, 56, 110, '✓', '#16a34a', '#fff'), t2 = pill(sg, 740, 56, 110, '✓', '#16a34a', '#fff');
           const bas = el('g', {}, sg); el('circle', { r: 100, fill: '#0b1522', opacity: .92, stroke: '#ffd166', 'stroke-width': 6 }, bas); ico(bas, 'basket', 1.1);
@@ -336,13 +336,15 @@
             const s1 = shop(20, '#2a9d8f', 'SHOP A', ['detergent', 'soap']), s2 = shop(600, '#e76f51', 'SHOP B', ['detergent', 'soap']);
             el('rect', { x: -10, y: 560, width: 920, height: 14, rx: 7, fill: '#3a4a60', opacity: .9 }, sg);
             const pwr = el('g', {}, sg), PP = makePerson(pwr, { shirt: '#4cc9f0', shirtB: '#3a9bbd' });
-            const need = el('g', {}, sg); el('rect', { x: 290, y: 230, width: 320, height: 150, rx: 30, fill: '#fff', stroke: '#05101c', 'stroke-width': 4 }, need); txt(need, 450, 276, 'I need:', 34, 800, '#1b2433', { max: 280 });
-            { const i1 = ico(need, 'detergent', .6), i2 = ico(need, 'soap', .6); i1.setAttribute('transform', 'translate(395,330) scale(.62)'); i2.setAttribute('transform', 'translate(505,330) scale(.62)'); }
+            // speech bubbles sit above the shopper's head (head top is at about y 343), with a little tail pointing down to it
+            const tail = (par, y0) => el('path', { d: `M432 ${y0 - 2} L450 ${y0 + 20} L468 ${y0 - 2}`, fill: '#fff', stroke: '#05101c', 'stroke-width': 4, 'stroke-linejoin': 'round' }, par);
+            const need = el('g', {}, sg); tail(need, 315); el('rect', { x: 290, y: 165, width: 320, height: 150, rx: 30, fill: '#fff', stroke: '#05101c', 'stroke-width': 4 }, need); txt(need, 450, 211, 'I need:', 34, 800, '#1b2433', { max: 280 });
+            { const i1 = ico(need, 'detergent', .6), i2 = ico(need, 'soap', .6); i1.setAttribute('transform', 'translate(395,265) scale(.62)'); i2.setAttribute('transform', 'translate(505,265) scale(.62)'); }
             const ag = el('g', {}, sg); el('circle', { r: 62, fill: '#0b1522', stroke: '#ffd166', 'stroke-width': 6 }, ag); ico(ag, 'agent', .85);
             const tgA = pill(sg, 160, 118, 190, '£7.40', '#264653', '#fff'), tgB = pill(sg, 740, 118, 190, '£7.10', '#2a9d8f', '#fff');
             const lim = pill(sg, 450, 56, 500, 'Pays inside your limit ✓', '#ffd166', '#1b2433'), cdi = el('g', {}, sg); { const w2 = el('g', { transform: 'scale(.55)' }, cdi); cardIcon(w2, 'card'); }
             const hi = el('rect', { x: 585, y: 160, width: 310, height: 415, rx: 18, fill: 'none', stroke: '#2a9d8f', 'stroke-width': 10 }, sg), win = pill(sg, 740, 610, 300, 'Shop B wins ✓', '#16a34a', '#fff');
-            const ask = el('g', {}, sg); el('rect', { x: 215, y: 215, width: 470, height: 150, rx: 34, fill: '#fff', stroke: '#05101c', 'stroke-width': 4 }, ask); txt(ask, 450, 275, 'What else could an', 36, 800, '#1b2433', { max: 420 }); txt(ask, 450, 325, 'AI agent pay for?', 36, 800, '#1b2433', { max: 420 });
+            const ask = el('g', {}, sg); tail(ask, 315); el('rect', { x: 215, y: 170, width: 470, height: 145, rx: 34, fill: '#fff', stroke: '#05101c', 'stroke-width': 4 }, ask); txt(ask, 450, 228, 'What else could an', 36, 800, '#1b2433', { max: 420 }); txt(ask, 450, 278, 'AI agent pay for?', 36, 800, '#1b2433', { max: 420 });
             storyFn = t => {
               const inA = ease(prog(t, tA, tA + .6)), bq = prog(t, tA + .3, tA + .8) * (1 - prog(t, tBe - .2, tBe + .2));
               s1.setAttribute('opacity', inA); s2.setAttribute('opacity', inA); s1.setAttribute('transform', `translate(${(1 - inA) * -300},0)`); s2.setAttribute('transform', `translate(${(1 - inA) * 300},0)`);
