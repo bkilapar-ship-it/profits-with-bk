@@ -2443,6 +2443,82 @@
     },
   };
 
+  const pfShopDef = ['arrive | 1', 'scan | 1', 'pay | 1', 'ok | 1', 'pumpq | 2'];
+  SCENES.checkout = {
+    label: 'Shop checkout: basket, cashier scans each item, a fixed total, card paid (then the pump question)', base: 10, captions: true,
+    fields: [
+      { k: 'heading', per: 'lang', kind: 'text', label: 'Heading on top' },
+      { k: 'steps', per: 'data', kind: 'lines', label: 'Steps, one per line as: step | spoken line. Steps: arrive, scan, pay, ok, pumpq' },
+      { k: 'items', per: 'data', kind: 'lines', label: 'Items scanned, one per line as: picture | price (up to 4)' },
+      { k: 'cur', per: 'lang', kind: 'text', label: 'Currency sign' },
+      { k: 'sign', per: 'lang', kind: 'text', label: 'Shop sign' },
+      { k: 'ask', per: 'lang', kind: 'text', label: 'What the till asks the bank' },
+      { k: 'okText', per: 'lang', kind: 'text', label: 'Bank answer' },
+      { k: 'pumpAsk', per: 'lang', kind: 'text', label: 'The pump question' },
+      { k: 'note', per: 'lang', kind: 'text', label: 'Small note or source at the bottom (optional)' },
+      { k: 'lines', per: 'lang', kind: 'lines', label: 'What you say' },
+    ],
+    defaults: { data: { steps: pfShopDef, items: ['milk | 1.40', 'bread | 1.20', 'cheese | 3.50', 'apple | 0.90'] }, lang: { heading: 'At the shop', cur: '£', sign: 'CORNER SHOP', ask: 'Exactly £7.00?', okText: 'Yes ✓', pumpAsk: '£5 or £80?', lines: ['At a shop, the total is known before you pay.', 'At a pump, it is not.'] } },
+    need(s) { const d = sceneData(s); return Math.max(7, (d.steps || pfShopDef).length * 1.8 + 1); },
+    build(g, S, ctx) {
+      middleBg(g, ctx); headingOf(g, ctx, S.L.heading, 175); if (S.L.note) txt(g, 960, NOTE_Y, S.L.note, 24, 400, '#6c7f93', { max: 1700, attrs: { 'font-style': 'italic' } });
+      const D = S.data, L = S.L, ST = pfSteps(S, ctx, D.steps || pfShopDef), cur = L.cur || '£';
+      const items = (D.items || []).slice(0, 4).map(x => { const a = String(x).split('|').map(y => y.trim()); return { pic: a[0] || 'item', price: +a[1] || 0 }; }), total = items.reduce((a, b) => a + b.price, 0);
+      const shopG = el('g', {}, g);
+      // back wall: sign and shelves with goods, all in quiet brand colours
+      el('rect', { x: 150, y: 250, width: 1620, height: 560, rx: 26, fill: '#13263b', stroke: '#1b3a5c', 'stroke-width': 4 }, shopG);
+      el('rect', { x: 210, y: 276, width: 420, height: 64, rx: 14, fill: '#0b1522', stroke: '#ffd166', 'stroke-width': 4 }, shopG); txt(shopG, 420, 321, L.sign || 'SHOP', 36, 800, '#ffd166', { max: 380, attrs: { 'letter-spacing': 5 } });
+      const goods = ['#e76f51', '#8ecae6', '#ffd166', '#52b788', '#9fb3c8', '#f4a261'];
+      [430, 540, 650].forEach((y, r) => { el('rect', { x: 210, y, width: 560, height: 12, rx: 6, fill: '#35577d' }, shopG); for (let k = 0; k < 9; k++) { const h = 44 + ((k * 7 + r * 3) % 4) * 10; el('rect', { x: 226 + k * 60, y: y - h, width: 42, height: h, rx: 6, fill: goods[(k + r * 2) % goods.length], opacity: .55 }, shopG); } });
+      // Raj the cashier, behind the counter
+      const rw = el('g', {}, shopG), R = makePerson(rw, { shirt: '#2a9d8f', shirtB: '#21867a', skin: '#8d5a3b', hair: '#1b1b1b' });
+      // counter with belt, scanner, till screen and card reader
+      el('rect', { x: 860, y: 640, width: 820, height: 170, rx: 16, fill: '#1b3a5c', stroke: '#35577d', 'stroke-width': 4 }, shopG);
+      const belt = el('rect', { x: 870, y: 616, width: 520, height: 26, rx: 13, fill: '#0b1522' }, shopG); void belt; const beltLines = el('g', {}, shopG); for (let k = 0; k < 12; k++) el('rect', { x: 880 + k * 44, y: 624, width: 4, height: 10, fill: '#35577d' }, beltLines);
+      el('rect', { x: 1390, y: 600, width: 90, height: 42, rx: 8, fill: '#35577d' }, shopG); const beam = el('rect', { x: 1396, y: 590, width: 78, height: 6, rx: 3, fill: '#e63946', opacity: 0 }, shopG);
+      const till = el('g', { transform: 'translate(1500,470)' }, shopG); el('rect', { x: 0, y: 0, width: 170, height: 110, rx: 14, fill: '#0b1522', stroke: '#ffd166', 'stroke-width': 4 }, till); el('rect', { x: 70, y: 110, width: 30, height: 40, fill: '#35577d' }, till);
+      txt(till, 85, 38, 'TOTAL', 22, 700, '#8ecae6'); const tillT = txt(till, 85, 84, cur + '0.00', 40, 800, '#ffd166', { max: 150 });
+      const rd = el('g', { transform: 'translate(1560,640)' }, shopG); el('rect', { x: -40, y: -70, width: 80, height: 70, rx: 10, fill: '#0b1522', stroke: '#9fb3c8', 'stroke-width': 3 }, rd); const rdS = el('rect', { x: -30, y: -62, width: 60, height: 26, rx: 5, fill: '#1b3a5c' }, rd);
+      // Sam with a basket
+      const sw = el('g', {}, shopG), P = makePerson(sw, { shirt: '#4cc9f0', shirtB: '#3a9bbd' }), bask = el('g', {}, shopG); { const w2 = el('g', { transform: 'scale(.6)' }, bask); cardIcon(w2, 'basket'); }
+      const its = items.map(it => { const q = el('g', { opacity: 0 }, shopG); const w2 = el('g', { transform: 'scale(.42)' }, q); cardIcon(w2, it.pic); return q; });
+      const card = el('g', { opacity: 0 }, shopG); { const w2 = el('g', { transform: 'scale(.4)' }, card); cardIcon(w2, 'card'); }
+      // the bank, and the exact-amount question
+      const bank = el('g', { opacity: 0 }, g); el('circle', { r: 70, fill: '#0b1522', stroke: '#ffd166', 'stroke-width': 5 }, bank); { const w2 = el('g', { transform: 'scale(.64)' }, bank); cardIcon(w2, 'bank'); } txt(bank, 0, 104, 'Your bank', 28, 700, '#cfe3ff', { max: 240 });
+      const ask = pfBubble(g, 300, L.ask || '', '#ffffff', '#1b2433'), yes = pfBubble(g, 200, L.okText || '', '#16a34a', '#ffffff');
+      // the pump question: the shop fades back, a pump between a scooter and a truck
+      const pq = el('g', { opacity: 0 }, g);
+      { const p0 = el('g', { transform: 'translate(960,640) scale(1.4)' }, pq); el('circle', { r: 90, fill: '#0b1522', stroke: '#ffd166', 'stroke-width': 5 }, p0); cardIcon(el('g', { transform: 'scale(.9)' }, p0), 'fuel'); }
+      { const s0 = el('g', { transform: 'translate(560,660) scale(1.3)' }, pq); cardIcon(s0, 'scooter'); txt(pq, 560, 800, cur + '5?', 44, 800, '#cfe3ff'); }
+      { const c0 = el('g', { transform: 'translate(1360,660) scale(1.4)' }, pq); cardIcon(c0, 'car'); txt(pq, 1360, 800, cur + '80?', 44, 800, '#cfe3ff'); }
+      const pqAsk = pfBubble(g, 320, L.pumpAsk || '', '#ffd166', '#1b2433');
+      return u => {
+        const t = u * (ctx.dur || 8), A = ST.t0('arrive'), w0 = ST.has('arrive') ? prog(t, A, A + 1.8) : 1, sx = lerp(120, 760, ease(w0)), wk = w0 > 0 && w0 < 1 ? walk(t) : {};
+        const scT = ST.t0('scan'), scE = Math.min(ST.t1('scan'), ST.t0('pay')), pT = ST.t0('pay'), oT = ST.t0('ok'), qT = ST.t0('pumpq');
+        const handing = t >= pT && t < pT + 1.1;
+        P.set(sx, 812, .8, Object.assign({}, wk, { armF: handing ? -80 * Math.sin(prog(t, pT, pT + 1.1) * Math.PI) : wk.armF != null ? wk.armF : -20, mood: 1 }));
+        bask.setAttribute('transform', `translate(${sx + 58},${640})`);
+        R.set(1330, 640, .72, { mood: 1, armF: t >= scT && t < scE ? -60 + Math.sin(t * 9) * 12 : 0 });
+        // each item: basket -> belt -> scanner (beep) -> the total goes up
+        const n = items.length, span = Math.max(.6, (scE - scT) / Math.max(1, n)); let sum = 0;
+        its.forEach((q, i) => { const a = scT + i * span, f1 = prog(t, a, a + span * .35), f2 = prog(t, a + span * .35, a + span * .8);
+          if (t < a) { q.setAttribute('opacity', 0); return; } q.setAttribute('opacity', t > a + span * .95 ? 0 : 1);
+          const x = f2 > 0 ? lerp(960, 1435, ease(f2)) : lerp(sx + 58, 960, ease(f1)), y = f2 > 0 ? 600 : lerp(620, 600, ease(f1)) - Math.sin(f1 * Math.PI) * 80; q.setAttribute('transform', `translate(${x},${y})`);
+          if (t >= a + span * .8) sum += items[i].price; });
+        const beep = its.some((q, i) => { const a = scT + i * span + span * .78; return t >= a && t < a + .18; }); beam.setAttribute('opacity', beep ? .95 : 0);
+        beltLines.setAttribute('transform', `translate(${t >= scT && t < scE ? (t * 60) % 44 : 0},0)`);
+        tillT.textContent = cur + (t >= scE ? total : sum).toFixed(2);
+        // pay: card to the reader, the till asks the bank for that exact amount, the bank says yes
+        const cd = prog(t, pT, pT + .9); if (cd > 0 && cd < 1) { card.setAttribute('opacity', 1); card.setAttribute('transform', `translate(${lerp(sx + 60, 1560, ease(cd))},${lerp(620, 600, ease(cd)) - Math.sin(cd * Math.PI) * 90})`); } else card.setAttribute('opacity', 0);
+        rdS.setAttribute('fill', t >= oT + .3 ? '#16a34a' : t >= pT + .9 ? '#ffd166' : '#1b3a5c');
+        const bk = ST.has('pay') ? ease(prog(t, pT + .5, pT + 1)) * (1 - ease(prog(t, qT - .2, qT + .3))) : 0; bank.setAttribute('opacity', bk); bank.setAttribute('transform', `translate(1760,400) scale(${lerp(.7, 1, bk)})`);
+        if (ST.has('pay')) { if (t < oT) pfPop(ask, t, pT + .9, lerp(1560, 1640, ease(prog(t, pT + .9, pT + 1.8))), lerp(450, 300, ease(prog(t, pT + .9, pT + 1.8)))); else ask.setAttribute('opacity', 0); }
+        if (ST.has('ok')) { pfPop(yes, t, oT, 1640, 300); if (t > qT - .2) yes.setAttribute('opacity', Math.max(0, 1 - prog(t, qT - .2, qT + .3))); }
+        if (ST.has('pumpq')) { const k = ease(prog(t, qT, qT + .6)); shopG.setAttribute('opacity', 1 - k * .82); pq.setAttribute('opacity', k); pq.setAttribute('transform', `translate(0,${(1 - k) * 30})`); pfPop(pqAsk, t, qT + .6, 960, 400, 1.1); }
+      };
+    },
+  };
+
   SCENES.outro = {
     label: 'Like, share, subscribe (animated end scene)', base: 10, captions: true,
     fields: [
