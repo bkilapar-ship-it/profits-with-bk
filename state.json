@@ -3,40 +3,9 @@
  "status": "running",
  "startedAt": "2026-09-26",
  "lastEntryRunDate": "2026-11-30",
- "lastExitRunDate": "2026-11-25",
+ "lastExitRunDate": "2026-11-30",
  "spyBaseline": 764.95,
- "positions": {
-  "PBF": {
-   "strategy": "dip",
-   "side": "long",
-   "tag": "bearEngulf",
-   "pool": "nonsp",
-   "signalDate": "2026-11-23",
-   "signalClose": 59.41,
-   "entryDate": "2026-11-24",
-   "entry": 58.3,
-   "shares": 84,
-   "target": 60.63,
-   "stop": 46,
-   "ocoOrderId": "d7b2ba9c-0295-4406-a6b1-ff6939a9d77d",
-   "now": 58.12
-  },
-  "VEEV": {
-   "strategy": "dip",
-   "side": "long",
-   "tag": "normal",
-   "pool": "sp500",
-   "signalDate": "2026-11-23",
-   "signalClose": 268.65,
-   "entryDate": "2026-11-24",
-   "entry": 270.47,
-   "shares": 18,
-   "target": 281.29,
-   "stop": 239.9,
-   "ocoOrderId": "3f3408af-1bf8-4f78-8777-f04398ac5d9a",
-   "now": 265.34
-  }
- },
+ "positions": {},
  "pendingEntries": {
   "CHTR": {
    "orderId": "d2ae0d9b-10bc-4bf9-9fa0-eea960fe6a7f",
@@ -1347,6 +1316,40 @@
    "how": "target",
    "usd": 199.03,
    "pct": 4.03
+  },
+  {
+   "ticker": "PBF",
+   "strategy": "dip",
+   "side": "long",
+   "tag": "bearEngulf",
+   "pool": "nonsp",
+   "signalDate": "2026-11-23",
+   "signalClose": 59.41,
+   "entryDate": "2026-11-24",
+   "exitDate": "2026-11-30",
+   "entry": 58.3,
+   "exit": 58.75,
+   "shares": 84,
+   "how": "time",
+   "usd": 37.8,
+   "pct": 0.77
+  },
+  {
+   "ticker": "VEEV",
+   "strategy": "dip",
+   "side": "long",
+   "tag": "normal",
+   "pool": "sp500",
+   "signalDate": "2026-11-23",
+   "signalClose": 268.65,
+   "entryDate": "2026-11-24",
+   "exitDate": "2026-11-30",
+   "entry": 270.47,
+   "exit": 265.35,
+   "shares": 18,
+   "how": "time",
+   "usd": -92.16,
+   "pct": -1.89
   }
  ],
  "equity": [
@@ -1676,9 +1679,9 @@
   },
   {
    "d": "2026-11-30",
-   "value": 96210,
-   "pct": -3.79,
-   "spy": -4.13
+   "value": 96270,
+   "pct": -3.73,
+   "spy": -4.09
   }
  ],
  "lastOrders": {
@@ -1702,14 +1705,14 @@
   "queued": false
  },
  "lastExits": {
-  "forDate": "2026-11-25",
+  "forDate": "2026-11-30",
   "exits": [
    {
-    "ticker": "MPC",
+    "ticker": "PBF",
     "note": "Sold at the market (3rd session)"
    },
    {
-    "ticker": "VLO",
+    "ticker": "VEEV",
     "note": "Sold at the market (3rd session)"
    }
   ]
