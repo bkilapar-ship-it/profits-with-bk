@@ -75,7 +75,7 @@ canvas.camv{object-fit:contain}
 <header>
   <h1>💡 Episode Editor</h1>
   <label class="muted" style="font-size:12px;white-space:nowrap"><input type="checkbox" id="motionBeta" style="width:auto"> Motion beta</label>
-  <select id="epSel" style="width:auto"></select><span class="muted" style="font-size:12px">build 30 Nov 23:40 · Reel: story fills the frame, Make Reel first</span>
+  <select id="epSel" style="width:auto"></select><span class="muted" style="font-size:12px">build 30 Nov 23:59 · Reel: whole head in view, no side bars</span>
 </header>
 <nav class="tabs" id="mainTabs" style="padding:10px 16px 0;max-width:1500px;margin:0 auto"><button class="tab on" data-main="edit">✏️ Scenes</button><button class="tab" data-main="video">🎬 Video</button><button class="tab" data-main="shorts">📱 Shorts</button><button class="tab" data-main="config">⚙️ Configuration</button></nav>
 <main>
@@ -1644,8 +1644,9 @@ function shortMode(scene) {
 function shortBoxes(m) {
   if (m.split) { // you on top (tall enough for a phone picture's face), captions in their own band, the story as big as fits underneath
     // edge to edge: the story is the main thing, so it gets the full width and most of the height; you sit above it, captions between
-    const pres = { x: 0, y: 96, w: 1080, h: 600, r: 0 }, k = 1080 / m.crop.w, h = Math.min(1920 - 860, m.crop.h * k);
-    return { pres, story: { x: 0, y: 860, w: 1080, h, r: 0 }, cap: { cx: 540, cy: 778, w: 980, h: 150 } }; }
+    // you get a tall box (room for your head and shoulders from a phone held upright), the story the rest of the height
+    const pres = { x: 0, y: 80, w: 1080, h: 820, r: 0 }, k = 1080 / m.crop.w, h = Math.min(1920 - 1040, m.crop.h * k);
+    return { pres, story: { x: 0, y: 1040, w: 1080, h, r: 0 }, cap: { cx: 540, cy: 970, w: 980, h: 130 } }; }
   return { card: { x: 40, y: 520, w: 1000, h: 562.5 }, cap: { cx: 500, cy: 1300, w: 820, h: 380 } };
 }
 function shortBackdrop(W2, H2, fam, title, name, m) {
@@ -1698,21 +1699,20 @@ async function personBox(v, dims) {
     const d = cv.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data, rowOn = y => { let n = 0; for (let x = 0; x < w; x += 2) if (d[(y * w + x) * 4 + 3] > 128) n++; return n; };
     let top = -1; for (let y = 0; y < h; y += 2) if (rowOn(y) > w * .02) { top = y; break; } if (top < 0) return null;
     let xs = 0, xn = 0; for (let y = top; y < Math.min(h, top + h * .2); y += 3) for (let x = 0; x < w; x += 3) if (d[(y * w + x) * 4 + 3] > 128) { xs += x; xn++; }
-    return { top: top / h, cx: xn ? xs / xn / w : .5 };
+    let hw = 0; for (let y = top; y < Math.min(h, top + h * .1); y += 2) { let a = -1, b = -1; for (let x = 0; x < w; x += 2) if (d[(y * w + x) * 4 + 3] > 128) { if (a < 0) a = x; b = x; } if (a >= 0) hw = Math.max(hw, b - a); }
+    return { top: top / h, cx: xn ? xs / xn / w : .5, hw: hw / w }; // hw: width of your head, as a share of the picture's width
   } catch (e) { return null; }
 }
-/** Draws a camera picture into a box. A tall phone picture in a wide box would only show your forehead, so it is shown from the
- * head to the shoulders in the middle, over a dimmed, enlarged copy of itself. The head sits near the top (or centred when we cannot tell). */
+/** Draws a camera picture into a box, filling it (no side bars) and keeping your whole head in view with a little room above it.
+ * Uses where the on-device cut-out tool found the top of your head; without that, a tall phone picture assumes the head starts about 20% down. */
 function drawFace(c, v, vw, vh, bx, by, bw, bh, face) {
-  let s = Math.max(bw / vw, bh / vh); const wide = bh / (vh * s) >= .55;
-  if (!wide) { const s0 = s, cw = vw * s0, ch = vh * s0; c.drawImage(v, bx + (bw - cw) / 2, by + (bh - ch) * .4, cw, ch); c.fillStyle = 'rgba(8,18,34,.62)'; c.fillRect(bx, by, bw, bh); s = bh / (vh * .55); }
+  let s = Math.max(bw / vw, bh / vh); const need = face && face.hw ? face.hw * vw * 1.35 * 1.5 : 0; // head height (about 1.35 x its width) plus room above and below
+  if (need && bh / s < need) { const cw = vw * s, ch = vh * s; c.drawImage(v, bx + (bw - cw) / 2, by + (bh - ch) * .3, cw, ch); c.fillStyle = 'rgba(8,18,34,.6)'; c.fillRect(bx, by, bw, bh); s = Math.max(bh / need, bh / vh); } // very close to the camera: show less zoom, over a dimmed copy
   const dw = vw * s, dh = vh * s; let ox = bx + (bw - dw) / 2, oy = by + (bh - dh) / 2;
-  if (face) { oy = by + bh * .07 - face.top * dh; ox = bx + bw / 2 - face.cx * dw; }
-  if (dw >= bw) ox = Math.min(bx, Math.max(bx + bw - dw, ox)); else ox = Math.min(bx + bw - dw, Math.max(bx, ox));
-  oy = Math.min(by, Math.max(by + bh - dh, oy));
-  if (!wide) { c.save(); c.beginPath(); c.rect(ox, by, dw, bh); c.clip(); c.drawImage(v, ox, oy, dw, dh); c.restore();
-    c.strokeStyle = 'rgba(255,209,102,.35)'; c.lineWidth = Math.max(1, bw / 500); c.beginPath(); c.moveTo(ox, by); c.lineTo(ox, by + bh); c.moveTo(ox + dw, by); c.lineTo(ox + dw, by + bh); c.stroke(); }
-  else c.drawImage(v, ox, oy, dw, dh);
+  if (face) { oy = by + bh * .08 - face.top * dh; ox = bx + bw / 2 - face.cx * dw; }
+  else if (vh > vw) oy = by - .15 * dh;
+  if (dw >= bw) ox = Math.min(bx, Math.max(bx + bw - dw, ox)); else ox = Math.min(bx + bw - dw, Math.max(bx, ox)); oy = Math.min(by, Math.max(by + bh - dh, oy));
+  c.drawImage(v, ox, oy, dw, dh);
 }
 /** The opening picture of a Short: the Short thumbnail design (Thumbnails card), so the Reel starts on a title frame, not a plain page. */
 async function shortIntro(W2, H2) {
