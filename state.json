@@ -19,7 +19,7 @@
    "target": 60.63,
    "stop": 46,
    "ocoOrderId": "d7b2ba9c-0295-4406-a6b1-ff6939a9d77d",
-   "now": 58.03
+   "now": 58.12
   },
   "VEEV": {
    "strategy": "dip",
@@ -34,7 +34,7 @@
    "target": 281.29,
    "stop": 239.9,
    "ocoOrderId": "3f3408af-1bf8-4f78-8777-f04398ac5d9a",
-   "now": 265.12
+   "now": 265.34
   }
  },
  "pendingEntries": {
@@ -1676,8 +1676,8 @@
   },
   {
    "d": "2026-11-30",
-   "value": 96199,
-   "pct": -3.8,
+   "value": 96210,
+   "pct": -3.79,
    "spy": -4.13
   }
  ],
