@@ -75,7 +75,7 @@ canvas.camv{object-fit:contain}
 <header>
   <h1>💡 Episode Editor</h1>
   <label class="muted" style="font-size:12px;white-space:nowrap"><input type="checkbox" id="motionBeta" style="width:auto"> Motion beta</label>
-  <select id="epSel" style="width:auto"></select><span class="muted" style="font-size:12px">build 30 Nov 21:30 · Shorts for Reels</span>
+  <select id="epSel" style="width:auto"></select><span class="muted" style="font-size:12px">build 30 Nov 22:20 · Short preview in Scenes</span>
 </header>
 <nav class="tabs" id="mainTabs" style="padding:10px 16px 0;max-width:1500px;margin:0 auto"><button class="tab on" data-main="edit">✏️ Scenes</button><button class="tab" data-main="video">🎬 Video</button><button class="tab" data-main="shorts">📱 Shorts</button><button class="tab" data-main="config">⚙️ Configuration</button></nav>
 <main>
@@ -146,6 +146,9 @@ canvas.camv{object-fit:contain}
         <input id="scrub" type="range" min="0" max="1000" value="0" class="grow" style="width:auto">
         <span id="time" class="pill">0.0 / 0.0s</span>
       </div>
+      <div id="shPrevBox" style="display:none;margin-top:10px"><div class="row" style="align-items:center;gap:8px;margin-bottom:6px"><b class="grow" style="font-size:14px">📱 As a Short (9:16, how Reels and Shorts show it)</b><label class="muted" style="font-size:13px;display:flex;gap:4px;align-items:center"><input type="checkbox" id="shGuide" style="width:auto"> Show Instagram's buttons area</label></div>
+        <canvas id="shPrev" width="540" height="960" style="width:min(100%,300px);aspect-ratio:9/16;border-radius:12px;display:block;margin:0 auto;background:#0b1830"></canvas>
+        <p class="muted" style="font-size:13px;margin:6px 0 0;text-align:center">The wide picture above is for editing. The Short is made like this one (Video tab, Make Shorts).</p></div>
       <div id="ttsRow" class="tts" style="display:none"><button id="ttsOn" class="sm" aria-pressed="true" aria-label="Computer voice on or off" title="Computer voice on or off">🔊</button>
         <select id="ttsStyle" aria-label="Voice type"><option value="">All voices</option><option value="male">Male</option><option value="female">Female</option><option value="jrmale">Junior male</option><option value="jrfemale">Junior female</option></select><select id="ttsVoice" aria-label="Which computer voice"></select><select id="ttsRate" aria-label="How fast it speaks"><option value="0.85">0.85×</option><option value="1">1×</option><option value="1.15">1.15×</option></select>
         <span class="muted" id="ttsNote"></span></div>
@@ -482,7 +485,7 @@ function motionBeta() { try { return localStorage.getItem('ex.motion') === 'beta
 (function () { const c = document.getElementById('motionBeta'); if (!c) return; c.checked = motionBeta(); c.onchange = () => { try { localStorage.setItem('ex.motion', c.checked ? 'beta' : 'off'); } catch (x) {} remount(); }; })();
 function remountSoon() { clearTimeout(remountT); remountT = setTimeout(remount, 250); }
 function remount() {
-  app = E.mount($('stage'), ep, lang, { channel, preview: true, motion: motionBeta() ? 'beta' : 'off' });
+  app = E.mount($('stage'), ep, lang, { channel, preview: true, motion: motionBeta() ? 'beta' : 'off' }); spReset();
   document.fonts.ready.then(() => { if (app) { app.refit(); app.render(tNow); } });
   tNow = Math.min(tNow, app.duration); draw();
   const tl = app.timeline; $('scenes').querySelectorAll('.scene').forEach(n => { const o = tl.scenes.find(x => x.i === +n.dataset.i); const p = n.querySelector('.hd .pill.tm'); if (p && o) p.textContent = o.start.toFixed(1) + 's'; });
@@ -496,7 +499,7 @@ function draw() {
   $('sceneAt').textContent = o ? `Scene ${o.i + 1}: ${E.SCENES[o.scene.type].label}` : '';
   if (o && o.take) { const tk = o.take, ls = (E.sceneLang(o.scene, lang).lines || []).filter(x => String(x).trim()), ex = tk.marksOn && Array.isArray(tk.marks) && tk.marks.length >= ls.length, cm = media[tk.file];
     $('sceneAt').textContent += ` · line starts (s in recording): ${ex ? 'YOUR TIMES ' + tk.marks.slice(1, ls.length).map(x => (+x).toFixed(1)).join(', ') : 'AUTOMATIC GUESS ' + E.relStarts(ls, tk, tk.out - tk.in).slice(1).map(x => (tk.in + x).toFixed(1)).join(', ')} · recording at ${cm && !isNaN(cm.currentTime) ? cm.currentTime.toFixed(1) : '-'}s`; }
-  syncMedia(o);
+  syncMedia(o); spSoon();
 }
 function seekScene(i) { const o = app && app.timeline.scenes.find(x => x.i === i); if (o) { tNow = o.start + .01; draw(); } }
 function loop(ts) { if (!playing) return; tNow = (ts - t0) / 1000;
@@ -908,7 +911,7 @@ function mediaFor(t, cam) {
   if (media[t.file]) return media[t.file];
   const vid = cam && t.kind === 'video', m = document.createElement(vid ? 'video' : 'audio');
   m.playsInline = true; m.setAttribute('playsinline', ''); m.preload = 'auto';
-  if (vid) { m.className = 'camv'; $('stageBox').appendChild(m); m.addEventListener('seeked', () => { if (m.dataset.cut && !playing) { const r = E.SCENES[(ep.scenes.find(s => takeOf(s) && takeOf(s).file === t.file) || {}).type || 'presenter'].slot(E.sceneData(ep.scenes.find(s => takeOf(s) && takeOf(s).file === t.file) || {})); cutPreview(m, r, $('stageBox').clientWidth / E.W); } }); } else { m.style.display = 'none'; document.body.appendChild(m); }
+  if (vid) { m.className = 'camv'; $('stageBox').appendChild(m); m.addEventListener('seeked', () => spSoon()); m.addEventListener('loadeddata', () => spSoon()); m.addEventListener('seeked', () => { if (m.dataset.cut && !playing) { const r = E.SCENES[(ep.scenes.find(s => takeOf(s) && takeOf(s).file === t.file) || {}).type || 'presenter'].slot(E.sceneData(ep.scenes.find(s => takeOf(s) && takeOf(s).file === t.file) || {})); cutPreview(m, r, $('stageBox').clientWidth / E.W); } }); } else { m.style.display = 'none'; document.body.appendChild(m); }
   loadBlob(t.file).then(b => { if (b) m.src = URL.createObjectURL(b); });
   return (media[t.file] = m);
 }
@@ -1383,6 +1386,7 @@ function shRender() {
   shTotal();
 }
 try { $('shSpeed').value = localStorage.getItem('exShSpeed') || '1'; } catch (e) {}
+$('shGuide').onchange = () => spSoon(); $('shTitle').addEventListener('input', () => spSoon());
 $('shSpeed').onchange = () => { try { localStorage.setItem('exShSpeed', $('shSpeed').value); } catch (e) {} shTotal(); };
 $('shGo').onclick = () => { const idx = [...shPicked].sort((a, b) => a - b); if (!idx.length) return; const title = $('shTitle').value.trim() || ((ep.title || {})[lang] || ep.id); const d = shDur(), trims = {}; idx.forEach(i => { const r = shRange(i, d); if (r[0] > 0 || r[1] < (d[i] || 0)) trims[i] = r; }); makeOnDevice({ short: { scenes: idx, title, trims, speed: +$('shSpeed').value || 1 } }); };
 function ytTagDefault(short) { // starting tags from the episode title, the channel name and the general theme; edit freely
@@ -1563,6 +1567,54 @@ function aacChunk(c, m, st, muxer, aname, SR) {
   muxer.addAudioChunk(chunk, { decoderConfig: { codec: 'mp4a.40.2', sampleRate: SR, numberOfChannels: 2, description: asc } });
 }
 
+// ---- Short preview (Scenes tab): for a Short episode, a live 9:16 picture made the same way as the finished Short
+const SP = { app: null, svg: null, busy: false, again: false, css: '', cssKey: '', bgs: {}, t: 0, last: 0 };
+const isShortEp = () => !!ep && (shortIds.includes(ep.id) || /^short-/.test(ep.id || ''));
+function spReset() { SP.app = null; SP.bgs = {}; if (SP.hold) { SP.hold.remove(); SP.hold = null; } spSoon(); }
+function spSoon() {
+  const box = $('shPrevBox'); if (!box) return; const on = isShortEp(); box.style.display = on ? '' : 'none'; if (!on) return;
+  const now = performance.now(); clearTimeout(SP.tm);
+  if (playing && now - SP.last < 250) { SP.tm = setTimeout(spSoon, 250 - (now - SP.last)); return; } // about 4 pictures a second while playing, to keep phones smooth
+  SP.tm = setTimeout(spRender, playing ? 0 : 60);
+}
+async function spRender() {
+  if (SP.busy) { SP.again = true; return; } SP.busy = true; SP.last = performance.now();
+  try {
+    const cv = $('shPrev'), c = cv.getContext('2d'), W2 = cv.width, H2 = cv.height, U = W2 / 1080, t = tNow;
+    const fam = getComputedStyle(document.documentElement).getPropertyValue('--ex-font').trim() || 'sans-serif';
+    if (!SP.app) {
+      SP.hold = document.createElement('div'); SP.hold.style.cssText = 'position:fixed;left:-99999px;top:0;width:1920px;height:1080px;overflow:hidden'; document.body.appendChild(SP.hold);
+      SP.svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); SP.svg.setAttribute('width', 1920); SP.svg.setAttribute('height', 1080); SP.hold.appendChild(SP.svg);
+      SP.app = E.mount(SP.svg, ep, lang, { channel, preview: false, noCaptions: true, motion: motionBeta() ? 'beta' : 'off' }); SP.svg.style.cssText = 'font-family:' + fam.replace(/"/g, "'") + ';';
+    }
+    const sug = (ep.shorts || [])[0], title = ($('shTitle') && $('shTitle').value.trim()) || (sug && ((sug.title || {})[lang] || (sug.title || {}).en)) || ((ep.title || {})[lang] || ep.id || '').replace(/^Short:\s*/i, '');
+    const name = (channel.names || {})[lang] || (channel.names || {}).en || 'Oh, I Get It!!';
+    const key = JSON.stringify(ep.scenes.map(s => (s.lang || {})[lang])) + title + name;
+    if (SP.cssKey !== key) { SP.css = await fontCssFor(key + 'Like Share Subscribe').catch(() => ''); SP.cssKey = key; SP.bgs = {}; }
+    const tl = SP.app.timeline, o = tl.scenes.find(x => t >= x.start && t < x.end) || tl.scenes[tl.scenes.length - 1]; if (!o) return;
+    const m = shortMode(o.scene), mk2 = (m.split ? 's' : 'c') + title;
+    const bg = SP.bgs[mk2] || (SP.bgs[mk2] = shortBackdrop(W2, H2, fam, title, name, m)); c.drawImage(bg, 0, 0);
+    SP.app.render(t);
+    const str = new XMLSerializer().serializeToString(SP.svg).replace(/^<svg[^>]*>/, x => x + `<defs><style>${SP.css}</style></defs>`), u = URL.createObjectURL(new Blob([str], { type: 'image/svg+xml;charset=utf-8' }));
+    try { const im = new Image(); im.src = u; await im.decode(); const B = shortBoxes(m), box = m.split ? B.story : B.card, cr = m.split ? m.crop : { x: 0, y: 0, w: E.W, h: E.H }, k = .72 * U;
+      const scv = SP.scv || (SP.scv = document.createElement('canvas')); if (scv.width !== Math.round(E.W * k)) { scv.width = Math.round(E.W * k); scv.height = Math.round(E.H * k); } const sx = scv.getContext('2d'); sx.clearRect(0, 0, scv.width, scv.height); sx.drawImage(im, 0, 0, scv.width, scv.height);
+      c.save(); rrect(c, box.x * U, box.y * U, box.w * U, box.h * U, 36 * U); c.clip(); c.drawImage(scv, cr.x * k, cr.y * k, cr.w * k, cr.h * k, box.x * U, box.y * U, box.w * U, box.h * U); c.restore(); shortFrame(c, box, U);
+      // your camera picture, from the recording the preview is playing
+      const r = E.camSlot(o.scene), v = o.take ? media[o.take.file] : null, op = mkEase(mkProg(t - o.start, 0, .35));
+      if (m.split) { const p = B.pres; c.save(); c.fillStyle = '#13263b'; rrect(c, p.x * U, p.y * U, p.w * U, p.h * U, 36 * U); c.fill(); c.restore(); }
+      if (r && v && v.tagName === 'VIDEO' && v.readyState >= 2 && v.videoWidth && op > 0) {
+        let x, y, w, h; if (m.split) { const p = B.pres; x = p.x * U; y = p.y * U; w = p.w * U; h = p.h * U; } else { const sc = B.card.w * U / E.W; x = B.card.x * U + r.x * sc; y = B.card.y * U + r.y * sc; w = r.w * sc; h = r.h * sc; }
+        const s2 = Math.max(w / v.videoWidth, h / v.videoHeight), dw = v.videoWidth * s2, dh = v.videoHeight * s2;
+        c.save(); c.globalAlpha = op; rrect(c, x, y, w, h, (m.split ? 36 * U : (r.r || 0) * B.card.w * U / E.W)); c.clip(); c.drawImage(v, x + (w - dw) / 2, y + (h - dh) * (m.split ? .3 : .5), dw, dh); c.restore();
+      }
+      if (m.split) shortFrame(c, B.pres, U);
+    } finally { URL.revokeObjectURL(u); }
+    shortCaption(c, tl, t, W2, fam, m);
+    // where Instagram puts its own buttons and caption, as a faint guide (not in the finished Short)
+    if ($('shGuide') && $('shGuide').checked) { c.save(); c.fillStyle = 'rgba(255,255,255,.08)'; c.fillRect(0, SH.bottom * U, W2, H2 - SH.bottom * U); c.fillRect(SH.right * U, SH.buttonsY * U, W2 - SH.right * U, (SH.bottom - SH.buttonsY) * U); c.fillRect(0, 0, W2, 200 * U); c.restore(); }
+  } catch (e) { console.error(e); }
+  finally { SP.busy = false; if (SP.again) { SP.again = false; spSoon(); } }
+}
 // ---- Shorts (vertical 9:16, made for Reels and YouTube Shorts)
 // Everything is laid out on a 1080 x 1920 grid and scaled (U). Words stay inside the Reels "safe zone": nothing important in
 // the top 250 px (account name, camera icon), the bottom 20% (caption, username, music) or the right edge where the
