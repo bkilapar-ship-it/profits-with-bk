@@ -75,7 +75,7 @@ canvas.camv{object-fit:contain}
 <header>
   <h1>💡 Episode Editor</h1>
   <label class="muted" style="font-size:12px;white-space:nowrap"><input type="checkbox" id="motionBeta" style="width:auto"> Motion beta</label>
-  <select id="epSel" style="width:auto"></select><span class="muted" style="font-size:12px">build 30 Nov 22:20 · Short preview in Scenes</span>
+  <select id="epSel" style="width:auto"></select><span class="muted" style="font-size:12px">build 30 Nov 22:50 · Short: face framing, title opening</span>
 </header>
 <nav class="tabs" id="mainTabs" style="padding:10px 16px 0;max-width:1500px;margin:0 auto"><button class="tab on" data-main="edit">✏️ Scenes</button><button class="tab" data-main="video">🎬 Video</button><button class="tab" data-main="shorts">📱 Shorts</button><button class="tab" data-main="config">⚙️ Configuration</button></nav>
 <main>
@@ -201,6 +201,7 @@ canvas.camv{object-fit:contain}
       <div id="shTot" class="muted"></div>
       <div class="fld"><label for="shSpeed">Speed (voice keeps its normal pitch)</label><select id="shSpeed"><option value="1">Normal speed (1×)</option><option value="1.1">1.1× faster</option><option value="1.2">1.2× faster</option><option value="1.3">1.3× faster</option><option value="1.5">1.5× faster</option></select></div>
       <div class="fld"><label for="shTitle">Title shown at the top of the Short</label><input id="shTitle"></div>
+      <label class="row" style="gap:8px;align-items:center;margin:0 0 8px"><input type="checkbox" id="shIntro" checked style="width:auto"> Open with my Short thumbnail (first second), so the Reel starts on a title picture</label>
       <button class="pri" id="shGo">📱 Make this Short on this device</button>
       <canvas id="shCanvas" style="display:none;width:60%;max-width:300px;border-radius:8px;margin-top:8px;background:#000"></canvas>
       <div id="shBar" style="height:6px;border-radius:3px;background:var(--line);margin-top:8px"><i style="display:block;height:100%;width:0;border-radius:3px;background:var(--good)"></i></div>
@@ -1386,9 +1387,9 @@ function shRender() {
   shTotal();
 }
 try { $('shSpeed').value = localStorage.getItem('exShSpeed') || '1'; } catch (e) {}
-$('shGuide').onchange = () => spSoon(); $('shTitle').addEventListener('input', () => spSoon());
+$('shGuide').onchange = () => spSoon(); try { $('shIntro').checked = localStorage.getItem('exShIntro') !== '0'; } catch (e) {} $('shIntro').onchange = () => { try { localStorage.setItem('exShIntro', $('shIntro').checked ? '1' : '0'); } catch (e) {} spSoon(); }; $('shTitle').addEventListener('input', () => spSoon());
 $('shSpeed').onchange = () => { try { localStorage.setItem('exShSpeed', $('shSpeed').value); } catch (e) {} shTotal(); };
-$('shGo').onclick = () => { const idx = [...shPicked].sort((a, b) => a - b); if (!idx.length) return; const title = $('shTitle').value.trim() || ((ep.title || {})[lang] || ep.id); const d = shDur(), trims = {}; idx.forEach(i => { const r = shRange(i, d); if (r[0] > 0 || r[1] < (d[i] || 0)) trims[i] = r; }); makeOnDevice({ short: { scenes: idx, title, trims, speed: +$('shSpeed').value || 1 } }); };
+$('shGo').onclick = () => { const idx = [...shPicked].sort((a, b) => a - b); if (!idx.length) return; const title = $('shTitle').value.trim() || ((ep.title || {})[lang] || ep.id); const d = shDur(), trims = {}; idx.forEach(i => { const r = shRange(i, d); if (r[0] > 0 || r[1] < (d[i] || 0)) trims[i] = r; }); makeOnDevice({ short: { scenes: idx, title, trims, speed: +$('shSpeed').value || 1, intro: $('shIntro').checked } }); };
 function ytTagDefault(short) { // starting tags from the episode title, the channel name and the general theme; edit freely
   const title = ((ep.title || {})[lang] || ep.id || ''), name = ((channel.names || {})[lang] || (channel.names || {}).en || 'Oh, I Get It'), base = String(ep.id || '').replace(/-/g, ' ');
   const t = [base, title.split(':')[0], name, 'explained simply', 'complex things explained', 'everyday life', 'payments explained', 'how it works'];
@@ -1568,9 +1569,9 @@ function aacChunk(c, m, st, muxer, aname, SR) {
 }
 
 // ---- Short preview (Scenes tab): for a Short episode, a live 9:16 picture made the same way as the finished Short
-const SP = { app: null, svg: null, busy: false, again: false, css: '', cssKey: '', bgs: {}, t: 0, last: 0 };
+const SP = { app: null, svg: null, busy: false, again: false, css: '', cssKey: '', bgs: {}, t: 0, last: 0, face: {}, intro: null };
 const isShortEp = () => !!ep && (shortIds.includes(ep.id) || /^short-/.test(ep.id || ''));
-function spReset() { SP.app = null; SP.bgs = {}; if (SP.hold) { SP.hold.remove(); SP.hold = null; } spSoon(); }
+function spReset() { SP.app = null; SP.bgs = {}; SP.intro = null; if (SP.hold) { SP.hold.remove(); SP.hold = null; } spSoon(); }
 function spSoon() {
   const box = $('shPrevBox'); if (!box) return; const on = isShortEp(); box.style.display = on ? '' : 'none'; if (!on) return;
   const now = performance.now(); clearTimeout(SP.tm);
@@ -1604,12 +1605,14 @@ async function spRender() {
       if (m.split) { const p = B.pres; c.save(); c.fillStyle = '#13263b'; rrect(c, p.x * U, p.y * U, p.w * U, p.h * U, 36 * U); c.fill(); c.restore(); }
       if (r && v && v.tagName === 'VIDEO' && v.readyState >= 2 && v.videoWidth && op > 0) {
         let x, y, w, h; if (m.split) { const p = B.pres; x = p.x * U; y = p.y * U; w = p.w * U; h = p.h * U; } else { const sc = B.card.w * U / E.W; x = B.card.x * U + r.x * sc; y = B.card.y * U + r.y * sc; w = r.w * sc; h = r.h * sc; }
-        const s2 = Math.max(w / v.videoWidth, h / v.videoHeight), dw = v.videoWidth * s2, dh = v.videoHeight * s2;
-        c.save(); c.globalAlpha = op; rrect(c, x, y, w, h, (m.split ? 36 * U : (r.r || 0) * B.card.w * U / E.W)); c.clip(); c.drawImage(v, x + (w - dw) / 2, y + (h - dh) * (m.split ? .3 : .5), dw, dh); c.restore();
+        const fk = o.take.file; if (m.split && !(fk in SP.face)) { SP.face[fk] = null; personBox(v).then(fb => { SP.face[fk] = fb; spSoon(); }); }
+        c.save(); c.globalAlpha = op; rrect(c, x, y, w, h, (m.split ? 36 * U : (r.r || 0) * B.card.w * U / E.W)); c.clip();
+        if (m.split) drawFace(c, v, v.videoWidth, v.videoHeight, x, y, w, h, SP.face[fk]); else { const s2 = Math.max(w / v.videoWidth, h / v.videoHeight), dw = v.videoWidth * s2, dh = v.videoHeight * s2; c.drawImage(v, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh); } c.restore();
       }
       if (m.split) shortFrame(c, B.pres, U);
     } finally { URL.revokeObjectURL(u); }
     shortCaption(c, tl, t, W2, fam, m);
+    if ($('shIntro') && $('shIntro').checked && t < INTRO) { if (!SP.intro) { SP.intro = 'busy'; shortIntro(W2, H2).then(im => { SP.intro = im; spSoon(); }).catch(() => { SP.intro = null; }); } if (SP.intro && SP.intro !== 'busy') drawIntro(c, SP.intro, t); }
     // where Instagram puts its own buttons and caption, as a faint guide (not in the finished Short)
     if ($('shGuide') && $('shGuide').checked) { c.save(); c.fillStyle = 'rgba(255,255,255,.08)'; c.fillRect(0, SH.bottom * U, W2, H2 - SH.bottom * U); c.fillRect(SH.right * U, SH.buttonsY * U, W2 - SH.right * U, (SH.bottom - SH.buttonsY) * U); c.fillRect(0, 0, W2, 200 * U); c.restore(); }
   } catch (e) { console.error(e); }
@@ -1630,12 +1633,13 @@ function shortMode(scene) {
   if (!r || r.mode || r.w < 500 || r.w > 1020) return { split: false };
   const onRight = r.x >= 900, onLeft = r.x + r.w <= 1020; if (!onRight && !onLeft) return { split: false };
   const sx = onRight ? 0 : r.x + r.w + 10, sw = onRight ? r.x - 10 : E.W - sx;
-  return { split: true, crop: { x: sx, y: 30, w: sw, h: 920 } };
+  return { split: true, crop: { x: sx, y: 100, w: sw, h: 830 } }; // from just under the logo to just under the small notes
 }
 /** Boxes (in 1080-grid units) for one layout. */
 function shortBoxes(m) {
-  if (m.split) { const pres = { x: 40, y: 470, w: 1000, h: 430 }, area = { x: 40, y: 920, w: 1000, h: SH.bottom - 10 - 920 }, k = Math.min(area.w / m.crop.w, area.h / m.crop.h), w = m.crop.w * k, h = m.crop.h * k;
-    return { pres, story: { x: 540 - w / 2, y: area.y + (area.h - h) / 2, w, h }, cap: { cx: 540, cy: 870, w: 920, h: 170 } }; }
+  if (m.split) { // you on top (tall enough for a phone picture's face), captions in their own band, the story as big as fits underneath
+    const pres = { x: 40, y: 330, w: 1000, h: 560 }, area = { x: 20, y: 1030, w: 1040, h: 580 }, k = Math.min(area.w / m.crop.w, area.h / m.crop.h), w = m.crop.w * k, h = m.crop.h * k;
+    return { pres, story: { x: 540 - w / 2, y: area.y, w, h }, cap: { cx: 525, cy: 960, w: 880, h: 130 } }; }
   return { card: { x: 40, y: 520, w: 1000, h: 562.5 }, cap: { cx: 500, cy: 1300, w: 820, h: 380 } };
 }
 function shortBackdrop(W2, H2, fam, title, name, m) {
@@ -1649,7 +1653,7 @@ function shortBackdrop(W2, H2, fam, title, name, m) {
   x.fillStyle = 'rgba(255,209,102,.14)'; rrect(x, 540 * U - pw / 2, 262 * U, pw, 50 * U, 25 * U); x.fill(); x.strokeStyle = 'rgba(255,209,102,.6)'; x.lineWidth = 2 * U; x.stroke();
   x.fillStyle = '#ffd166'; x.fillText(nm, 540 * U, 288 * U);
   x.textBaseline = 'alphabetic'; x.lineJoin = 'round';
-  let ts = 62 * U, tl2; for (; ;) { x.font = `800 ${ts}px ${fam}`; tl2 = wrapCanvas(x, title, 960 * U); if (tl2.length <= 2 || ts < 36 * U) break; ts -= 2 * U; } tl2 = tl2.slice(0, 2);
+  let ts = 62 * U, tl2 = []; if (!m.split) for (; ;) { x.font = `800 ${ts}px ${fam}`; tl2 = wrapCanvas(x, title, 960 * U); if (tl2.length <= 2 || ts < 36 * U) break; ts -= 2 * U; } tl2 = tl2.slice(0, 2); // the split layout shows the title inside the story, so it is not repeated here
   const tTop = tl2.length === 1 ? 405 * U : 375 * U; tl2.forEach((l, i) => { const yy = tTop + i * ts * 1.12; x.lineWidth = ts * .14; x.strokeStyle = '#06101e'; x.strokeText(l, 540 * U, yy); x.fillStyle = '#fff'; x.fillText(l, 540 * U, yy); });
   // soft shadows under the boxes (the boxes themselves are drawn each frame)
   const shadowBox = r => { x.save(); x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 40 * U; x.shadowOffsetY = 14 * U; x.fillStyle = '#0d1b2a'; rrect(x, r.x * U, r.y * U, r.w * U, r.h * U, 36 * U); x.fill(); x.restore(); };
@@ -1683,6 +1687,37 @@ function shortCaption(c, tl, t, W2, fam, m) {
     ln.items.forEach(it => { c.lineWidth = size * .2; c.strokeStyle = '#05101c'; c.strokeText(it.w, xx, yy); c.fillStyle = it.i === cur ? '#ffd166' : '#fff'; c.fillText(it.w, xx, yy); xx += it.ww + sp; }); });
   c.restore();
 }
+/** Where you are in a camera picture: the top of your head and the middle of you, as fractions (on-device cut-out tool). null if it cannot tell. */
+async function personBox(v, dims) {
+  try { await Cutout.ready(); const cv = document.createElement('canvas'); await Cutout.cut(v, cv, dims); const w = cv.width, h = cv.height; if (!w || !h) return null;
+    const d = cv.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data, rowOn = y => { let n = 0; for (let x = 0; x < w; x += 2) if (d[(y * w + x) * 4 + 3] > 128) n++; return n; };
+    let top = -1; for (let y = 0; y < h; y += 2) if (rowOn(y) > w * .02) { top = y; break; } if (top < 0) return null;
+    let xs = 0, xn = 0; for (let y = top; y < Math.min(h, top + h * .2); y += 3) for (let x = 0; x < w; x += 3) if (d[(y * w + x) * 4 + 3] > 128) { xs += x; xn++; }
+    return { top: top / h, cx: xn ? xs / xn / w : .5 };
+  } catch (e) { return null; }
+}
+/** Draws a camera picture into a box. A tall phone picture in a wide box would only show your forehead, so it is shown from the
+ * head to the shoulders in the middle, over a dimmed, enlarged copy of itself. The head sits near the top (or centred when we cannot tell). */
+function drawFace(c, v, vw, vh, bx, by, bw, bh, face) {
+  let s = Math.max(bw / vw, bh / vh); const wide = bh / (vh * s) >= .55;
+  if (!wide) { const s0 = s, cw = vw * s0, ch = vh * s0; c.drawImage(v, bx + (bw - cw) / 2, by + (bh - ch) * .4, cw, ch); c.fillStyle = 'rgba(8,18,34,.62)'; c.fillRect(bx, by, bw, bh); s = bh / (vh * .55); }
+  const dw = vw * s, dh = vh * s; let ox = bx + (bw - dw) / 2, oy = by + (bh - dh) / 2;
+  if (face) { oy = by + bh * .07 - face.top * dh; ox = bx + bw / 2 - face.cx * dw; }
+  if (dw >= bw) ox = Math.min(bx, Math.max(bx + bw - dw, ox)); else ox = Math.min(bx + bw - dw, Math.max(bx, ox));
+  oy = Math.min(by, Math.max(by + bh - dh, oy));
+  if (!wide) { c.save(); c.beginPath(); c.rect(ox, by, dw, bh); c.clip(); c.drawImage(v, ox, oy, dw, dh); c.restore();
+    c.strokeStyle = 'rgba(255,209,102,.35)'; c.lineWidth = Math.max(1, bw / 500); c.beginPath(); c.moveTo(ox, by); c.lineTo(ox, by + bh); c.moveTo(ox + dw, by); c.lineTo(ox + dw, by + bh); c.stroke(); }
+  else c.drawImage(v, ox, oy, dw, dh);
+}
+/** The opening picture of a Short: the Short thumbnail design (Thumbnails card), so the Reel starts on a title frame, not a plain page. */
+async function shortIntro(W2, H2) {
+  try { await document.fonts.load("800 60px 'DM Sans'", 'ABC?!'); } catch (e) {}
+  const d = thGet(), photo = await thPhoto(), cut = d.cut !== false ? await thCutOut() : null;
+  const out = thDraw({ W: 1080, H: 1920, short: true, safe: true, l1: d.l1, l2: d.l2, l3: d.l3, tag: d.tag, side: d.side, robot: !!d.robot, photo: cut || photo, cut: !!cut });
+  if (W2 === 1080) return out; const c2 = document.createElement('canvas'); c2.width = W2; c2.height = H2; c2.getContext('2d').drawImage(out, 0, 0, W2, H2); return c2;
+}
+const INTRO = 1.3; // seconds the opening picture shows (it fades out over the last 0.4 s, while you start speaking)
+function drawIntro(c, img, tOut) { if (!img || tOut >= INTRO) return; c.save(); c.globalAlpha = 1 - mkEase(mkProg(tOut, INTRO - .4, INTRO)); c.drawImage(img, 0, 0, c.canvas.width, c.canvas.height); c.restore(); }
 /** Speeds speech up without raising its pitch (overlap-add with the best-matching overlap, "WSOLA"). Returns a new, shorter AudioBuffer. */
 async function speedUp(buf, rate, ac) {
   const sr = buf.sampleRate, nch = buf.numberOfChannels, n = buf.length, N = Math.round(sr * .04) & ~1, H = N / 2, tol = Math.round(sr * .012), D = 4, outLen = Math.floor(n / rate);
@@ -1768,6 +1803,7 @@ async function makeOnDevice(opts) {
         // the true size of the picture as it is shown (phones can report a turned picture's size the wrong way round, which squashes your face)
         k.vw = v.videoWidth; k.vh = v.videoHeight;
         try { const vf0 = new VideoFrame(v); if (vf0.displayWidth && vf0.displayHeight) { k.vw = vf0.displayWidth; k.vh = vf0.displayHeight; } vf0.close(); } catch (err) {}
+        if (SHORT && shortMode(o.scene).split) { mkSt(`Finding your face in scene ${n} (to frame it)…`); try { v.currentTime = (t.in + t.out) / 2; await new Promise(r => { v.onseeked = r; setTimeout(r, 1500); }); } catch (e) {} k.face = await personBox(v, { w: k.vw, h: k.vh }); }
         voiceNote.push(`scene ${n} camera ${k.vw}x${k.vh}${k.vw !== v.videoWidth ? ' (reported ' + v.videoWidth + 'x' + v.videoHeight + ')' : ''}`);
       }
       takes.push(k);
@@ -1831,6 +1867,7 @@ async function makeOnDevice(opts) {
       }
       finally { URL.revokeObjectURL(u); }
     };
+    let introImg = null; if (SHORT && SHORT.intro) { mkSt('Making the opening picture…'); try { introImg = await shortIntro(W2, H2); } catch (e) { voiceNote.push('opening picture failed, left out'); } }
     const cutCv = document.createElement('canvas'), feather = document.createElement('canvas'); let cutOK = false, cutNote = '';
     if (takes.some(k => k.slot && k.slot.mode === 'cut')) { mkSt('Loading the cut-out tool (a few MB, first time only)…'); try { await Cutout.ready(); cutOK = true; } catch (err) { cutNote = ' (the cut-out tool could not start on this device: ' + String((err && err.message) || err).slice(0, 140) + '. Soft edges were used instead)'; } }
     app.render(0); for (let i = 0; i < 3; i++) { await raster(0); await new Promise(r => setTimeout(r, 120)); } // lets the fonts settle before the first real frame
@@ -1849,8 +1886,8 @@ async function makeOnDevice(opts) {
         const v = k.el, r = k.slot; let sc = W2 / E.W, x = r.x * sc, y = Y0 + r.y * sc, w = r.w * sc, h = r.h * sc;
         if (SHORT) { const B = shortBoxes(curMode);
           if (curMode.split) { // you, big, in the top box: filled edge to edge, keeping your head in view
-            const p = B.pres, px = p.x * U, py = p.y * U, pw = p.w * U, ph = p.h * U, s5 = Math.max(pw / k.vw, ph / k.vh), dw5 = k.vw * s5, dh5 = k.vh * s5;
-            c.save(); c.globalAlpha = op; rrect(c, px, py, pw, ph, 36 * U); c.clip(); c.drawImage(v, px + (pw - dw5) / 2, py + (ph - dh5) * .3, dw5, dh5); c.restore(); shortFrame(c, p, U); continue; }
+            const p = B.pres, px = p.x * U, py = p.y * U, pw = p.w * U, ph = p.h * U;
+            c.save(); c.globalAlpha = op; rrect(c, px, py, pw, ph, 36 * U); c.clip(); drawFace(c, v, k.vw, k.vh, px, py, pw, ph, k.face); c.restore(); shortFrame(c, p, U); continue; }
           sc = B.card.w * U / E.W; x = B.card.x * U + r.x * sc; y = B.card.y * U + r.y * sc; w = r.w * sc; h = r.h * sc; }
         const s2 = Math.max(w / k.vw, h / k.vh), dw = k.vw * s2, dh = k.vh * s2;
         if (r.mode === 'cut' && cutOK) { // only you, cut out of your picture, standing on the banner scene
@@ -1868,7 +1905,7 @@ async function makeOnDevice(opts) {
         }
         c.save(); c.globalAlpha = op; rrect(c, x, y, w, h, r.r * sc); c.clip(); c.drawImage(v, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh); c.restore();
       }
-      if (SHORT) shortCaption(c, tl, t, W2, fam, curMode);
+      if (SHORT) { shortCaption(c, tl, t, W2, fam, curMode); drawIntro(c, introImg, f / FPS); }
       const vf = new VideoFrame(cv, { timestamp: Math.round(f * 1e6 / FPS), duration: Math.round(1e6 / FPS) }); encV.encode(vf, { keyFrame: f % (FPS * 2) === 0 }); vf.close();
       while (encV.encodeQueueSize > 8) await new Promise(r => setTimeout(r, 5));
       if (f % 6 === 0) {
