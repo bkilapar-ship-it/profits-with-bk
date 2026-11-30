@@ -75,7 +75,7 @@ canvas.camv{object-fit:contain}
 <header>
   <h1>💡 Episode Editor</h1>
   <label class="muted" style="font-size:12px;white-space:nowrap"><input type="checkbox" id="motionBeta" style="width:auto"> Motion beta</label>
-  <select id="epSel" style="width:auto"></select><span class="muted" style="font-size:12px">build 30 Nov 22:50 · Short: face framing, title opening</span>
+  <select id="epSel" style="width:auto"></select><span class="muted" style="font-size:12px">build 30 Nov 23:10 · Logo on posters, robot tapping card</span>
 </header>
 <nav class="tabs" id="mainTabs" style="padding:10px 16px 0;max-width:1500px;margin:0 auto"><button class="tab on" data-main="edit">✏️ Scenes</button><button class="tab" data-main="video">🎬 Video</button><button class="tab" data-main="shorts">📱 Shorts</button><button class="tab" data-main="config">⚙️ Configuration</button></nav>
 <main>
@@ -148,7 +148,8 @@ canvas.camv{object-fit:contain}
       </div>
       <div id="shPrevBox" style="display:none;margin-top:10px"><div class="row" style="align-items:center;gap:8px;margin-bottom:6px"><b class="grow" style="font-size:14px">📱 As a Short (9:16, how Reels and Shorts show it)</b><label class="muted" style="font-size:13px;display:flex;gap:4px;align-items:center"><input type="checkbox" id="shGuide" style="width:auto"> Show Instagram's buttons area</label></div>
         <canvas id="shPrev" width="540" height="960" style="width:min(100%,300px);aspect-ratio:9/16;border-radius:12px;display:block;margin:0 auto;background:#0b1830"></canvas>
-        <p class="muted" style="font-size:13px;margin:6px 0 0;text-align:center">The wide picture above is for editing. The Short is made like this one (Video tab, Make Shorts).</p></div>
+        <p class="muted" style="font-size:13px;margin:6px 0 0;text-align:center">The wide picture above is for editing. The Short is made like this one.</p>
+        <div class="row" style="justify-content:center;margin-top:8px"><button class="pri" id="shMakeNow">✅ Happy with it? Make the Reel</button></div></div>
       <div id="ttsRow" class="tts" style="display:none"><button id="ttsOn" class="sm" aria-pressed="true" aria-label="Computer voice on or off" title="Computer voice on or off">🔊</button>
         <select id="ttsStyle" aria-label="Voice type"><option value="">All voices</option><option value="male">Male</option><option value="female">Female</option><option value="jrmale">Junior male</option><option value="jrfemale">Junior female</option></select><select id="ttsVoice" aria-label="Which computer voice"></select><select id="ttsRate" aria-label="How fast it speaks"><option value="0.85">0.85×</option><option value="1">1×</option><option value="1.15">1.15×</option></select>
         <span class="muted" id="ttsNote"></span></div>
@@ -188,7 +189,7 @@ canvas.camv{object-fit:contain}
       <label class="sm" style="padding:6px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:13px;align-self:flex-end">📁 Use a different photo<input type="file" accept="image/*" id="thFile" style="display:none"></label>
       <button class="sm" id="thReset" style="align-self:flex-end">↺ My saved photo</button></div>
       <label style="display:block;margin:6px 0;font-size:14px"><input type="checkbox" id="thCut" checked style="width:auto"> Cut me out of the photo background</label>
-      <label style="display:block;margin:6px 0;font-size:14px"><input type="checkbox" id="thRobot" style="width:auto"> Add the shopping robot</label>
+      <div class="fld"><label for="thTheme">Theme picture</label><select id="thTheme"><option value="tapcard">Robot tapping a card (paying)</option><option value="basket">Robot with a shopping basket</option><option value="none">None</option></select></div>
       <canvas id="thCv" style="width:100%;border-radius:10px;background:#0b1522;margin-top:6px"></canvas>
       <div id="thSt" class="muted" style="margin:4px 0"></div>
       <div class="row"><button class="pri" id="thDl">⬇ Save this thumbnail</button><button id="thDlAll">⬇ Save both</button></div>
@@ -1387,6 +1388,7 @@ function shRender() {
   shTotal();
 }
 try { $('shSpeed').value = localStorage.getItem('exShSpeed') || '1'; } catch (e) {}
+$('shMakeNow').onclick = () => { showTab('video'); const sg = document.querySelector('#shSug [data-sug="0"]'); if (sg && !shPicked.size) sg.click(); setTimeout(() => { $('shortsBox').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); };
 $('shGuide').onchange = () => spSoon(); try { $('shIntro').checked = localStorage.getItem('exShIntro') !== '0'; } catch (e) {} $('shIntro').onchange = () => { try { localStorage.setItem('exShIntro', $('shIntro').checked ? '1' : '0'); } catch (e) {} spSoon(); }; $('shTitle').addEventListener('input', () => spSoon());
 $('shSpeed').onchange = () => { try { localStorage.setItem('exShSpeed', $('shSpeed').value); } catch (e) {} shTotal(); };
 $('shGo').onclick = () => { const idx = [...shPicked].sort((a, b) => a - b); if (!idx.length) return; const title = $('shTitle').value.trim() || ((ep.title || {})[lang] || ep.id); const d = shDur(), trims = {}; idx.forEach(i => { const r = shRange(i, d); if (r[0] > 0 || r[1] < (d[i] || 0)) trims[i] = r; }); makeOnDevice({ short: { scenes: idx, title, trims, speed: +$('shSpeed').value || 1, intro: $('shIntro').checked } }); };
@@ -1429,7 +1431,7 @@ async function igCoverRender() {
     if (IGC.mode === 'thumb') {
       note.textContent = 'Making the cover…'; try { await document.fonts.load("800 60px 'DM Sans'", 'ABC?!'); } catch (e) {}
       const d = thGet(), photo = await thPhoto(), cut = d.cut !== false ? await thCutOut() : null; if (id !== IGC.tick) return;
-      const out = thDraw({ W: 1080, H: 1920, short: true, safe: true, l1: d.l1, l2: d.l2, l3: d.l3, tag: d.tag, side: d.side, robot: !!d.robot, photo: cut || photo, cut: !!cut });
+      const out = thDraw({ W: 1080, H: 1920, short: true, safe: true, l1: d.l1, l2: d.l2, l3: d.l3, tag: d.tag, side: d.side, theme: thThemeOf(d), photo: cut || photo, cut: !!cut });
       c.drawImage(out, 0, 0); note.textContent = 'Your Short thumbnail, with the words kept in the middle so the profile grid (which shows the middle 3:4) does not cut them. Change the words in the Thumbnails card.';
     } else if (IGC.mode === 'frame') {
       const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.src = mk.url;
@@ -1633,7 +1635,7 @@ function shortMode(scene) {
   if (!r || r.mode || r.w < 500 || r.w > 1020) return { split: false };
   const onRight = r.x >= 900, onLeft = r.x + r.w <= 1020; if (!onRight && !onLeft) return { split: false };
   const sx = onRight ? 0 : r.x + r.w + 10, sw = onRight ? r.x - 10 : E.W - sx;
-  return { split: true, crop: { x: sx, y: 100, w: sw, h: 830 } }; // from just under the logo to just under the small notes
+  return { split: true, crop: { x: sx, y: 112, w: sw, h: 818 } }; // from just under the logo to just under the small notes
 }
 /** Boxes (in 1080-grid units) for one layout. */
 function shortBoxes(m) {
@@ -1649,9 +1651,7 @@ function shortBackdrop(W2, H2, fam, title, name, m) {
   x.fillStyle = '#ffd166'; for (let i = 0; i < 34; i++) { x.globalAlpha = .08 + (i % 4) * .03; x.beginPath(); x.arc(((i * 337) % 1080) * U, ((i * 211) % 1920) * U, (3 + (i % 4) * 2) * U, 0, 7); x.fill(); } x.globalAlpha = 1;
   // channel name in a small gold pill, then the title (one or two lines, as big as fits)
   x.textAlign = 'center'; x.textBaseline = 'middle';
-  const nm = name.toUpperCase(); x.font = `800 ${30 * U}px ${fam}`; const pw = x.measureText(nm).width + 48 * U;
-  x.fillStyle = 'rgba(255,209,102,.14)'; rrect(x, 540 * U - pw / 2, 262 * U, pw, 50 * U, 25 * U); x.fill(); x.strokeStyle = 'rgba(255,209,102,.6)'; x.lineWidth = 2 * U; x.stroke();
-  x.fillStyle = '#ffd166'; x.fillText(nm, 540 * U, 288 * U);
+  { const bh = 62 * U; x.font = `800 ${Math.round(bh * .46)}px ${fam}`; const bw = bh * 1.05 + x.measureText(name).width + bh * .45; drawLogoBadge(x, 540 * U - bw / 2, 256 * U, bh, name, fam, false); } // the channel logo
   x.textBaseline = 'alphabetic'; x.lineJoin = 'round';
   let ts = 62 * U, tl2 = []; if (!m.split) for (; ;) { x.font = `800 ${ts}px ${fam}`; tl2 = wrapCanvas(x, title, 960 * U); if (tl2.length <= 2 || ts < 36 * U) break; ts -= 2 * U; } tl2 = tl2.slice(0, 2); // the split layout shows the title inside the story, so it is not repeated here
   const tTop = tl2.length === 1 ? 405 * U : 375 * U; tl2.forEach((l, i) => { const yy = tTop + i * ts * 1.12; x.lineWidth = ts * .14; x.strokeStyle = '#06101e'; x.strokeText(l, 540 * U, yy); x.fillStyle = '#fff'; x.fillText(l, 540 * U, yy); });
@@ -1713,7 +1713,7 @@ function drawFace(c, v, vw, vh, bx, by, bw, bh, face) {
 async function shortIntro(W2, H2) {
   try { await document.fonts.load("800 60px 'DM Sans'", 'ABC?!'); } catch (e) {}
   const d = thGet(), photo = await thPhoto(), cut = d.cut !== false ? await thCutOut() : null;
-  const out = thDraw({ W: 1080, H: 1920, short: true, safe: true, l1: d.l1, l2: d.l2, l3: d.l3, tag: d.tag, side: d.side, robot: !!d.robot, photo: cut || photo, cut: !!cut });
+  const out = thDraw({ W: 1080, H: 1920, short: true, safe: true, l1: d.l1, l2: d.l2, l3: d.l3, tag: d.tag, side: d.side, theme: thThemeOf(d), photo: cut || photo, cut: !!cut });
   if (W2 === 1080) return out; const c2 = document.createElement('canvas'); c2.width = W2; c2.height = H2; c2.getContext('2d').drawImage(out, 0, 0, W2, H2); return c2;
 }
 const INTRO = 1.3; // seconds the opening picture shows (it fades out over the last 0.4 s, while you start speaking)
@@ -1950,12 +1950,12 @@ function check() {
 // ---------- Thumbnails: video (16:9) and Short (9:16), your photo at the side ----------
 const TH = { img: null, cut: null, cutFor: null, custom: false, busy: 0 };
 function thDefaults() {
-  if (ep.id === 'agentic-payments') return { l1: 'ARE ROBOTS', l2: 'GOING TO SHOP', l3: 'FOR US??', tag: 'AGENTIC PAYMENTS', side: 'right', cut: true, robot: true };
+  if (ep.id === 'agentic-payments') return { l1: 'ARE ROBOTS', l2: 'GOING TO SHOP', l3: 'FOR US??', tag: 'AGENTIC PAYMENTS', side: 'right', cut: true, theme: 'tapcard' };
   const w = String((E.sceneLang(ep.scenes[0], 'en') || {}).title || ep.id).toUpperCase().split(/\s+/); const t = Math.ceil(w.length / 3);
-  return { l1: w.slice(0, t).join(' '), l2: w.slice(t, t * 2).join(' '), l3: w.slice(t * 2).join(' '), tag: 'EXPLAINED', side: 'right', cut: true, robot: false };
+  return { l1: w.slice(0, t).join(' '), l2: w.slice(t, t * 2).join(' '), l3: w.slice(t * 2).join(' '), tag: 'EXPLAINED', side: 'right', cut: true, theme: /robot|agent/i.test(ep.id) ? 'tapcard' : 'none' };
 }
-const thGet = () => Object.assign(thDefaults(), store.get('ex.thumb.' + ep.id, {}) || {});
-function thSave() { store.set('ex.thumb.' + ep.id, { l1: $('thL1').value, l2: $('thL2').value, l3: $('thL3').value, tag: $('thTag').value, side: $('thSide').value, cut: $('thCut').checked, robot: $('thRobot').checked }); }
+const thGet = () => { const st = store.get('ex.thumb.' + ep.id, {}) || {}, d = Object.assign(thDefaults(), st); if (!st.theme && st.robot) d.theme = 'tapcard'; return d; };
+function thSave() { store.set('ex.thumb.' + ep.id, { l1: $('thL1').value, l2: $('thL2').value, l3: $('thL3').value, tag: $('thTag').value, side: $('thSide').value, cut: $('thCut').checked, theme: $('thTheme').value }); }
 const thLoadImg = src => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('Could not open that photo.')); im.src = src; });
 async function thPhoto() {
   if (!TH.img) { let src = 'assets/bk.png'; try { const d = localStorage.getItem('ex.thumbPhoto'); if (d) { src = d; TH.custom = true; } } catch (e) {} TH.img = await thLoadImg(src).catch(() => thLoadImg('assets/bk.png')); TH.cut = null; }
@@ -1987,6 +1987,45 @@ function thRobot(c, x, y, s) { // friendly shopping robot, feet at (x, y)
   c.strokeStyle = '#0b1522'; c.lineWidth = 6; c.beginPath(); c.arc(13, 14, 50, Math.PI, 0); c.stroke();
   c.restore(); c.restore();
 }
+/** The channel logo (the light bulb with the tangled line that comes straight, same drawing as in the videos), centred at (x, y), h pixels tall. */
+function drawBulbLogo(c, x, y, h) {
+  const k = h / 280; c.save(); c.translate(x - 100 * k, y - 105 * k); c.scale(k, k); c.lineCap = 'round'; c.lineJoin = 'round';
+  c.strokeStyle = '#ffd166'; c.lineWidth = 11; c.beginPath(); [[100, -8, 100, -34], [154, 6.5, 167, -16], [46, 6.5, 33, -16], [193.5, 46, 216, 33], [6.5, 46, -16, 33]].forEach(([a, b, d, e]) => { c.moveTo(a, b); c.lineTo(d, e); }); c.stroke();
+  const g = c.createRadialGradient(80, 40, 5, 80, 40, 190); g.addColorStop(0, '#fff0b3'); g.addColorStop(.55, '#ffd166'); g.addColorStop(1, '#f0a93a');
+  c.fillStyle = g; c.fill(new Path2D('M100 12 C48 12 14 52 14 100 C14 134 34 156 52 176 C60 186 62 194 62 204 L138 204 C138 194 140 186 148 176 C166 156 186 134 186 100 C186 52 152 12 100 12Z'));
+  c.fillStyle = '#9aa7bb'; c.beginPath(); c.roundRect(60, 212, 80, 16, 8); c.fill(); c.fillStyle = '#66758c'; c.beginPath(); c.roundRect(74, 232, 52, 13, 6.5); c.fill();
+  c.strokeStyle = '#0d1b2a'; c.lineWidth = 9; c.stroke(new Path2D('M34 132 C50 76 92 150 84 104 C78 74 44 104 70 128 C94 150 112 98 120 100 L166 100'));
+  c.fillStyle = '#fffdf3'; c.fill(new Path2D('M150 50 l4 12 l12 4 l-12 4 l-4 12 l-4 -12 l-12 -4 l12 -4z'));
+  c.restore();
+}
+/** Logo badge: the bulb and the channel name in a dark pill. (x, y) is the top-left corner; returns its width. alignRight puts its right edge at x. */
+function drawLogoBadge(c, x, y, h, name, fam, alignRight) {
+  c.save(); c.font = `800 ${Math.round(h * .46)}px ${fam}`; const tw = c.measureText(name).width, w = h * 1.05 + tw + h * .45, x0 = alignRight ? x - w : x;
+  c.fillStyle = 'rgba(11,21,34,.88)'; c.strokeStyle = '#ffd166'; c.lineWidth = Math.max(2, h * .035); c.beginPath(); c.roundRect(x0, y, w, h, h / 2); c.fill(); c.stroke();
+  drawBulbLogo(c, x0 + h * .58, y + h * .5, h * .78);
+  c.fillStyle = '#fff6dc'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(name, x0 + h * 1.05, y + h * .53); c.restore(); return w;
+}
+/** Theme picture: a friendly robot tapping a bank card on a card reader (contactless). Feet at (x, y); dir 1 faces right, -1 faces left. */
+function thRobotTap(c, x, y, s, dir) {
+  c.save(); c.translate(x, y); c.scale(s * dir, s); c.lineJoin = 'round'; c.lineCap = 'round';
+  const rr = (a, b, w, h, r, f, st) => { c.beginPath(); c.roundRect(a, b, w, h, r); if (f) { c.fillStyle = f; c.fill(); } if (st) { c.strokeStyle = st; c.lineWidth = 6; c.stroke(); } };
+  // card reader on a little stand, in front of the robot
+  rr(186, -150, 26, 150, 8, '#3a4a60', '#0b1522'); rr(150, -330, 110, 190, 20, '#264653', '#0b1522'); rr(166, -312, 78, 62, 10, '#bde0fe', '#0b1522');
+  c.strokeStyle = '#16a34a'; c.lineWidth = 10; c.beginPath(); c.moveTo(186, -282); c.lineTo(200, -268); c.lineTo(226, -298); c.stroke();
+  [0, 1, 2, 3, 4, 5].forEach(i => { c.fillStyle = '#9aa7bb'; c.beginPath(); c.arc(178 + (i % 3) * 27, -224 + Math.floor(i / 3) * 26, 8, 0, 7); c.fill(); });
+  c.strokeStyle = '#ffd166'; c.lineWidth = 8; [34, 58, 82].forEach(r => { c.beginPath(); c.arc(205, -380, r, Math.PI * 1.2, Math.PI * 1.8); c.stroke(); }); // contactless waves
+  // robot
+  rr(-46, -70, 30, 70, 14, '#7f9cf5', '#0b1522'); rr(16, -70, 30, 70, 14, '#7f9cf5', '#0b1522');
+  rr(-70, -200, 140, 140, 30, '#cfe3ff', '#0b1522'); rr(-40, -170, 80, 56, 12, '#0b1522'); c.fillStyle = '#ffd166'; [-20, 0, 20].forEach(k => { c.beginPath(); c.arc(k, -142, 7, 0, 7); c.fill(); });
+  rr(-72, -312, 144, 108, 32, '#e8f1ff', '#0b1522'); rr(-52, -290, 104, 62, 22, '#0b1522'); c.fillStyle = '#ffd166'; [-24, 24].forEach(k => { c.beginPath(); c.arc(k, -262, 12, 0, 7); c.fill(); });
+  c.strokeStyle = '#ffd166'; c.lineWidth = 6; c.beginPath(); c.arc(0, -240, 16, .2, Math.PI - .2); c.stroke();
+  c.strokeStyle = '#0b1522'; c.lineWidth = 7; c.beginPath(); c.moveTo(0, -312); c.lineTo(0, -346); c.stroke(); c.fillStyle = '#e11d48'; c.beginPath(); c.arc(0, -352, 12, 0, 7); c.fill(); c.stroke();
+  rr(-96, -190, 28, 100, 14, '#7f9cf5', '#0b1522');
+  c.save(); c.translate(66, -178); c.rotate(-1.05); rr(-14, -6, 28, 120, 14, '#7f9cf5', '#0b1522'); c.restore(); // arm reaching to the reader
+  c.save(); c.translate(150, -262); c.rotate(-.35); rr(-58, -36, 116, 72, 10, '#ffd166', '#0b1522'); c.fillStyle = '#0b1522'; c.globalAlpha = .75; c.fillRect(-58, -20, 116, 14); c.globalAlpha = 1; rr(-44, 8, 30, 12, 4, '#e09f3e'); c.restore(); // the card
+  c.restore();
+}
+const thThemeOf = d => d.theme || (d.robot ? 'tapcard' : 'none');
 function thDraw(o) {
   const W = o.W, H = o.H, sh = o.short, right = o.side === 'right', cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
   const T0 = sh && o.safe ? H * .125 : 0, CH = sh && o.safe ? H * .75 : H; // words band: whole picture, or the middle 3:4 for a Reel cover
@@ -2006,15 +2045,17 @@ function thDraw(o) {
     if (i === 2) { const w = c.measureText(t).width + 56; c.save(); c.translate(col0 + w / 2, y - s * .32); c.rotate(-.035); c.fillStyle = '#e11d48'; c.strokeStyle = '#fff'; c.lineWidth = sh ? 10 : 7; c.beginPath(); c.roundRect(-w / 2, -s * .68, w, s * 1.22, 22); c.fill(); c.stroke(); c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText(t, 0, s * .32); c.restore(); c.textAlign = 'left'; y += s * .42; }
     else { c.lineWidth = s * .16; c.strokeStyle = '#050b16'; c.strokeText(t, col0, y); c.fillStyle = i === 0 ? '#fff' : '#ffd166'; c.fillText(t, col0, y); y += s * .16; } });
   // robot and question marks
-  const rs = sh ? 1.7 : .72; if (o.robot) thRobot(c, sh ? (right ? W * .22 : W * .78) : (right ? W * .17 : W * .83), H - (sh ? H * .035 : H * .012), rs);
-  if (o.robot) { c.font = F(sh ? 220 : 120); c.textAlign = 'center'; c.lineWidth = 14; c.strokeStyle = '#050b16'; c.fillStyle = '#ffd166';
+  const theme = o.theme || (o.robot ? 'basket' : 'none'), rs = sh ? 1.7 : .72;
+  if (theme === 'basket') thRobot(c, sh ? (right ? W * .22 : W * .78) : (right ? W * .17 : W * .83), H - (sh ? H * .035 : H * .012), rs);
+  if (theme === 'tapcard') thRobotTap(c, sh ? (right ? W * .13 : W * .87) : (right ? W * .27 : W * .73), H - (sh ? H * .035 : 14), sh ? 1.3 : .5, right ? 1 : -1);
+  if (theme === 'basket') { c.font = F(sh ? 220 : 120); c.textAlign = 'center'; c.lineWidth = 14; c.strokeStyle = '#050b16'; c.fillStyle = '#ffd166';
   (sh ? [[W * .1, T0 + CH * .6, -.2], [W * .46, T0 + CH * .56, .15]] : [[W * (right ? .33 : .67), H * .8, .2], [W * (right ? .44 : .56), H * .9, -.15]]).forEach(([a, b, r]) => { c.save(); c.translate(a, b); c.rotate(r); c.strokeText('?', 0, 0); c.fillText('?', 0, 0); c.restore(); }); c.textAlign = 'left'; }
-  c.font = F(sh ? 46 : 28); c.fillStyle = '#ffd166'; c.strokeStyle = '#050b16'; c.lineWidth = 8; const brand = 'OH, I GET IT!!'; const bx = sh ? W * .94 - c.measureText(brand).width : (right ? W * .04 : W * .96 - c.measureText(brand).width); const by = sh ? T0 + CH * .055 + 48 : H - 22; c.strokeText(brand, bx, by); c.fillText(brand, bx, by);
+  { const nm = (channel.names || {}).en || 'Oh, I Get It!!', bh = sh ? 84 : 50; // the channel logo, always (the bulb and the name)
+    if (sh) drawLogoBadge(c, W * .95, T0 + CH * .055 - 6, bh, nm, fam, true); else drawLogoBadge(c, right ? W * .035 : W * .965, H - bh - 18, bh, nm, fam, !right); }
   // you: glowing sticker outline when cut out, a framed photo otherwise
   if (o.photo) {
-    if (o.cut) { const sil = document.createElement('canvas'); sil.width = Math.ceil(pw) + 40; sil.height = Math.ceil(ph) + 40; const sx = sil.getContext('2d'); sx.drawImage(o.photo, 20, 20, pw, ph); sx.globalCompositeOperation = 'source-in'; sx.fillStyle = '#fff'; sx.fillRect(0, 0, sil.width, sil.height);
-      c.save(); c.shadowColor = 'rgba(255,209,102,.9)'; c.shadowBlur = sh ? 60 : 40; const R = sh ? 12 : 8; for (let a = 0; a < 24; a++) c.drawImage(sil, px - 20 + Math.cos(a / 24 * 6.283) * R, py - 20 + Math.sin(a / 24 * 6.283) * R); c.restore(); c.drawImage(o.photo, px, py, pw, ph); }
-    else { c.save(); c.beginPath(); c.roundRect(px + pw * .04, py + ph * .04, pw * .92, ph * .92, 36); c.clip(); c.drawImage(o.photo, px, py, pw, ph); c.restore(); c.strokeStyle = '#ffd166'; c.lineWidth = 10; c.beginPath(); c.roundRect(px + pw * .04, py + ph * .04, pw * .92, ph * .92, 36); c.stroke(); }
+    if (o.cut) { c.save(); c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = sh ? 50 : 30; c.shadowOffsetY = sh ? 10 : 6; c.drawImage(o.photo, px, py, pw, ph); c.restore(); } // a soft shadow only: no glowing outline
+    else { c.save(); c.beginPath(); c.roundRect(px + pw * .04, py + ph * .04, pw * .92, ph * .92, 36); c.clip(); c.drawImage(o.photo, px, py, pw, ph); c.restore(); c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 4; c.beginPath(); c.roundRect(px + pw * .04, py + ph * .04, pw * .92, ph * .92, 36); c.stroke(); }
   }
   return cv;
 }
@@ -2024,17 +2065,17 @@ async function thRender() {
   try { await document.fonts.load("800 60px 'DM Sans'", 'ABC?!'); } catch (e) {}
   await thPhoto(); $('thSt').textContent = $('thCut').checked && !TH.cut ? 'Cutting you out of the photo…' : '';
   const cut = await thCutOut(); if (id !== thTick) return;
-  const out = thDraw({ W: sh ? 1080 : 1280, H: sh ? 1920 : 720, short: sh, l1: $('thL1').value, l2: $('thL2').value, l3: $('thL3').value, tag: $('thTag').value, side: $('thSide').value, robot: $('thRobot').checked, photo: cut || TH.img, cut: !!cut });
+  const out = thDraw({ W: sh ? 1080 : 1280, H: sh ? 1920 : 720, short: sh, l1: $('thL1').value, l2: $('thL2').value, l3: $('thL3').value, tag: $('thTag').value, side: $('thSide').value, theme: $('thTheme').value, photo: cut || TH.img, cut: !!cut });
   const cv = $('thCv'); cv.width = out.width; cv.height = out.height; cv.getContext('2d').drawImage(out, 0, 0); cv.style.maxWidth = sh ? '320px' : '100%'; if (!$('thSt').textContent) $('thSt').textContent = (sh ? '1080 × 1920' : '1280 × 720') + ' picture. ' + (cut ? '' : '');
 }
-function thRefresh() { const d = thGet(); $('thL1').value = d.l1; $('thL2').value = d.l2; $('thL3').value = d.l3; $('thTag').value = d.tag; $('thSide').value = d.side; $('thCut').checked = d.cut !== false; $('thRobot').checked = !!d.robot; thRender(); }
+function thRefresh() { const d = thGet(); $('thL1').value = d.l1; $('thL2').value = d.l2; $('thL3').value = d.l3; $('thTag').value = d.tag; $('thSide').value = d.side; $('thCut').checked = d.cut !== false; $('thTheme').value = thThemeOf(d); thRender(); }
 function thSaveFile(cv, name) {
   return new Promise(res => cv.toBlob(async b => { const f = new File([b], name, { type: 'image/png' });
     if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: name }); return res(); } catch (x) { if (x && x.name === 'AbortError') return res(); } }
     const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000); res(); }, 'image/png'));
 }
 ['thL1', 'thL2', 'thL3', 'thTag'].forEach(k => $(k).addEventListener('input', () => { thSave(); clearTimeout(thTick.t); thTick.t = 0; setTimeout(thRender, 150); }));
-['thFmt', 'thSide', 'thCut', 'thRobot'].forEach(k => $(k).addEventListener('change', () => { thSave(); thRender(); }));
+['thFmt', 'thSide', 'thCut', 'thTheme'].forEach(k => $(k).addEventListener('change', () => { thSave(); thRender(); }));
 $('thFile').onchange = async () => { const f = $('thFile').files[0]; $('thFile').value = ''; if (!f) return; try {
   const im = await thLoadImg(URL.createObjectURL(f)), k = Math.min(1, 1400 / Math.max(im.naturalWidth, im.naturalHeight)), c2 = document.createElement('canvas'); c2.width = Math.round(im.naturalWidth * k); c2.height = Math.round(im.naturalHeight * k); c2.getContext('2d').drawImage(im, 0, 0, c2.width, c2.height);
   try { localStorage.setItem('ex.thumbPhoto', c2.toDataURL('image/jpeg', .9)); } catch (e) {} TH.img = await thLoadImg(c2.toDataURL('image/jpeg', .9)); TH.cut = null; TH.custom = true; thRender(); } catch (e) { msg(e.message, 'bad'); } };
