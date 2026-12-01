@@ -2,7 +2,7 @@
  "version": 1,
  "status": "running",
  "startedAt": "2026-09-26",
- "lastEntryRunDate": "2026-11-30",
+ "lastEntryRunDate": "2026-12-01",
  "lastExitRunDate": "2026-11-30",
  "spyBaseline": 764.95,
  "positions": {},
@@ -1670,27 +1670,19 @@
    "d": "2026-12-01",
    "value": 96263,
    "pct": -3.74,
-   "spy": null
+   "spy": -3.76
   }
  ],
  "lastOrders": {
-  "forDate": "2026-11-30",
-  "entries": [
+  "forDate": "2026-12-01",
+  "entries": [],
+  "skipped": [
    {
-    "rank": 1,
-    "ticker": "CHTR",
-    "strategy": "rip",
-    "tag": "normal",
-    "pool": "sp500",
-    "opg": false,
-    "size": 5204.05,
-    "shares": 34,
-    "limit": 150.79,
-    "vs200": -2.45,
-    "chg5d": 15.54
+    "ticker": "2 non-S&P",
+    "strategy": "dip",
+    "reason": "Signals outside the S&P 500 below the $100M/day floor for stocks outside the S&P 500"
    }
   ],
-  "skipped": [],
   "queued": false
  },
  "lastExits": {
