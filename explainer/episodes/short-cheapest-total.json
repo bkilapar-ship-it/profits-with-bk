@@ -29,7 +29,9 @@
       "That's £7.40 in total.",
       "Shop B charges £4.10 and £3.00, so £7.10 in total.",
       "Shop B isn't cheapest on everything, but it wins on the total.",
-      "An AI agent could add this up for you. Do you check the total, or each price? Tell me below."
+      "An AI agent could add this up for you and make a purchase if it’s within your set budget.",
+      "Do you check the total, or each price? Tell me below.",
+      "And for the full video, check the link down below in comments"
      ],
      "popups": [
       "1 | scales | Total or item?"
