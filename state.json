@@ -3,7 +3,7 @@
  "status": "running",
  "startedAt": "2026-09-26",
  "lastEntryRunDate": "2026-12-03",
- "lastExitRunDate": "2026-12-02",
+ "lastExitRunDate": "2026-12-03",
  "spyBaseline": 764.95,
  "positions": {},
  "pendingEntries": {},
@@ -1692,7 +1692,7 @@
   "queued": false
  },
  "lastExits": {
-  "forDate": "2026-12-02",
+  "forDate": "2026-12-03",
   "exits": []
  },
  "lastQueueFor": "2026-10-13",
