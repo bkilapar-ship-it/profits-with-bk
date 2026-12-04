@@ -2,7 +2,7 @@
  "version": 1,
  "status": "running",
  "startedAt": "2026-09-26",
- "lastEntryRunDate": "2026-12-03",
+ "lastEntryRunDate": "2026-12-04",
  "lastExitRunDate": "2026-12-03",
  "spyBaseline": 764.95,
  "positions": {},
@@ -1688,13 +1688,19 @@
    "d": "2026-12-04",
    "value": 96263,
    "pct": -3.74,
-   "spy": null
+   "spy": -3.93
   }
  ],
  "lastOrders": {
-  "forDate": "2026-12-03",
+  "forDate": "2026-12-04",
   "entries": [],
-  "skipped": [],
+  "skipped": [
+   {
+    "ticker": "2 non-S&P",
+    "strategy": "dip",
+    "reason": "Signals outside the S&P 500 below the $100M/day floor for stocks outside the S&P 500"
+   }
+  ],
   "queued": false
  },
  "lastExits": {
