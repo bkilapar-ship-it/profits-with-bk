@@ -2,10 +2,25 @@
  "version": 1,
  "status": "running",
  "startedAt": "2026-09-26",
- "lastEntryRunDate": "2026-12-04",
+ "lastEntryRunDate": "2026-12-07",
  "lastExitRunDate": "2026-12-04",
  "spyBaseline": 764.95,
- "positions": {},
+ "positions": {
+  "VFC": {
+   "strategy": "dip",
+   "side": "long",
+   "tag": "normal",
+   "pool": "nonsp",
+   "signalDate": "2026-12-04",
+   "signalClose": 19.46,
+   "entryDate": "2026-12-07",
+   "entry": 19.34,
+   "shares": 261,
+   "target": 20.11,
+   "stop": 16.43,
+   "ocoOrderId": "ba873424-39cb-4094-9d9c-3d9c579d0ab5"
+  }
+ },
  "pendingEntries": {},
  "pendingCloses": {},
  "trades": [
@@ -1695,11 +1710,31 @@
    "value": 96263,
    "pct": -3.74,
    "spy": null
+  },
+  {
+   "d": "2026-12-07",
+   "value": 96263,
+   "pct": -3.74,
+   "spy": -5.58
   }
  ],
  "lastOrders": {
-  "forDate": "2026-12-04",
-  "entries": [],
+  "forDate": "2026-12-07",
+  "entries": [
+   {
+    "rank": 2,
+    "ticker": "VFC",
+    "strategy": "dip",
+    "tag": "normal",
+    "pool": "nonsp",
+    "opg": false,
+    "size": 5198.21,
+    "shares": 261,
+    "limit": 19.85,
+    "vs200": 14.56,
+    "chg5d": -12.54
+   }
+  ],
   "skipped": [
    {
     "ticker": "2 non-S&P",
