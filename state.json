@@ -2,7 +2,7 @@
  "version": 1,
  "status": "running",
  "startedAt": "2026-09-26",
- "lastEntryRunDate": "2026-12-07",
+ "lastEntryRunDate": "2026-12-08",
  "lastExitRunDate": "2026-12-07",
  "spyBaseline": 764.95,
  "positions": {
@@ -19,10 +19,27 @@
    "target": 20.11,
    "stop": 16.43,
    "ocoOrderId": "ba873424-39cb-4094-9d9c-3d9c579d0ab5",
-   "now": 18.92
+   "now": 18.89
   }
  },
- "pendingEntries": {},
+ "pendingEntries": {
+  "SIG": {
+   "orderId": "4360174a-f8f2-4275-bc45-116a42b96d15",
+   "strategy": "dip",
+   "side": "long",
+   "tag": "green_or_sweep",
+   "pool": "nonsp",
+   "size": 5191.841340000001,
+   "shares": 49,
+   "limit": 103.9,
+   "opg": false,
+   "forDate": "2026-12-08",
+   "signalDate": "2026-12-07",
+   "signalClose": 101.86,
+   "atr": 6.62,
+   "placedAt": "2026-12-08T14:32:15.049Z"
+  }
+ },
  "pendingCloses": {},
  "trades": [
   {
@@ -1720,31 +1737,31 @@
   },
   {
    "d": "2026-12-08",
-   "value": 96154,
+   "value": 96147,
    "pct": -3.85,
-   "spy": null
+   "spy": -5.5
   }
  ],
  "lastOrders": {
-  "forDate": "2026-12-07",
+  "forDate": "2026-12-08",
   "entries": [
    {
-    "rank": 2,
-    "ticker": "VFC",
+    "rank": 5,
+    "ticker": "SIG",
     "strategy": "dip",
-    "tag": "normal",
+    "tag": "green_or_sweep",
     "pool": "nonsp",
     "opg": false,
-    "size": 5198.21,
-    "shares": 261,
-    "limit": 19.85,
-    "vs200": 14.56,
-    "chg5d": -12.54
+    "size": 5191.84,
+    "shares": 49,
+    "limit": 103.9,
+    "vs200": 8.08,
+    "chg5d": -10.1
    }
   ],
   "skipped": [
    {
-    "ticker": "2 non-S&P",
+    "ticker": "4 non-S&P",
     "strategy": "dip",
     "reason": "Signals outside the S&P 500 below the $100M/day floor for stocks outside the S&P 500"
    }
