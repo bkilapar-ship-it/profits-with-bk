@@ -3,24 +3,9 @@
  "status": "running",
  "startedAt": "2026-09-26",
  "lastEntryRunDate": "2026-12-09",
- "lastExitRunDate": "2026-12-08",
+ "lastExitRunDate": "2026-12-09",
  "spyBaseline": 764.95,
  "positions": {
-  "VFC": {
-   "strategy": "dip",
-   "side": "long",
-   "tag": "normal",
-   "pool": "nonsp",
-   "signalDate": "2026-12-04",
-   "signalClose": 19.46,
-   "entryDate": "2026-12-07",
-   "entry": 19.34,
-   "shares": 261,
-   "target": 20.11,
-   "stop": 16.43,
-   "ocoOrderId": "ba873424-39cb-4094-9d9c-3d9c579d0ab5",
-   "now": 18.66
-  },
   "SIG": {
    "strategy": "dip",
    "side": "long",
@@ -34,7 +19,7 @@
    "target": 107.83,
    "stop": 83.82,
    "ocoOrderId": "bd3baba0-9e49-4c22-9a42-6932370cc731",
-   "now": 103.76
+   "now": 104.12
   }
  },
  "pendingEntries": {},
@@ -1364,6 +1349,23 @@
    "how": "time",
    "usd": -92.16,
    "pct": -1.89
+  },
+  {
+   "ticker": "VFC",
+   "strategy": "dip",
+   "side": "long",
+   "tag": "normal",
+   "pool": "nonsp",
+   "signalDate": "2026-12-04",
+   "signalClose": 19.46,
+   "entryDate": "2026-12-07",
+   "exitDate": "2026-12-09",
+   "entry": 19.34,
+   "exit": 18.73,
+   "shares": 261,
+   "how": "time",
+   "usd": -159.21,
+   "pct": -3.15
   }
  ],
  "equity": [
@@ -1741,9 +1743,9 @@
   },
   {
    "d": "2026-12-09",
-   "value": 96089,
-   "pct": -3.91,
-   "spy": -6.21
+   "value": 96129,
+   "pct": -3.87,
+   "spy": -5.74
   }
  ],
  "lastOrders": {
@@ -1764,8 +1766,13 @@
   "queued": false
  },
  "lastExits": {
-  "forDate": "2026-12-08",
-  "exits": []
+  "forDate": "2026-12-09",
+  "exits": [
+   {
+    "ticker": "VFC",
+    "note": "Sold at the market (3rd session)"
+   }
+  ]
  },
  "lastQueueFor": "2026-10-13",
  "untrackedKey": null
