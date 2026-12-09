@@ -2,7 +2,7 @@
  "version": 1,
  "status": "running",
  "startedAt": "2026-09-26",
- "lastEntryRunDate": "2026-12-08",
+ "lastEntryRunDate": "2026-12-09",
  "lastExitRunDate": "2026-12-08",
  "spyBaseline": 764.95,
  "positions": {
@@ -19,7 +19,7 @@
    "target": 20.11,
    "stop": 16.43,
    "ocoOrderId": "ba873424-39cb-4094-9d9c-3d9c579d0ab5",
-   "now": 18.51
+   "now": 18.61
   },
   "SIG": {
    "strategy": "dip",
@@ -34,7 +34,7 @@
    "target": 107.83,
    "stop": 83.82,
    "ocoOrderId": "bd3baba0-9e49-4c22-9a42-6932370cc731",
-   "now": 102.66
+   "now": 104.84
   }
  },
  "pendingEntries": {},
@@ -1741,31 +1741,22 @@
   },
   {
    "d": "2026-12-09",
-   "value": 95997,
-   "pct": -4,
-   "spy": null
+   "value": 96131,
+   "pct": -3.87,
+   "spy": -5.39
   }
  ],
  "lastOrders": {
-  "forDate": "2026-12-08",
-  "entries": [
-   {
-    "rank": 5,
-    "ticker": "SIG",
-    "strategy": "dip",
-    "tag": "green_or_sweep",
-    "pool": "nonsp",
-    "opg": false,
-    "size": 5191.84,
-    "shares": 49,
-    "limit": 103.9,
-    "vs200": 8.08,
-    "chg5d": -10.1
-   }
-  ],
+  "forDate": "2026-12-09",
+  "entries": [],
   "skipped": [
    {
-    "ticker": "4 non-S&P",
+    "ticker": "2 non-S&P",
+    "strategy": "dip",
+    "reason": "Signals outside the S&P 500 limit of 2 open positions outside the S&P 500 reached (keeping room for S&P signals)"
+   },
+   {
+    "ticker": "9 non-S&P",
     "strategy": "dip",
     "reason": "Signals outside the S&P 500 below the $100M/day floor for stocks outside the S&P 500"
    }
