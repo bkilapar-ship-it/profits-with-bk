@@ -3,24 +3,9 @@
  "status": "running",
  "startedAt": "2026-09-26",
  "lastEntryRunDate": "2026-12-10",
- "lastExitRunDate": "2026-12-09",
+ "lastExitRunDate": "2026-12-10",
  "spyBaseline": 764.95,
  "positions": {
-  "SIG": {
-   "strategy": "dip",
-   "side": "long",
-   "tag": "green_or_sweep",
-   "pool": "nonsp",
-   "signalDate": "2026-12-07",
-   "signalClose": 101.86,
-   "entryDate": "2026-12-08",
-   "entry": 103.68,
-   "shares": 49,
-   "target": 107.83,
-   "stop": 83.82,
-   "ocoOrderId": "bd3baba0-9e49-4c22-9a42-6932370cc731",
-   "now": 101.9
-  },
   "ORKA": {
    "strategy": "dip",
    "side": "long",
@@ -34,7 +19,7 @@
    "target": 100.83,
    "stop": 80.09,
    "ocoOrderId": "5df57093-4b18-4e36-af0d-d8e91c13518f",
-   "now": 93.65
+   "now": 94.2
   },
   "JKHY": {
    "strategy": "dip",
@@ -49,7 +34,7 @@
    "target": 167.81,
    "stop": 142.4,
    "ocoOrderId": "9c7b4de0-07b9-4c4b-939c-5681573e729b",
-   "now": 161.05
+   "now": 161.41
   }
  },
  "pendingEntries": {},
@@ -1396,6 +1381,23 @@
    "how": "time",
    "usd": -159.21,
    "pct": -3.15
+  },
+  {
+   "ticker": "SIG",
+   "strategy": "dip",
+   "side": "long",
+   "tag": "green_or_sweep",
+   "pool": "nonsp",
+   "signalDate": "2026-12-07",
+   "signalClose": 101.86,
+   "entryDate": "2026-12-08",
+   "exitDate": "2026-12-10",
+   "entry": 103.68,
+   "exit": 101.56,
+   "shares": 49,
+   "how": "time",
+   "usd": -103.88,
+   "pct": -2.04
   }
  ],
  "equity": [
@@ -1779,9 +1781,9 @@
   },
   {
    "d": "2026-12-10",
-   "value": 95833,
-   "pct": -4.17,
-   "spy": -7.82
+   "value": 95863,
+   "pct": -4.14,
+   "spy": -7.81
   }
  ],
  "lastOrders": {
@@ -1829,10 +1831,10 @@
   "queued": false
  },
  "lastExits": {
-  "forDate": "2026-12-09",
+  "forDate": "2026-12-10",
   "exits": [
    {
-    "ticker": "VFC",
+    "ticker": "SIG",
     "note": "Sold at the market (3rd session)"
    }
   ]
