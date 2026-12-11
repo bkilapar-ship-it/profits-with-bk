@@ -2,7 +2,7 @@
  "version": 1,
  "status": "running",
  "startedAt": "2026-09-26",
- "lastEntryRunDate": "2026-12-10",
+ "lastEntryRunDate": "2026-12-11",
  "lastExitRunDate": "2026-12-10",
  "spyBaseline": 764.95,
  "positions": {
@@ -19,7 +19,7 @@
    "target": 100.83,
    "stop": 80.09,
    "ocoOrderId": "5df57093-4b18-4e36-af0d-d8e91c13518f",
-   "now": 95.59
+   "now": 93.84
   },
   "JKHY": {
    "strategy": "dip",
@@ -34,10 +34,69 @@
    "target": 167.81,
    "stop": 142.4,
    "ocoOrderId": "9c7b4de0-07b9-4c4b-939c-5681573e729b",
-   "now": 162.75
+   "now": 161.77
+  },
+  "SMMT": {
+   "strategy": "dip",
+   "side": "long",
+   "tag": "normal",
+   "pool": "nonsp",
+   "signalDate": "2026-12-10",
+   "signalClose": 24.77,
+   "entryDate": "2026-12-11",
+   "entry": 24.62,
+   "shares": 204,
+   "target": 25.6,
+   "stop": 16.97,
+   "ocoOrderId": "afefdab7-e638-4260-be13-8d3399c79e7a"
+  },
+  "OKTA": {
+   "strategy": "dip",
+   "side": "long",
+   "tag": "normal",
+   "pool": "sp500",
+   "signalDate": "2026-12-10",
+   "signalClose": 196.28,
+   "entryDate": "2026-12-11",
+   "entry": 193.95,
+   "shares": 25,
+   "target": 201.71,
+   "stop": 136.98,
+   "ocoOrderId": "fe7a8bfb-0de0-4240-a80c-123babe0b882"
+  },
+  "URI": {
+   "strategy": "dip",
+   "side": "long",
+   "tag": "normal",
+   "pool": "sp500",
+   "signalDate": "2026-12-10",
+   "signalClose": 1048.82,
+   "entryDate": "2026-12-11",
+   "entry": 1059.7,
+   "shares": 4,
+   "target": 1102.09,
+   "stop": 885.34,
+   "ocoOrderId": "375ca712-0f88-451a-97ae-9ef34fb1c735"
   }
  },
- "pendingEntries": {},
+ "pendingEntries": {
+  "CRWD": {
+   "orderId": "d33d0c5a-666a-4f25-9abf-338aa1f9f7dd",
+   "strategy": "dip",
+   "side": "long",
+   "tag": "normal",
+   "pool": "sp500",
+   "size": 5175.80496,
+   "shares": 21,
+   "limit": 239.26,
+   "opg": false,
+   "forDate": "2026-12-11",
+   "signalDate": "2026-12-10",
+   "signalClose": 234.57,
+   "atr": 17.71,
+   "placedAt": "2026-12-11T14:32:15.358Z"
+  }
+ },
  "pendingCloses": {},
  "trades": [
   {
@@ -1787,51 +1846,82 @@
   },
   {
    "d": "2026-12-11",
-   "value": 95972,
-   "pct": -4.03,
-   "spy": null
+   "value": 95848,
+   "pct": -4.15,
+   "spy": -7.95
   }
  ],
  "lastOrders": {
-  "forDate": "2026-12-10",
+  "forDate": "2026-12-11",
   "entries": [
    {
     "rank": 1,
-    "ticker": "JKHY",
+    "ticker": "OKTA",
     "strategy": "dip",
     "tag": "normal",
     "pool": "sp500",
     "opg": false,
-    "size": 5188.63,
-    "shares": 31,
-    "limit": 165.34,
-    "vs200": 4.83,
-    "chg5d": -10.3
+    "size": 5175.8,
+    "shares": 25,
+    "limit": 200.21,
+    "vs200": 40.09,
+    "chg5d": -15.46
    },
    {
-    "rank": 4,
-    "ticker": "ORKA",
+    "rank": 2,
+    "ticker": "CRWD",
+    "strategy": "dip",
+    "tag": "normal",
+    "pool": "sp500",
+    "opg": false,
+    "size": 5175.8,
+    "shares": 21,
+    "limit": 239.26,
+    "vs200": 26.73,
+    "chg5d": -13.64
+   },
+   {
+    "rank": 3,
+    "ticker": "URI",
+    "strategy": "dip",
+    "tag": "normal",
+    "pool": "sp500",
+    "opg": false,
+    "size": 5175.8,
+    "shares": 4,
+    "limit": 1069.8,
+    "vs200": 4.71,
+    "chg5d": -10.28
+   },
+   {
+    "rank": 6,
+    "ticker": "SMMT",
     "strategy": "dip",
     "tag": "normal",
     "pool": "nonsp",
     "opg": false,
-    "size": 5188.63,
-    "shares": 53,
-    "limit": 97.51,
-    "vs200": 21.85,
-    "chg5d": -10.8
+    "size": 5175.8,
+    "shares": 204,
+    "limit": 25.27,
+    "vs200": 50.77,
+    "chg5d": -12.54
    }
   ],
   "skipped": [
    {
-    "ticker": "5 non-S&P",
+    "ticker": "ZS",
+    "strategy": "dip",
+    "reason": "Opened at 277.03, past the 2% cap (267.58)"
+   },
+   {
+    "ticker": "15 non-S&P",
     "strategy": "dip",
     "reason": "Signals outside the S&P 500 below the $100M/day floor for stocks outside the S&P 500"
    },
    {
-    "ticker": "1 non-S&P",
+    "ticker": "15 non-S&P",
     "strategy": "dip",
-    "reason": "Signal outside the S&P 500 limit of 2 open positions outside the S&P 500 reached (keeping room for S&P signals)"
+    "reason": "Signals outside the S&P 500 limit of 2 open positions outside the S&P 500 reached (keeping room for S&P signals)"
    }
   ],
   "queued": false
