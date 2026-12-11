@@ -19,7 +19,7 @@
    "target": 100.83,
    "stop": 80.09,
    "ocoOrderId": "5df57093-4b18-4e36-af0d-d8e91c13518f",
-   "now": 93.91
+   "now": 97
   },
   "JKHY": {
    "strategy": "dip",
@@ -34,7 +34,7 @@
    "target": 167.81,
    "stop": 142.4,
    "ocoOrderId": "9c7b4de0-07b9-4c4b-939c-5681573e729b",
-   "now": 153.65
+   "now": 153.2
   },
   "SMMT": {
    "strategy": "dip",
@@ -49,7 +49,7 @@
    "target": 25.6,
    "stop": 16.97,
    "ocoOrderId": "afefdab7-e638-4260-be13-8d3399c79e7a",
-   "now": 23.87
+   "now": 24.07
   },
   "OKTA": {
    "strategy": "dip",
@@ -64,7 +64,7 @@
    "target": 201.71,
    "stop": 136.98,
    "ocoOrderId": "fe7a8bfb-0de0-4240-a80c-123babe0b882",
-   "now": 195.36
+   "now": 195.5
   },
   "URI": {
    "strategy": "dip",
@@ -79,7 +79,7 @@
    "target": 1102.09,
    "stop": 885.34,
    "ocoOrderId": "375ca712-0f88-451a-97ae-9ef34fb1c735",
-   "now": 1056.36
+   "now": 1056.86
   },
   "CRWD": {
    "strategy": "dip",
@@ -94,7 +94,7 @@
    "target": 240.88,
    "stop": 178.49,
    "ocoOrderId": "3e6b8aa7-33e4-497c-b465-062011958de7",
-   "now": 230.95
+   "now": 231.5
   }
  },
  "pendingEntries": {},
@@ -1847,9 +1847,9 @@
   },
   {
    "d": "2026-12-11",
-   "value": 95455,
-   "pct": -4.54,
-   "spy": -7.63
+   "value": 95663,
+   "pct": -4.34,
+   "spy": -7.8
   }
  ],
  "lastOrders": {
