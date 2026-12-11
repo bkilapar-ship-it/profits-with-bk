@@ -19,7 +19,7 @@
    "target": 100.83,
    "stop": 80.09,
    "ocoOrderId": "5df57093-4b18-4e36-af0d-d8e91c13518f",
-   "now": 93.84
+   "now": 95.04
   },
   "JKHY": {
    "strategy": "dip",
@@ -34,7 +34,7 @@
    "target": 167.81,
    "stop": 142.4,
    "ocoOrderId": "9c7b4de0-07b9-4c4b-939c-5681573e729b",
-   "now": 161.77
+   "now": 155.69
   },
   "SMMT": {
    "strategy": "dip",
@@ -48,7 +48,8 @@
    "shares": 204,
    "target": 25.6,
    "stop": 16.97,
-   "ocoOrderId": "afefdab7-e638-4260-be13-8d3399c79e7a"
+   "ocoOrderId": "afefdab7-e638-4260-be13-8d3399c79e7a",
+   "now": 24.15
   },
   "OKTA": {
    "strategy": "dip",
@@ -62,7 +63,8 @@
    "shares": 25,
    "target": 201.71,
    "stop": 136.98,
-   "ocoOrderId": "fe7a8bfb-0de0-4240-a80c-123babe0b882"
+   "ocoOrderId": "fe7a8bfb-0de0-4240-a80c-123babe0b882",
+   "now": 194.56
   },
   "URI": {
    "strategy": "dip",
@@ -76,27 +78,26 @@
    "shares": 4,
    "target": 1102.09,
    "stop": 885.34,
-   "ocoOrderId": "375ca712-0f88-451a-97ae-9ef34fb1c735"
-  }
- },
- "pendingEntries": {
+   "ocoOrderId": "375ca712-0f88-451a-97ae-9ef34fb1c735",
+   "now": 1060.53
+  },
   "CRWD": {
-   "orderId": "d33d0c5a-666a-4f25-9abf-338aa1f9f7dd",
    "strategy": "dip",
    "side": "long",
    "tag": "normal",
    "pool": "sp500",
-   "size": 5175.80496,
-   "shares": 21,
-   "limit": 239.26,
-   "opg": false,
-   "forDate": "2026-12-11",
    "signalDate": "2026-12-10",
    "signalClose": 234.57,
-   "atr": 17.71,
-   "placedAt": "2026-12-11T14:32:15.358Z"
+   "entryDate": "2026-12-11",
+   "entry": 231.62,
+   "shares": 21,
+   "target": 240.88,
+   "stop": 178.49,
+   "ocoOrderId": "3e6b8aa7-33e4-497c-b465-062011958de7",
+   "now": 234.57
   }
  },
+ "pendingEntries": {},
  "pendingCloses": {},
  "trades": [
   {
@@ -1846,9 +1847,9 @@
   },
   {
    "d": "2026-12-11",
-   "value": 95848,
-   "pct": -4.15,
-   "spy": -7.95
+   "value": 95708,
+   "pct": -4.29,
+   "spy": -8.06
   }
  ],
  "lastOrders": {
