@@ -3,24 +3,9 @@
  "status": "running",
  "startedAt": "2026-09-26",
  "lastEntryRunDate": "2026-12-14",
- "lastExitRunDate": "2026-12-11",
+ "lastExitRunDate": "2026-12-14",
  "spyBaseline": 764.95,
  "positions": {
-  "JKHY": {
-   "strategy": "dip",
-   "side": "long",
-   "tag": "normal",
-   "pool": "sp500",
-   "signalDate": "2026-12-09",
-   "signalClose": 162.1,
-   "entryDate": "2026-12-10",
-   "entry": 161.36,
-   "shares": 31,
-   "target": 167.81,
-   "stop": 142.4,
-   "ocoOrderId": "9c7b4de0-07b9-4c4b-939c-5681573e729b",
-   "now": 152.36
-  },
   "SMMT": {
    "strategy": "dip",
    "side": "long",
@@ -34,7 +19,7 @@
    "target": 25.6,
    "stop": 16.97,
    "ocoOrderId": "afefdab7-e638-4260-be13-8d3399c79e7a",
-   "now": 23.03
+   "now": 23.19
   },
   "URI": {
    "strategy": "dip",
@@ -49,7 +34,7 @@
    "target": 1102.09,
    "stop": 885.34,
    "ocoOrderId": "375ca712-0f88-451a-97ae-9ef34fb1c735",
-   "now": 1037.95
+   "now": 1033.07
   },
   "CRL": {
    "strategy": "dip",
@@ -64,7 +49,7 @@
    "target": 341.46,
    "stop": 282.69,
    "ocoOrderId": "95ebdeb5-25ea-44ea-8e50-3a50cefb5104",
-   "now": 323.93
+   "now": 323.07
   }
  },
  "pendingEntries": {},
@@ -1479,6 +1464,23 @@
    "how": "target",
    "usd": 202.85,
    "pct": 4.17
+  },
+  {
+   "ticker": "JKHY",
+   "strategy": "dip",
+   "side": "long",
+   "tag": "normal",
+   "pool": "sp500",
+   "signalDate": "2026-12-09",
+   "signalClose": 162.1,
+   "entryDate": "2026-12-10",
+   "exitDate": "2026-12-14",
+   "entry": 161.36,
+   "exit": 152.72,
+   "shares": 31,
+   "how": "time",
+   "usd": -267.84,
+   "pct": -5.35
   }
  ],
  "equity": [
@@ -1880,9 +1882,9 @@
   },
   {
    "d": "2026-12-14",
-   "value": 96336,
-   "pct": -3.66,
-   "spy": -8.4
+   "value": 96354,
+   "pct": -3.65,
+   "spy": -8.47
   }
  ],
  "lastOrders": {
@@ -1917,8 +1919,13 @@
   "queued": false
  },
  "lastExits": {
-  "forDate": "2026-12-11",
-  "exits": []
+  "forDate": "2026-12-14",
+  "exits": [
+   {
+    "ticker": "JKHY",
+    "note": "Sold at the market (3rd session)"
+   }
+  ]
  },
  "lastQueueFor": "2026-10-13",
  "untrackedKey": null
