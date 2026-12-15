@@ -19,7 +19,7 @@
    "target": 341.46,
    "stop": 282.69,
    "ocoOrderId": "95ebdeb5-25ea-44ea-8e50-3a50cefb5104",
-   "now": 324.19
+   "now": 324.72
   },
   "HPQ": {
    "strategy": "dip",
@@ -34,7 +34,7 @@
    "target": 28.66,
    "stop": 22.46,
    "ocoOrderId": "757e6e06-1046-42b2-9504-48f4ed37996d",
-   "now": 27
+   "now": 27.06
   },
   "GTLB": {
    "strategy": "dip",
@@ -49,7 +49,7 @@
    "target": 48.32,
    "stop": 36.05,
    "ocoOrderId": "b35718e8-ab8e-4720-8938-3705cc3f9aa7",
-   "now": 46.97
+   "now": 47
   },
   "MRNA": {
    "strategy": "dip",
@@ -64,7 +64,7 @@
    "target": 237.54,
    "stop": 178.52,
    "ocoOrderId": "567268a2-693b-4ae2-b4ae-b3394abbfce5",
-   "now": 221.54
+   "now": 222.48
   }
  },
  "pendingEntries": {},
@@ -1937,8 +1937,8 @@
   },
   {
    "d": "2026-12-15",
-   "value": 96058,
-   "pct": -3.94,
+   "value": 96102,
+   "pct": -3.9,
    "spy": -9.37
   }
  ],
