@@ -19,7 +19,7 @@
    "target": 341.46,
    "stop": 282.69,
    "ocoOrderId": "95ebdeb5-25ea-44ea-8e50-3a50cefb5104",
-   "now": 322.61
+   "now": 321.22
   },
   "HPQ": {
    "strategy": "dip",
@@ -34,7 +34,7 @@
    "target": 28.66,
    "stop": 22.46,
    "ocoOrderId": "757e6e06-1046-42b2-9504-48f4ed37996d",
-   "now": 27.38
+   "now": 27.34
   },
   "MRNA": {
    "strategy": "dip",
@@ -1939,9 +1939,9 @@
   },
   {
    "d": "2026-12-15",
-   "value": 96198,
-   "pct": -3.8,
-   "spy": -9.61
+   "value": 96170,
+   "pct": -3.83,
+   "spy": -9.98
   }
  ],
  "lastOrders": {
