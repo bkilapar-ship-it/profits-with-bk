@@ -19,7 +19,7 @@
    "target": 25.6,
    "stop": 16.97,
    "ocoOrderId": "afefdab7-e638-4260-be13-8d3399c79e7a",
-   "now": 23
+   "now": 22.9
   },
   "URI": {
    "strategy": "dip",
@@ -1888,8 +1888,8 @@
   },
   {
    "d": "2026-12-15",
-   "value": 96277,
-   "pct": -3.72,
+   "value": 96257,
+   "pct": -3.74,
    "spy": null
   }
  ],
