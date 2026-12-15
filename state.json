@@ -19,7 +19,7 @@
    "target": 25.6,
    "stop": 16.97,
    "ocoOrderId": "afefdab7-e638-4260-be13-8d3399c79e7a",
-   "now": 22.65
+   "now": 23
   },
   "URI": {
    "strategy": "dip",
@@ -34,7 +34,7 @@
    "target": 1102.09,
    "stop": 885.34,
    "ocoOrderId": "375ca712-0f88-451a-97ae-9ef34fb1c735",
-   "now": 1027.01
+   "now": 1031.5
   },
   "CRL": {
    "strategy": "dip",
@@ -49,7 +49,7 @@
    "target": 341.46,
    "stop": 282.69,
    "ocoOrderId": "95ebdeb5-25ea-44ea-8e50-3a50cefb5104",
-   "now": 321.46
+   "now": 321.4
   }
  },
  "pendingEntries": {},
@@ -1885,6 +1885,12 @@
    "value": 96190,
    "pct": -3.81,
    "spy": -8.83
+  },
+  {
+   "d": "2026-12-15",
+   "value": 96277,
+   "pct": -3.72,
+   "spy": null
   }
  ],
  "lastOrders": {
