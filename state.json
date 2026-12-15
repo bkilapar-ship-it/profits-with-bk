@@ -3,39 +3,9 @@
  "status": "running",
  "startedAt": "2026-09-26",
  "lastEntryRunDate": "2026-12-15",
- "lastExitRunDate": "2026-12-14",
+ "lastExitRunDate": "2026-12-15",
  "spyBaseline": 764.95,
  "positions": {
-  "SMMT": {
-   "strategy": "dip",
-   "side": "long",
-   "tag": "normal",
-   "pool": "nonsp",
-   "signalDate": "2026-12-10",
-   "signalClose": 24.77,
-   "entryDate": "2026-12-11",
-   "entry": 24.62,
-   "shares": 204,
-   "target": 25.6,
-   "stop": 16.97,
-   "ocoOrderId": "afefdab7-e638-4260-be13-8d3399c79e7a",
-   "now": 22.99
-  },
-  "URI": {
-   "strategy": "dip",
-   "side": "long",
-   "tag": "normal",
-   "pool": "sp500",
-   "signalDate": "2026-12-10",
-   "signalClose": 1048.82,
-   "entryDate": "2026-12-11",
-   "entry": 1059.7,
-   "shares": 4,
-   "target": 1102.09,
-   "stop": 885.34,
-   "ocoOrderId": "375ca712-0f88-451a-97ae-9ef34fb1c735",
-   "now": 1032.83
-  },
   "CRL": {
    "strategy": "dip",
    "side": "long",
@@ -49,7 +19,7 @@
    "target": 341.46,
    "stop": 282.69,
    "ocoOrderId": "95ebdeb5-25ea-44ea-8e50-3a50cefb5104",
-   "now": 320.6
+   "now": 320.06
   },
   "HPQ": {
    "strategy": "dip",
@@ -63,7 +33,8 @@
    "shares": 185,
    "target": 28.66,
    "stop": 22.46,
-   "ocoOrderId": "757e6e06-1046-42b2-9504-48f4ed37996d"
+   "ocoOrderId": "757e6e06-1046-42b2-9504-48f4ed37996d",
+   "now": 27.46
   },
   "GTLB": {
    "strategy": "dip",
@@ -77,27 +48,26 @@
    "shares": 107,
    "target": 48.32,
    "stop": 36.05,
-   "ocoOrderId": "b35718e8-ab8e-4720-8938-3705cc3f9aa7"
-  }
- },
- "pendingEntries": {
+   "ocoOrderId": "b35718e8-ab8e-4720-8938-3705cc3f9aa7",
+   "now": 46.83
+  },
   "MRNA": {
-   "orderId": "df98df06-175b-4b46-8f60-d1788f378611",
    "strategy": "dip",
    "side": "long",
    "tag": "normal",
    "pool": "sp500",
-   "size": 5198.006520000001,
-   "shares": 22,
-   "limit": 231.72,
-   "opg": false,
-   "forDate": "2026-12-15",
    "signalDate": "2026-12-14",
    "signalClose": 227.18,
-   "atr": 16.63,
-   "placedAt": "2026-12-15T14:32:15.284Z"
+   "entryDate": "2026-12-15",
+   "entry": 228.41,
+   "shares": 22,
+   "target": 237.54,
+   "stop": 178.52,
+   "ocoOrderId": "567268a2-693b-4ae2-b4ae-b3394abbfce5",
+   "now": 226.21
   }
  },
+ "pendingEntries": {},
  "pendingCloses": {},
  "trades": [
   {
@@ -1526,6 +1496,40 @@
    "how": "time",
    "usd": -267.84,
    "pct": -5.35
+  },
+  {
+   "ticker": "SMMT",
+   "strategy": "dip",
+   "side": "long",
+   "tag": "normal",
+   "pool": "nonsp",
+   "signalDate": "2026-12-10",
+   "signalClose": 24.77,
+   "entryDate": "2026-12-11",
+   "exitDate": "2026-12-15",
+   "entry": 24.62,
+   "exit": 22.76,
+   "shares": 204,
+   "how": "time",
+   "usd": -379.44,
+   "pct": -7.55
+  },
+  {
+   "ticker": "URI",
+   "strategy": "dip",
+   "side": "long",
+   "tag": "normal",
+   "pool": "sp500",
+   "signalDate": "2026-12-10",
+   "signalClose": 1048.82,
+   "entryDate": "2026-12-11",
+   "exitDate": "2026-12-15",
+   "entry": 1059.7,
+   "exit": 1028.88,
+   "shares": 4,
+   "how": "time",
+   "usd": -123.28,
+   "pct": -2.91
   }
  ],
  "equity": [
@@ -1933,9 +1937,9 @@
   },
   {
    "d": "2026-12-15",
-   "value": 96259,
-   "pct": -3.74,
-   "spy": -8.32
+   "value": 96178,
+   "pct": -3.82,
+   "spy": -8.6
   }
  ],
  "lastOrders": {
@@ -2001,10 +2005,14 @@
   "queued": false
  },
  "lastExits": {
-  "forDate": "2026-12-14",
+  "forDate": "2026-12-15",
   "exits": [
    {
-    "ticker": "JKHY",
+    "ticker": "SMMT",
+    "note": "Sold at the market (3rd session)"
+   },
+   {
+    "ticker": "URI",
     "note": "Sold at the market (3rd session)"
    }
   ]
