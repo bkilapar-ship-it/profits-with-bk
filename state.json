@@ -19,7 +19,7 @@
    "target": 341.46,
    "stop": 282.69,
    "ocoOrderId": "95ebdeb5-25ea-44ea-8e50-3a50cefb5104",
-   "now": 325.33
+   "now": 322.78
   },
   "HPQ": {
    "strategy": "dip",
@@ -34,22 +34,7 @@
    "target": 28.66,
    "stop": 22.46,
    "ocoOrderId": "757e6e06-1046-42b2-9504-48f4ed37996d",
-   "now": 27.21
-  },
-  "GTLB": {
-   "strategy": "dip",
-   "side": "long",
-   "tag": "normal",
-   "pool": "nonsp",
-   "signalDate": "2026-12-14",
-   "signalClose": 47.41,
-   "entryDate": "2026-12-15",
-   "entry": 46.46,
-   "shares": 107,
-   "target": 48.32,
-   "stop": 36.05,
-   "ocoOrderId": "b35718e8-ab8e-4720-8938-3705cc3f9aa7",
-   "now": 47.56
+   "now": 27.57
   },
   "MRNA": {
    "strategy": "dip",
@@ -64,7 +49,7 @@
    "target": 237.54,
    "stop": 178.52,
    "ocoOrderId": "567268a2-693b-4ae2-b4ae-b3394abbfce5",
-   "now": 220.62
+   "now": 219.16
   }
  },
  "pendingEntries": {},
@@ -1530,6 +1515,23 @@
    "how": "time",
    "usd": -123.28,
    "pct": -2.91
+  },
+  {
+   "ticker": "GTLB",
+   "strategy": "dip",
+   "side": "long",
+   "tag": "normal",
+   "pool": "nonsp",
+   "signalDate": "2026-12-14",
+   "signalClose": 47.41,
+   "entryDate": "2026-12-15",
+   "exitDate": "2026-12-15",
+   "entry": 46.46,
+   "exit": 48.35,
+   "shares": 107,
+   "how": "target",
+   "usd": 202.23,
+   "pct": 4.07
   }
  ],
  "equity": [
@@ -1937,9 +1939,9 @@
   },
   {
    "d": "2026-12-15",
-   "value": 96158,
-   "pct": -3.84,
-   "spy": -9.31
+   "value": 96238,
+   "pct": -3.76,
+   "spy": -9.44
   }
  ],
  "lastOrders": {
