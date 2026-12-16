@@ -34,7 +34,7 @@
    "target": 28.66,
    "stop": 22.46,
    "ocoOrderId": "757e6e06-1046-42b2-9504-48f4ed37996d",
-   "now": 27.41
+   "now": 27.75
   },
   "MRNA": {
    "strategy": "dip",
@@ -49,7 +49,7 @@
    "target": 237.54,
    "stop": 178.52,
    "ocoOrderId": "567268a2-693b-4ae2-b4ae-b3394abbfce5",
-   "now": 220.9
+   "now": 222.3
   }
  },
  "pendingEntries": {},
@@ -1945,8 +1945,8 @@
   },
   {
    "d": "2026-12-16",
-   "value": 96224,
-   "pct": -3.78,
+   "value": 96318,
+   "pct": -3.68,
    "spy": null
   }
  ],
