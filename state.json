@@ -2,7 +2,7 @@
  "version": 1,
  "status": "running",
  "startedAt": "2026-09-26",
- "lastEntryRunDate": "2026-12-15",
+ "lastEntryRunDate": "2026-12-16",
  "lastExitRunDate": "2026-12-15",
  "spyBaseline": 764.95,
  "positions": {
@@ -19,7 +19,7 @@
    "target": 341.46,
    "stop": 282.69,
    "ocoOrderId": "95ebdeb5-25ea-44ea-8e50-3a50cefb5104",
-   "now": 321.22
+   "now": 325.05
   },
   "HPQ": {
    "strategy": "dip",
@@ -34,7 +34,7 @@
    "target": 28.66,
    "stop": 22.46,
    "ocoOrderId": "757e6e06-1046-42b2-9504-48f4ed37996d",
-   "now": 27.61
+   "now": 27.45
   },
   "MRNA": {
    "strategy": "dip",
@@ -49,10 +49,99 @@
    "target": 237.54,
    "stop": 178.52,
    "ocoOrderId": "567268a2-693b-4ae2-b4ae-b3394abbfce5",
-   "now": 221.09
+   "now": 216.48
+  },
+  "FDS": {
+   "strategy": "dip",
+   "side": "long",
+   "tag": "normal",
+   "pool": "sp500",
+   "signalDate": "2026-12-15",
+   "signalClose": 291.32,
+   "entryDate": "2026-12-16",
+   "entry": 290.8,
+   "shares": 17,
+   "target": 302.43,
+   "stop": 259.45,
+   "ocoOrderId": "92b70801-196a-4cd1-b27f-8bf50faf39d6"
+  },
+  "BBY": {
+   "strategy": "dip",
+   "side": "long",
+   "tag": "normal",
+   "pool": "sp500",
+   "signalDate": "2026-12-15",
+   "signalClose": 90.98,
+   "entryDate": "2026-12-16",
+   "entry": 91.62,
+   "shares": 55,
+   "target": 95.28,
+   "stop": 81.09,
+   "ocoOrderId": "e4e23dc5-8933-4bc7-8a58-fb85f0c67bcb"
+  },
+  "GILD": {
+   "strategy": "dip",
+   "side": "long",
+   "tag": "normal",
+   "pool": "sp500",
+   "signalDate": "2026-12-15",
+   "signalClose": 154.43,
+   "entryDate": "2026-12-16",
+   "entry": 152.28,
+   "shares": 32,
+   "target": 158.37,
+   "stop": 140.55,
+   "ocoOrderId": "8e118cf8-dc0e-4809-9322-021b7f3bdcb3"
+  },
+  "SWK": {
+   "strategy": "dip",
+   "side": "long",
+   "tag": "normal",
+   "pool": "sp500",
+   "signalDate": "2026-12-15",
+   "signalClose": 95.36,
+   "entryDate": "2026-12-16",
+   "entry": 95.54,
+   "shares": 53,
+   "target": 99.36,
+   "stop": 83.96,
+   "ocoOrderId": "34afdf8a-5cc5-4f3b-b6a4-8614512fb1a0"
   }
  },
- "pendingEntries": {},
+ "pendingEntries": {
+  "BOX": {
+   "orderId": "a96c429d-60d4-40bc-aeb5-27f38ab2d604",
+   "strategy": "dip",
+   "side": "long",
+   "tag": "normal",
+   "pool": "nonsp",
+   "size": 5194.34262,
+   "shares": 113,
+   "limit": 45.72,
+   "opg": false,
+   "forDate": "2026-12-16",
+   "signalDate": "2026-12-15",
+   "signalClose": 44.82,
+   "atr": 2.11,
+   "placedAt": "2026-12-16T14:32:21.838Z"
+  },
+  "DOCU": {
+   "orderId": "b41418d3-66f6-4461-b792-cce59d64e0dc",
+   "strategy": "dip",
+   "side": "long",
+   "tag": "normal",
+   "pool": "nonsp",
+   "size": 5194.34262,
+   "shares": 64,
+   "limit": 80.66,
+   "opg": false,
+   "forDate": "2026-12-16",
+   "signalDate": "2026-12-15",
+   "signalClose": 79.08,
+   "atr": 4.55,
+   "placedAt": "2026-12-16T14:32:22.145Z"
+  }
+ },
  "pendingCloses": {},
  "trades": [
   {
@@ -1945,67 +2034,106 @@
   },
   {
    "d": "2026-12-16",
-   "value": 96265,
-   "pct": -3.73,
-   "spy": null
+   "value": 96192,
+   "pct": -3.81,
+   "spy": -9.63
   }
  ],
  "lastOrders": {
-  "forDate": "2026-12-15",
+  "forDate": "2026-12-16",
   "entries": [
    {
-    "rank": 2,
-    "ticker": "MRNA",
+    "rank": 1,
+    "ticker": "BBY",
     "strategy": "dip",
     "tag": "normal",
     "pool": "sp500",
     "opg": false,
-    "size": 5198.01,
-    "shares": 22,
-    "limit": 231.72,
-    "vs200": 97.74,
-    "chg5d": -12.08
+    "size": 5194.34,
+    "shares": 55,
+    "limit": 92.8,
+    "vs200": 12.8,
+    "chg5d": -10.58
+   },
+   {
+    "rank": 2,
+    "ticker": "FDS",
+    "strategy": "dip",
+    "tag": "normal",
+    "pool": "sp500",
+    "opg": false,
+    "size": 5194.34,
+    "shares": 17,
+    "limit": 297.15,
+    "vs200": 10.12,
+    "chg5d": -13.81
    },
    {
     "rank": 3,
-    "ticker": "HPQ",
+    "ticker": "GILD",
     "strategy": "dip",
     "tag": "normal",
     "pool": "sp500",
     "opg": false,
-    "size": 5198.01,
-    "shares": 185,
-    "limit": 28.07,
-    "vs200": 5.54,
-    "chg5d": -11.88
+    "size": 5194.34,
+    "shares": 32,
+    "limit": 157.52,
+    "vs200": 7.29,
+    "chg5d": -10.07
    },
    {
-    "rank": 8,
-    "ticker": "GTLB",
+    "rank": 4,
+    "ticker": "SWK",
+    "strategy": "dip",
+    "tag": "normal",
+    "pool": "sp500",
+    "opg": false,
+    "size": 5194.34,
+    "shares": 53,
+    "limit": 97.27,
+    "vs200": 6.86,
+    "chg5d": -11
+   },
+   {
+    "rank": 6,
+    "ticker": "BOX",
     "strategy": "dip",
     "tag": "normal",
     "pool": "nonsp",
     "opg": false,
-    "size": 5198.01,
-    "shares": 107,
-    "limit": 48.36,
-    "vs200": 29.55,
-    "chg5d": -11.73
+    "size": 5194.34,
+    "shares": 113,
+    "limit": 45.72,
+    "vs200": 40.37,
+    "chg5d": -10.09
+   },
+   {
+    "rank": 8,
+    "ticker": "DOCU",
+    "strategy": "dip",
+    "tag": "normal",
+    "pool": "nonsp",
+    "opg": false,
+    "size": 5194.34,
+    "shares": 64,
+    "limit": 80.66,
+    "vs200": 33.22,
+    "chg5d": -10.91
    }
   ],
   "skipped": [
    {
-    "ticker": "SWK",
+    "ticker": "SMMT",
     "strategy": "dip",
-    "reason": "Opened at 102.91, past the 2% cap (100.10)"
+    "reason": "Opened at 23.12, past the 2% cap (23.05)"
    },
    {
-    "ticker": "22 non-S&P",
+    "ticker": "29 non-S&P",
     "strategy": "dip",
     "reason": "Signals outside the S&P 500 below the $100M/day floor for stocks outside the S&P 500"
    },
    {
-    "ticker": "4 non-S&P",
+    "ticker": "7 non-S&P",
     "strategy": "dip",
     "reason": "Signals outside the S&P 500 limit of 2 open positions outside the S&P 500 reached (keeping room for S&P signals)"
    }
