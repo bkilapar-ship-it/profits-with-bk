@@ -19,7 +19,7 @@
    "target": 341.46,
    "stop": 282.69,
    "ocoOrderId": "95ebdeb5-25ea-44ea-8e50-3a50cefb5104",
-   "now": 325.05
+   "now": 326.95
   },
   "HPQ": {
    "strategy": "dip",
@@ -34,7 +34,7 @@
    "target": 28.66,
    "stop": 22.46,
    "ocoOrderId": "757e6e06-1046-42b2-9504-48f4ed37996d",
-   "now": 27.45
+   "now": 27.8
   },
   "MRNA": {
    "strategy": "dip",
@@ -49,7 +49,7 @@
    "target": 237.54,
    "stop": 178.52,
    "ocoOrderId": "567268a2-693b-4ae2-b4ae-b3394abbfce5",
-   "now": 216.48
+   "now": 213.56
   },
   "FDS": {
    "strategy": "dip",
@@ -63,7 +63,8 @@
    "shares": 17,
    "target": 302.43,
    "stop": 259.45,
-   "ocoOrderId": "92b70801-196a-4cd1-b27f-8bf50faf39d6"
+   "ocoOrderId": "92b70801-196a-4cd1-b27f-8bf50faf39d6",
+   "now": 288.44
   },
   "BBY": {
    "strategy": "dip",
@@ -77,7 +78,8 @@
    "shares": 55,
    "target": 95.28,
    "stop": 81.09,
-   "ocoOrderId": "e4e23dc5-8933-4bc7-8a58-fb85f0c67bcb"
+   "ocoOrderId": "e4e23dc5-8933-4bc7-8a58-fb85f0c67bcb",
+   "now": 92.16
   },
   "GILD": {
    "strategy": "dip",
@@ -91,7 +93,8 @@
    "shares": 32,
    "target": 158.37,
    "stop": 140.55,
-   "ocoOrderId": "8e118cf8-dc0e-4809-9322-021b7f3bdcb3"
+   "ocoOrderId": "8e118cf8-dc0e-4809-9322-021b7f3bdcb3",
+   "now": 153.65
   },
   "SWK": {
    "strategy": "dip",
@@ -105,43 +108,41 @@
    "shares": 53,
    "target": 99.36,
    "stop": 83.96,
-   "ocoOrderId": "34afdf8a-5cc5-4f3b-b6a4-8614512fb1a0"
-  }
- },
- "pendingEntries": {
+   "ocoOrderId": "34afdf8a-5cc5-4f3b-b6a4-8614512fb1a0",
+   "now": 95.13
+  },
   "BOX": {
-   "orderId": "a96c429d-60d4-40bc-aeb5-27f38ab2d604",
    "strategy": "dip",
    "side": "long",
    "tag": "normal",
    "pool": "nonsp",
-   "size": 5194.34262,
-   "shares": 113,
-   "limit": 45.72,
-   "opg": false,
-   "forDate": "2026-12-16",
    "signalDate": "2026-12-15",
    "signalClose": 44.82,
-   "atr": 2.11,
-   "placedAt": "2026-12-16T14:32:21.838Z"
+   "entryDate": "2026-12-16",
+   "entry": 44.82,
+   "shares": 113,
+   "target": 46.62,
+   "stop": 38.49,
+   "ocoOrderId": "15aa7689-469e-4593-acb0-a17115538a73",
+   "now": 44.91
   },
   "DOCU": {
-   "orderId": "b41418d3-66f6-4461-b792-cce59d64e0dc",
    "strategy": "dip",
    "side": "long",
    "tag": "normal",
    "pool": "nonsp",
-   "size": 5194.34262,
-   "shares": 64,
-   "limit": 80.66,
-   "opg": false,
-   "forDate": "2026-12-16",
    "signalDate": "2026-12-15",
    "signalClose": 79.08,
-   "atr": 4.55,
-   "placedAt": "2026-12-16T14:32:22.145Z"
+   "entryDate": "2026-12-16",
+   "entry": 78.92,
+   "shares": 64,
+   "target": 82.08,
+   "stop": 65.27,
+   "ocoOrderId": "52798ced-6192-456c-9091-71817fafc879",
+   "now": 78.71
   }
  },
+ "pendingEntries": {},
  "pendingCloses": {},
  "trades": [
   {
@@ -2034,9 +2035,9 @@
   },
   {
    "d": "2026-12-16",
-   "value": 96192,
-   "pct": -3.81,
-   "spy": -9.63
+   "value": 96230,
+   "pct": -3.77,
+   "spy": -9.56
   }
  ],
  "lastOrders": {
