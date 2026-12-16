@@ -15,55 +15,67 @@ market: {"asOf":"2026-12-15","chg20d":-6.94}
 AI/megacap names appearing in any setup list: 
 
 AI/megacap health (last bar, 5-day %, vs 200-day %, vs 50-day %, RSI14, drop from 60-day high %):
-NVDA: 2026-12-16 close 123.17 | 5d -7.3% | vs200 -38.2% | vs50 -30.8% | RSI 33 | from 60d high -49.4%
-AMD: 2026-12-16 close 456.45 | 5d 4.2% | vs200 1.6% | vs50 -8.5% | RSI 50 | from 60d high -30.7%
-AVGO: 2026-12-16 close 364.00 | 5d 15.1% | vs200 -1.0% | vs50 9.0% | RSI 61 | from 60d high -4.4%
-MU: 2026-12-16 close 804.18 | 5d 8.8% | vs200 0.8% | vs50 0.4% | RSI 56 | from 60d high -27.5%
-SMCI: 2026-12-16 close 23.07 | 5d -3.4% | vs200 -27.1% | vs50 -20.7% | RSI 44 | from 60d high -49.6%
-PLTR: 2026-12-16 close 183.52 | 5d -2.6% | vs200 16.6% | vs50 1.7% | RSI 56 | from 60d high -13.8%
-MSFT: 2026-12-16 close 425.24 | 5d -7.1% | vs200 -5.3% | vs50 -15.8% | RSI 29 | from 60d high -23.9%
-GOOGL: 2026-12-16 close 266.06 | 5d -5.8% | vs200 -20.4% | vs50 -11.4% | RSI 37 | from 60d high -26.0%
-META: 2026-12-16 close 677.68 | 5d 4.1% | vs200 8.0% | vs50 4.2% | RSI 58 | from 60d high -13.1%
-AMZN: 2026-12-16 close 249.72 | 5d -3.0% | vs200 0.2% | vs50 -2.6% | RSI 45 | from 60d high -9.3%
-ORCL: 2026-12-16 close 111.40 | 5d 12.1% | vs200 -25.3% | vs50 -6.5% | RSI 52 | from 60d high -25.1%
-TSM: 2026-12-16 close 334.18 | 5d -2.1% | vs200 -16.8% | vs50 -13.8% | RSI 43 | from 60d high -31.4%
-ARM: 2026-12-16 close 172.41 | 5d 7.0% | vs200 -27.5% | vs50 -12.3% | RSI 49 | from 60d high -48.8%
-ANET: 2026-12-16 close 205.61 | 5d 5.4% | vs200 18.8% | vs50 9.9% | RSI 60 | from 60d high -5.4%
-VRT: 2026-12-16 close 181.34 | 5d -2.0% | vs200 -32.0% | vs50 -9.9% | RSI 47 | from 60d high -29.7%
-DELL: 2026-12-16 close 323.60 | 5d -8.6% | vs200 -11.5% | vs50 -18.0% | RSI 45 | from 60d high -45.6%
-CRWV: 2026-12-16 close 46.57 | 5d -0.8% | vs200 -44.6% | vs50 -14.4% | RSI 48 | from 60d high -50.0%
-COHR: 2026-12-16 close 258.84 | 5d 7.5% | vs200 -12.6% | vs50 10.2% | RSI 57 | from 60d high -24.3%
-LRCX: 2026-12-16 close 187.07 | 5d -2.4% | vs200 -33.1% | vs50 -17.8% | RSI 44 | from 60d high -46.9%
-AMAT: 2026-12-16 close 307.23 | 5d -5.8% | vs200 -30.8% | vs50 -17.3% | RSI 43 | from 60d high -43.9%
-KLAC: 2026-12-16 close 142.20 | 5d -1.0% | vs200 -21.6% | vs50 -7.3% | RSI 48 | from 60d high -31.9%
-INTC: 2026-12-16 close 54.13 | 5d -5.9% | vs200 -38.8% | vs50 -23.2% | RSI 42 | from 60d high -57.5%
-QCOM: 2026-12-16 close 156.85 | 5d -2.6% | vs200 -9.0% | vs50 -6.9% | RSI 46 | from 60d high -23.8%
-NOW: 2026-12-16 close 76.17 | 5d -9.3% | vs200 -31.7% | vs50 -31.0% | RSI 26 | from 60d high -52.2%
-AAPL: 2026-12-16 close 327.00 | 5d -7.2% | vs200 5.5% | vs50 -5.4% | RSI 33 | from 60d high -9.4%
-TSLA: 2026-12-16 close 367.39 | 5d 5.3% | vs200 -3.1% | vs50 -3.7% | RSI 46 | from 60d high -14.7%
-CEG: 2026-12-16 close 252.27 | 5d 4.1% | vs200 -7.8% | vs50 -2.8% | RSI 52 | from 60d high -18.6%
-VST: 2026-12-16 close 130.60 | 5d -4.7% | vs200 -11.8% | vs50 -4.2% | RSI 50 | from 60d high -22.6%
-SPY: 2026-12-16 close 698.04 | 5d -3.7% | vs200 -5.1% | vs50 -6.2% | RSI 37 | from 60d high -10.7%
+NVDA: 2026-12-16 close 123.69 | 5d -6.9% | vs200 -38.0% | vs50 -30.5% | RSI 33 | from 60d high -49.2%
+AMD: 2026-12-16 close 458.53 | 5d 4.7% | vs200 2.1% | vs50 -8.1% | RSI 50 | from 60d high -30.4%
+AVGO: 2026-12-16 close 364.43 | 5d 15.2% | vs200 -0.9% | vs50 9.1% | RSI 61 | from 60d high -4.3%
+MU: 2026-12-16 close 805.36 | 5d 9.0% | vs200 0.9% | vs50 0.5% | RSI 56 | from 60d high -27.4%
+SMCI: 2026-12-16 close 23.15 | 5d -3.0% | vs200 -26.9% | vs50 -20.4% | RSI 44 | from 60d high -49.4%
+PLTR: 2026-12-16 close 183.22 | 5d -2.8% | vs200 16.4% | vs50 1.5% | RSI 56 | from 60d high -14.0%
+MSFT: 2026-12-16 close 424.38 | 5d -7.3% | vs200 -5.5% | vs50 -16.0% | RSI 29 | from 60d high -24.1%
+GOOGL: 2026-12-16 close 266.07 | 5d -5.8% | vs200 -20.4% | vs50 -11.4% | RSI 37 | from 60d high -26.0%
+META: 2026-12-16 close 679.01 | 5d 4.3% | vs200 8.2% | vs50 4.4% | RSI 59 | from 60d high -12.9%
+AMZN: 2026-12-16 close 249.84 | 5d -3.0% | vs200 0.2% | vs50 -2.6% | RSI 45 | from 60d high -9.3%
+ORCL: 2026-12-16 close 112.02 | 5d 12.8% | vs200 -24.9% | vs50 -6.0% | RSI 53 | from 60d high -24.6%
+TSM: 2026-12-16 close 334.93 | 5d -1.9% | vs200 -16.7% | vs50 -13.6% | RSI 43 | from 60d high -31.3%
+ARM: 2026-12-16 close 172.63 | 5d 7.1% | vs200 -27.4% | vs50 -12.2% | RSI 49 | from 60d high -48.8%
+ANET: 2026-12-16 close 205.75 | 5d 5.5% | vs200 18.9% | vs50 10.0% | RSI 60 | from 60d high -5.4%
+VRT: 2026-12-16 close 181.50 | 5d -1.9% | vs200 -32.0% | vs50 -9.8% | RSI 47 | from 60d high -29.7%
+DELL: 2026-12-16 close 323.71 | 5d -8.6% | vs200 -11.4% | vs50 -18.0% | RSI 45 | from 60d high -45.6%
+CRWV: 2026-12-16 close 47.36 | 5d 0.9% | vs200 -43.7% | vs50 -12.9% | RSI 49 | from 60d high -49.2%
+COHR: 2026-12-16 close 259.91 | 5d 8.0% | vs200 -12.3% | vs50 10.7% | RSI 57 | from 60d high -23.9%
+LRCX: 2026-12-16 close 187.29 | 5d -2.3% | vs200 -33.0% | vs50 -17.7% | RSI 44 | from 60d high -46.9%
+AMAT: 2026-12-16 close 307.00 | 5d -5.8% | vs200 -30.8% | vs50 -17.3% | RSI 43 | from 60d high -43.9%
+KLAC: 2026-12-16 close 142.23 | 5d -1.0% | vs200 -21.6% | vs50 -7.3% | RSI 48 | from 60d high -31.8%
+INTC: 2026-12-16 close 54.36 | 5d -5.5% | vs200 -38.5% | vs50 -22.9% | RSI 42 | from 60d high -57.3%
+QCOM: 2026-12-16 close 157.29 | 5d -2.3% | vs200 -8.7% | vs50 -6.7% | RSI 47 | from 60d high -23.6%
+NOW: 2026-12-16 close 76.35 | 5d -9.1% | vs200 -31.5% | vs50 -30.8% | RSI 26 | from 60d high -52.1%
+AAPL: 2026-12-16 close 325.81 | 5d -7.5% | vs200 5.1% | vs50 -5.8% | RSI 32 | from 60d high -9.7%
+TSLA: 2026-12-16 close 366.05 | 5d 4.9% | vs200 -3.5% | vs50 -4.0% | RSI 45 | from 60d high -15.0%
+CEG: 2026-12-16 close 252.99 | 5d 4.4% | vs200 -7.6% | vs50 -2.6% | RSI 52 | from 60d high -18.3%
+VST: 2026-12-16 close 130.75 | 5d -4.6% | vs200 -11.7% | vs50 -4.1% | RSI 50 | from 60d high -22.5%
+SPY: 2026-12-16 close 697.82 | 5d -3.7% | vs200 -5.1% | vs50 -6.2% | RSI 37 | from 60d high -10.7%
 
-BOTTOM CHECKLIST NVDA as of 2026-12-16 (today's bar so far): o 121.57 h 123.83 l 118.25 c 123.17 vol 222.6M vs 20-day avg 333.8M | day 3.31%
-  high 2026-10-06 239.24 | now -48.5% below | 30-day low 2026-12-15 119.22 | 20d 140.28 50d 177.92 200d 199.37 | RSI 33
-  last 12 closes: 12-01 156.67 (231M), 12-02 151.72 (207M), 12-03 150.57 (266M), 12-04 138.81 (347M), 12-07 130.87 (331M), 12-08 129.86 (232M), 12-09 132.82 (277M), 12-10 125.57 (269M), 12-11 127.53 (271M), 12-14 123.62 (213M), 12-15 119.22 (309M), 12-16 123.17 (223M)
-  1. Down 10-20%+ from the high: YES | fell 50% at the low, now 49% below its high
+checklist symbols: NVDA, AMD
+
+BOTTOM CHECKLIST NVDA as of 2026-12-16 (today's bar so far): o 121.57 h 123.85 l 118.25 c 123.69 vol 233.8M vs 20-day avg 333.8M | day 3.75%
+  high 2026-10-06 239.24 | now -48.3% below | 30-day low 2026-12-15 119.22 | 20d 140.31 50d 177.93 200d 199.37 | RSI 33
+  last 12 closes: 12-01 156.67 (231M), 12-02 151.72 (207M), 12-03 150.57 (266M), 12-04 138.81 (347M), 12-07 130.87 (331M), 12-08 129.86 (232M), 12-09 132.82 (277M), 12-10 125.57 (269M), 12-11 127.53 (271M), 12-14 123.62 (213M), 12-15 119.22 (309M), 12-16 123.69 (234M)
+  1. Down 10-20%+ from the high: YES | fell 50% at the low, now 48% below its high
   2. Panic day (heavy volume) then calm: no | heavy selling, but no calm yet
   3. VIX peaks and falls (needs VIX: not loaded here): n/a | look it up (next slide)
   4. Higher low holds: no | the low is very recent
   5. Above 20-day average 3 closes: no | still below or just crossing
-  6. Big move held into the close: YES | up 3.3%, and it held into the close
+  6. Big move held into the close: YES | up 3.7%, and it held into the close
 
-BOTTOM CHECKLIST SPY as of 2026-12-16 (today's bar so far): o 691.9 h 698.62 l 687.76 c 698.0375 vol 43.0M vs 20-day avg 61.3M | day 1.37%
-  high 2026-10-06 779.09 | now -10.4% below | 30-day low 2026-12-15 688.57 | 20d 718.16 50d 744.13 200d 735.49 | RSI 37
-  last 12 closes: 12-01 739.05 (42M), 12-02 738.86 (35M), 12-03 739.18 (37M), 12-04 728.08 (54M), 12-07 721.14 (40M), 12-08 724.36 (34M), 12-09 724.75 (47M), 12-10 703.50 (70M), 12-11 705.29 (61M), 12-14 697.43 (52M), 12-15 688.57 (76M), 12-16 698.04 (43M)
+BOTTOM CHECKLIST AMD as of 2026-12-16 (today's bar so far): o 444.71 h 458.66 l 429.73 c 458.53 vol 21.9M vs 20-day avg 34.8M | day 10.28%
+  high 2026-10-06 649.42 | now -29.4% below | 30-day low 2026-11-05 404.40 | 20d 441.39 50d 499.04 200d 449.28 | RSI 50
+  last 12 closes: 12-01 463.70 (30M), 12-02 457.75 (23M), 12-03 490.43 (28M), 12-04 451.14 (35M), 12-07 428.69 (22M), 12-08 418.96 (20M), 12-09 437.85 (24M), 12-10 407.45 (27M), 12-11 420.28 (24M), 12-14 408.50 (23M), 12-15 415.79 (24M), 12-16 458.53 (22M)
+  1. Down 10-20%+ from the high: YES | fell 38% at the low, now 29% below its high
+  2. Panic day (heavy volume) then calm: YES | 1.9× volume on 19 Nov 2026, then calmer
+  3. VIX peaks and falls (needs VIX: not loaded here): n/a | look it up (next slide)
+  4. Higher low holds: YES | pullbacks are holding above the low
+  5. Above 20-day average 3 closes: no | still below or just crossing
+  6. Big move held into the close: YES | up 10.3%, and it held into the close
+
+BOTTOM CHECKLIST SPY as of 2026-12-16 (today's bar so far): o 691.9 h 698.62 l 687.76 c 697.82 vol 46.4M vs 20-day avg 61.3M | day 1.34%
+  high 2026-10-06 779.09 | now -10.4% below | 30-day low 2026-12-15 688.57 | 20d 718.15 50d 744.12 200d 735.49 | RSI 37
+  last 12 closes: 12-01 739.05 (42M), 12-02 738.86 (35M), 12-03 739.18 (37M), 12-04 728.08 (54M), 12-07 721.14 (40M), 12-08 724.36 (34M), 12-09 724.75 (47M), 12-10 703.50 (70M), 12-11 705.29 (61M), 12-14 697.43 (52M), 12-15 688.57 (76M), 12-16 697.82 (46M)
   1. Down 10-20%+ from the high: YES | fell 12% at the low, now 10% below its high
   2. Panic day (heavy volume) then calm: no | heavy selling, but no calm yet
   3. VIX peaks and falls (needs VIX: not loaded here): n/a | look it up (next slide)
   4. Higher low holds: no | the low is very recent
   5. Above 20-day average 3 closes: no | still below or just crossing
-  6. Big move held into the close: YES | up 1.4%, and it held into the close
+  6. Big move held into the close: YES | up 1.3%, and it held into the close
 
 bt-1D.json: keys version, timeframe, generatedAt, thresholds, signals
 signals: ["NVDA","SPY","QQQ","MU","AMD","AAPL","SPCX","TSLA","MSFT","SOXL","AMZN","AVGO","SNDK","GOOGL","META","VOO","IWM","GOOG","IVV","INTC","TSM","SOXX","SOXS","TQQQ","SMH","LLY","MRVL","PANW","ORCL","GLD","PLTR","DELL","CRWD","SQQQ","TLT","HYG","WMT","BE","UNH","GEV","V","SGOV","LQD","COST","NBIS","CSCO"
