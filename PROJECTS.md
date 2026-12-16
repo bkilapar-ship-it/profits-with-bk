@@ -40,6 +40,7 @@ One place to see every job. **Never resume a paused job without Bharat's explici
 | Studio daily and weekly video build | `studio.yaml`, `studio/` | **PAUSED** since 26 Nov 2026 (UK FCA review) | Restore the two cron lines in `studio.yaml`, delete `studio/PAUSED` |
 | Scheduled task "Daily draft script" (`trig_01X6vV4hqW2dEC4qkZKv13zQ`) | Claude scheduled tasks, weekdays 18:13 UK | **PAUSED** (switched off) | Switch it on in Claude's scheduled tasks |
 | Scheduled task "Daily market research for Trade With BK" (`trig_01RH4WKgtUfDU9F3prh44teP`) | Claude scheduled tasks, weekdays 22:07 UTC; writes `studio/content/news-*.json` and `events.json` | **PAUSED** (switched off); its prompt still says "Trade With BK" | Switch it on; review its prompt first |
+| Bottom checker (any ticker) | `research-trigger/peek.txt` (`symbols: ...`) starts `peek.yaml`; output on `research-results` `peek/peek.txt`; project file `claude-projects/5-bottom-checker.md` | On demand, read-only | n/a |
 | Oh, I Get It!! explainer render | `explainer.yaml`, started by pushes to `explainer/**` | **Running** (separate: uses none of the trading data) | n/a |
 
 Resume order if the studio ever restarts: get the solicitor's opinion on named daily picks first, then the research task, then the draft task, then the studio schedule.

@@ -29,7 +29,11 @@ const smaLast = (c, n) => c.length >= n ? c.slice(-n).reduce((a, b) => a + b, 0)
   // the six-sign bottom checklist (studio/lib/bottom.js), applied to single names as well as the market. Today's bar is intraday (up to ~16 min ago).
   try {
     const B = require('./lib/bottom'), CK = ['Down 10-20%+ from the high', 'Panic day (heavy volume) then calm', 'VIX peaks and falls (needs VIX: not loaded here)', 'Higher low holds', 'Above 20-day average 3 closes', 'Big move held into the close'];
-    for (const s of ['NVDA', 'SPY']) {
+    let want = ['NVDA'];
+    try { const m = fs.readFileSync(path.join(__dirname, '..', 'research-trigger', 'peek.txt'), 'utf8').match(/^symbols:\s*(.+)$/mi); if (m) want = m[1].toUpperCase().split(/[\s,]+/).filter(x => /^[A-Z][A-Z.\-]{0,9}$/.test(x)).slice(0, 10); } catch (e) {}
+    const extra = want.filter(x => !bars[x]); if (extra.length) Object.assign(bars, await fetchBars(extra, { keyId: process.env.ALPACA_KEY_ID, secret: process.env.ALPACA_SECRET_KEY }));
+    log('\nchecklist symbols: ' + want.join(', '));
+    for (const s of [...new Set(want.concat(['SPY']))]) {
       const b = bars[s]; if (!b || b.length < 60) { log(`\n${s}: not enough bars for the checklist`); continue; }
       const c = b.map(x => x.c), n = c.length, dates = b.map(x => x.t), s20 = B.sma(c, 20), s50 = B.sma(c, 50), s200 = B.sma(c, 200);
       const dd = []; let pk = 0; for (let i = 0; i < n; i++) { if (c[i] >= c[pk]) pk = i; dd.push(c[i] / c[pk] - 1); }
