@@ -19,7 +19,7 @@
    "target": 28.66,
    "stop": 22.46,
    "ocoOrderId": "757e6e06-1046-42b2-9504-48f4ed37996d",
-   "now": 28.29
+   "now": 28.4
   },
   "MRNA": {
    "strategy": "dip",
@@ -34,7 +34,7 @@
    "target": 237.54,
    "stop": 178.52,
    "ocoOrderId": "567268a2-693b-4ae2-b4ae-b3394abbfce5",
-   "now": 221.08
+   "now": 220.83
   },
   "BBY": {
    "strategy": "dip",
@@ -64,7 +64,7 @@
    "target": 158.37,
    "stop": 140.55,
    "ocoOrderId": "8e118cf8-dc0e-4809-9322-021b7f3bdcb3",
-   "now": 155.24
+   "now": 154.81
   },
   "SWK": {
    "strategy": "dip",
@@ -2039,7 +2039,7 @@
   },
   {
    "d": "2026-12-16",
-   "value": 97380,
+   "value": 97382,
    "pct": -2.62,
    "spy": -8.99
   }
