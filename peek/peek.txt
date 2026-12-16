@@ -1,16 +1,12 @@
-asOf 2026-12-15; keys: version, generatedAt, asOf, nextSession, rules, sp500Listed, market, dip, rip, status
-dip: 164 rows (S&P: 16, live today: 6)
-rip: 11 rows (S&P: 0, live today: 0)
+asOf 2026-12-16; keys: version, generatedAt, asOf, nextSession, rules, sp500Listed, market, dip, rip, status
+dip: 166 rows (S&P: 18, live today: 2)
+rip: 7 rows (S&P: 0, live today: 0)
 
 S&P long setups, sessionsAgo 0 (all fields):
-{"ticker":"MRNA","sp500":true,"kind":"dip","signalDate":"2026-12-15","sessionsAgo":0,"close":218.63,"chg5d":-14.82,"rsi":44,"rsi5":21.75,"vs200":88.94,"atr":16.44,"atrPct":7.52,"relVol":0.65,"dollarVol":1912444051.07,"green":false,"bearEngulf":false,"sweep10":false,"priority":1,"reasons":["closed near the day’s low","3 down days in a row"],"levels":{"ref":218.63,"entryLimit":223,"target":227.38,"stop":169.31},"entryDate":"2026-12-16","exitDate":"2026-12-18","track":{"state":"pending"}}
-{"ticker":"GILD","sp500":true,"kind":"dip","signalDate":"2026-12-15","sessionsAgo":0,"close":154.43,"chg5d":-10.07,"rsi":30.11,"rsi5":7.41,"vs200":7.29,"atr":3.91,"atrPct":2.53,"relVol":1.37,"dollarVol":1100723035.83,"green":false,"bearEngulf":false,"sweep10":false,"priority":1,"reasons":["closed near the day’s low","new 20-day low","3 down days in a row"],"levels":{"ref":154.43,"entryLimit":157.52,"target":160.61,"stop":142.7},"entryDate":"2026-12-16","exitDate":"2026-12-18","track":{"state":"pending"}}
-{"ticker":"HPQ","sp500":true,"kind":"dip","signalDate":"2026-12-15","sessionsAgo":0,"close":27.34,"chg5d":-12.34,"rsi":36.43,"rsi5":14.31,"vs200":4.68,"atr":1.69,"atrPct":6.17,"relVol":0.89,"dollarVol":410581544.89,"green":false,"bearEngulf":false,"sweep10":true,"priority":2,"reasons":["new 20-day low","3 down days in a row"],"levels":{"ref":27.34,"entryLimit":27.89,"target":28.43,"stop":22.28},"entryDate":"2026-12-16","exitDate":"2026-12-18","track":{"state":"pending"}}
-{"ticker":"BBY","sp500":true,"kind":"dip","signalDate":"2026-12-15","sessionsAgo":0,"close":90.98,"chg5d":-10.58,"rsi":32.85,"rsi5":9.03,"vs200":12.8,"atr":3.51,"atrPct":3.85,"relVol":1.03,"dollarVol":324164810.58,"green":false,"bearEngulf":false,"sweep10":false,"priority":1,"reasons":["closed near the day’s low","new 20-day low","3 down days in a row"],"levels":{"ref":90.98,"entryLimit":92.8,"target":94.62,"stop":80.46},"entryDate":"2026-12-16","exitDate":"2026-12-18","track":{"state":"pending"}}
-{"ticker":"SWK","sp500":true,"kind":"dip","signalDate":"2026-12-15","sessionsAgo":0,"close":95.36,"chg5d":-11,"rsi":30.91,"rsi5":13.35,"vs200":6.86,"atr":3.86,"atrPct":4.05,"relVol":1.14,"dollarVol":183626455.68,"green":false,"bearEngulf":false,"sweep10":false,"priority":1,"reasons":["closed near the day’s low","new 20-day low"],"levels":{"ref":95.36,"entryLimit":97.27,"target":99.17,"stop":83.78},"entryDate":"2026-12-16","exitDate":"2026-12-18","track":{"state":"pending"}}
-{"ticker":"FDS","sp500":true,"kind":"dip","signalDate":"2026-12-15","sessionsAgo":0,"close":291.32,"chg5d":-13.81,"rsi":34.76,"rsi5":17.23,"vs200":10.12,"atr":10.45,"atrPct":3.59,"relVol":1.64,"dollarVol":127854346.81,"green":false,"bearEngulf":false,"sweep10":false,"priority":1,"reasons":["closed near the day’s low","new 20-day low","3 down days in a row"],"levels":{"ref":291.32,"entryLimit":297.15,"target":302.97,"stop":259.97},"entryDate":"2026-12-16","exitDate":"2026-12-18","track":{"state":"pending"}}
+{"ticker":"CMG","sp500":true,"kind":"dip","signalDate":"2026-12-16","sessionsAgo":0,"close":35.46,"chg5d":-13.09,"rsi":43.78,"rsi5":25.08,"vs200":4.98,"atr":1.44,"atrPct":4.05,"relVol":1.13,"dollarVol":557668927.39,"green":false,"bearEngulf":false,"sweep10":false,"priority":1,"reasons":["closed near the day’s low","new 20-day low","3 down days in a row"],"levels":{"ref":35.46,"entryLimit":36.17,"target":36.88,"stop":31.15},"entryDate":"2026-12-17","exitDate":"2026-12-21","track":{"state":"pending"}}
+{"ticker":"OMC","sp500":true,"kind":"dip","signalDate":"2026-12-16","sessionsAgo":0,"close":85.09,"chg5d":-10.19,"rsi":38.96,"rsi5":13.72,"vs200":6.09,"atr":2.44,"atrPct":2.87,"relVol":1.75,"dollarVol":236665535.24,"green":false,"bearEngulf":false,"sweep10":false,"priority":1,"reasons":["new 20-day low","3 down days in a row"],"levels":{"ref":85.09,"entryLimit":86.79,"target":88.49,"stop":77.76},"entryDate":"2026-12-17","exitDate":"2026-12-21","track":{"state":"pending"}}
 
-market: {"asOf":"2026-12-15","chg20d":-6.94}
+market: {"asOf":"2026-12-16","chg20d":-4.95}
 
 AI/megacap names appearing in any setup list: 
 
@@ -45,7 +41,17 @@ CEG: 2026-12-16 close 252.00 | 5d 4.0% | vs200 -7.9% | vs50 -2.9% | RSI 51 | fro
 VST: 2026-12-16 close 130.27 | 5d -4.9% | vs200 -12.0% | vs50 -4.4% | RSI 50 | from 60d high -22.8%
 SPY: 2026-12-16 close 696.15 | 5d -3.9% | vs200 -5.3% | vs50 -6.4% | RSI 36 | from 60d high -10.9%
 
-checklist symbols: SPY
+checklist symbols: MRNA
+
+BOTTOM CHECKLIST MRNA as of 2026-12-16 (today's bar so far): o 218.865 h 221.55 l 208.5101 c 220.83 vol 6.5M vs 20-day avg 8.7M | day 1.01%
+  high 2026-11-09 269.00 | now -17.9% below | 30-day low 2026-11-20 195.00 | 20d 231.01 50d 227.62 200d 116.57 | RSI 45
+  last 12 closes: 12-01 238.53 (8M), 12-02 252.67 (9M), 12-03 245.96 (8M), 12-04 253.34 (8M), 12-07 258.39 (6M), 12-08 256.68 (5M), 12-09 250.36 (6M), 12-10 238.70 (5M), 12-11 235.11 (10M), 12-14 227.18 (6M), 12-15 218.63 (6M), 12-16 220.83 (6M)
+  1. Down 10-20%+ from the high: YES | fell 28% at the low, now 18% below its high
+  2. Panic day (heavy volume) then calm: no | no heavy-volume washout yet
+  3. VIX peaks and falls (needs VIX: not loaded here): n/a | look it up (next slide)
+  4. Higher low holds: YES | pullbacks are holding above the low
+  5. Above 20-day average 3 closes: no | still below or just crossing
+  6. Big move held into the close: YES | up 1.0%, and it held into the close
 
 BOTTOM CHECKLIST SPY as of 2026-12-16 (today's bar so far): o 691.9 h 698.62 l 687.76 c 696.15 vol 63.8M vs 20-day avg 61.3M | day 1.10%
   high 2026-10-06 779.09 | now -10.6% below | 30-day low 2026-12-15 688.57 | 20d 718.06 50d 744.09 200d 735.48 | RSI 36
@@ -58,8 +64,8 @@ BOTTOM CHECKLIST SPY as of 2026-12-16 (today's bar so far): o 691.9 h 698.62 l 6
   6. Big move held into the close: YES | up 1.1%, and it held into the close
 
 bt-1D.json: keys version, timeframe, generatedAt, thresholds, signals
-signals: ["NVDA","SPY","QQQ","MU","AMD","AAPL","SPCX","TSLA","MSFT","SOXL","AMZN","AVGO","SNDK","GOOGL","META","VOO","IWM","GOOG","IVV","INTC","TSM","SOXX","SOXS","TQQQ","SMH","LLY","MRVL","PANW","ORCL","GLD","PLTR","DELL","CRWD","SQQQ","TLT","HYG","WMT","BE","UNH","GEV","V","SGOV","LQD","COST","NBIS","CSCO"
+signals: ["NVDA","SPY","QQQ","MU","AMD","AAPL","SPCX","TSLA","MSFT","SOXL","AMZN","AVGO","GOOGL","SNDK","META","VOO","IWM","GOOG","IVV","INTC","SOXX","SOXS","TSM","TQQQ","SMH","LLY","MRVL","ORCL","PANW","GLD","PLTR","DELL","CRWD","TLT","SQQQ","HYG","WMT","BE","UNH","V","LQD","SGOV","GEV","CSCO","COST","CRWV"
   version: 1
   timeframe: "1D"
-  generatedAt: "2026-12-16T20:40:19.530Z"
+  generatedAt: "2026-12-16T21:22:39.680Z"
   thresholds: {"rsiMin":35,"rsiMax":55,"minBtc":1,"maxBtc":5,"volumeFilter":false,"minRelVol":1}
