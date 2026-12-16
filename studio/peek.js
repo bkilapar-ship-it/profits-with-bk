@@ -26,6 +26,21 @@ const smaLast = (c, n) => c.length >= n ? c.slice(-n).reduce((a, b) => a + b, 0)
     const c = b.map(x => x.c), n = c.length - 1, hi = Math.max(...b.slice(-60).map(x => x.h));
     log(`${s}: ${b[n].t} close ${c[n].toFixed(2)} | 5d ${((c[n] / c[n - 5] - 1) * 100).toFixed(1)}% | vs200 ${((c[n] / smaLast(c, 200) - 1) * 100).toFixed(1)}% | vs50 ${((c[n] / smaLast(c, 50) - 1) * 100).toFixed(1)}% | RSI ${rsi(c).toFixed(0)} | from 60d high ${((c[n] / hi - 1) * 100).toFixed(1)}%`);
   }
+  // the six-sign bottom checklist (studio/lib/bottom.js), applied to single names as well as the market. Today's bar is intraday (up to ~16 min ago).
+  try {
+    const B = require('./lib/bottom'), CK = ['Down 10-20%+ from the high', 'Panic day (heavy volume) then calm', 'VIX peaks and falls (needs VIX: not loaded here)', 'Higher low holds', 'Above 20-day average 3 closes', 'Big move held into the close'];
+    for (const s of ['NVDA', 'SPY']) {
+      const b = bars[s]; if (!b || b.length < 60) { log(`\n${s}: not enough bars for the checklist`); continue; }
+      const c = b.map(x => x.c), n = c.length, dates = b.map(x => x.t), s20 = B.sma(c, 20), s50 = B.sma(c, 50), s200 = B.sma(c, 200);
+      const dd = []; let pk = 0; for (let i = 0; i < n; i++) { if (c[i] >= c[pk]) pk = i; dd.push(c[i] / c[pk] - 1); }
+      const cur = B.current(b, null, { c, n, dates, s20, dd }), L = b[n - 1], vavg = b.slice(n - 21, n - 1).reduce((t, x) => t + x.v, 0) / 20;
+      let lo = n - 30; for (let j = n - 30; j < n; j++) if (c[j] < c[lo]) lo = j;
+      log(`\nBOTTOM CHECKLIST ${s} as of ${cur.date} (today's bar so far): o ${L.o} h ${L.h} l ${L.l} c ${L.c} vol ${(L.v / 1e6).toFixed(1)}M vs 20-day avg ${(vavg / 1e6).toFixed(1)}M | day ${((c[n - 1] / c[n - 2] - 1) * 100).toFixed(2)}%`);
+      log(`  high ${dates[pk]} ${c[pk].toFixed(2)} | now ${(dd[n - 1] * 100).toFixed(1)}% below | 30-day low ${dates[lo]} ${c[lo].toFixed(2)} | 20d ${s20[n - 1].toFixed(2)} 50d ${s50[n - 1].toFixed(2)} 200d ${s200[n - 1] ? s200[n - 1].toFixed(2) : '-'} | RSI ${rsi(c).toFixed(0)}`);
+      log('  last 12 closes: ' + b.slice(-12).map(x => `${x.t.slice(5)} ${x.c.toFixed(2)} (${(x.v / 1e6).toFixed(0)}M)`).join(', '));
+      cur.items.forEach((x, i) => log(`  ${i + 1}. ${CK[i]}: ${x.ok === null ? 'n/a' : x.ok ? 'YES' : 'no'} | ${x.note}`));
+    }
+  } catch (e) { log('checklist failed: ' + e.message); }
   for (const f of ['bt-1D.json']) {
     try { const j = await loadJson(`${base}/data/${f}`); log(`\n${f}: keys ${Object.keys(j).join(', ')}`); const sg = j.signals; if (sg) { log(`signals: ${Array.isArray(sg) ? sg.length + ' (first: ' + JSON.stringify(sg[0]).slice(0, 300) + ')' : JSON.stringify(Object.keys(sg)).slice(0, 300)}`); } for (const k of Object.keys(j)) if (!['signals', 'series'].includes(k)) log(`  ${k}: ${JSON.stringify(j[k]).slice(0, 300)}`); } catch (e) { log(`${f}: ${e.message}`); }
   }

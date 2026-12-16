@@ -107,4 +107,4 @@ function current(spy, vix, { c, n, dates, s20, dd }) {
   return { items: out, date: dates[last] };
 }
 
-module.exports = { analyze, sma, fdate };
+module.exports = { analyze, current, sma, fdate };
