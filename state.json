@@ -34,7 +34,7 @@
    "target": 237.54,
    "stop": 178.52,
    "ocoOrderId": "567268a2-693b-4ae2-b4ae-b3394abbfce5",
-   "now": 222.5
+   "now": 223.86
   },
   "BBY": {
    "strategy": "dip",
@@ -109,7 +109,7 @@
    "target": 82.08,
    "stop": 65.27,
    "ocoOrderId": "52798ced-6192-456c-9091-71817fafc879",
-   "now": 80.75
+   "now": 81.46
   }
  },
  "pendingEntries": {},
@@ -2042,6 +2042,12 @@
    "value": 97466,
    "pct": -2.53,
    "spy": -8.99
+  },
+  {
+   "d": "2026-12-17",
+   "value": 97542,
+   "pct": -2.46,
+   "spy": null
   }
  ],
  "lastOrders": {
