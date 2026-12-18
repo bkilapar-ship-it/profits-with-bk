@@ -3,54 +3,9 @@
  "status": "running",
  "startedAt": "2026-09-26",
  "lastEntryRunDate": "2026-12-18",
- "lastExitRunDate": "2026-12-17",
+ "lastExitRunDate": "2026-12-18",
  "spyBaseline": 764.95,
  "positions": {
-  "GILD": {
-   "strategy": "dip",
-   "side": "long",
-   "tag": "normal",
-   "pool": "sp500",
-   "signalDate": "2026-12-15",
-   "signalClose": 154.43,
-   "entryDate": "2026-12-16",
-   "entry": 152.28,
-   "shares": 32,
-   "target": 158.37,
-   "stop": 140.55,
-   "ocoOrderId": "8e118cf8-dc0e-4809-9322-021b7f3bdcb3",
-   "now": 155.88
-  },
-  "BOX": {
-   "strategy": "dip",
-   "side": "long",
-   "tag": "normal",
-   "pool": "nonsp",
-   "signalDate": "2026-12-15",
-   "signalClose": 44.82,
-   "entryDate": "2026-12-16",
-   "entry": 44.82,
-   "shares": 113,
-   "target": 46.62,
-   "stop": 38.49,
-   "ocoOrderId": "15aa7689-469e-4593-acb0-a17115538a73",
-   "now": 45.4
-  },
-  "DOCU": {
-   "strategy": "dip",
-   "side": "long",
-   "tag": "normal",
-   "pool": "nonsp",
-   "signalDate": "2026-12-15",
-   "signalClose": 79.08,
-   "entryDate": "2026-12-16",
-   "entry": 78.92,
-   "shares": 64,
-   "target": 82.08,
-   "stop": 65.27,
-   "ocoOrderId": "52798ced-6192-456c-9091-71817fafc879",
-   "now": 80.18
-  },
   "OMC": {
    "strategy": "dip",
    "side": "long",
@@ -64,7 +19,7 @@
    "target": 87.63,
    "stop": 76.94,
    "ocoOrderId": "4ab348b3-61dd-4a7a-8e66-038554b7d449",
-   "now": 86.28
+   "now": 86.4
   }
  },
  "pendingEntries": {},
@@ -1666,6 +1621,57 @@
    "how": "target",
    "usd": 201.48,
    "pct": 3.99
+  },
+  {
+   "ticker": "GILD",
+   "strategy": "dip",
+   "side": "long",
+   "tag": "normal",
+   "pool": "sp500",
+   "signalDate": "2026-12-15",
+   "signalClose": 154.43,
+   "entryDate": "2026-12-16",
+   "exitDate": "2026-12-18",
+   "entry": 152.28,
+   "exit": 156.27,
+   "shares": 32,
+   "how": "time",
+   "usd": 127.63,
+   "pct": 2.62
+  },
+  {
+   "ticker": "BOX",
+   "strategy": "dip",
+   "side": "long",
+   "tag": "normal",
+   "pool": "nonsp",
+   "signalDate": "2026-12-15",
+   "signalClose": 44.82,
+   "entryDate": "2026-12-16",
+   "exitDate": "2026-12-18",
+   "entry": 44.82,
+   "exit": 45.33,
+   "shares": 113,
+   "how": "time",
+   "usd": 57.56,
+   "pct": 1.14
+  },
+  {
+   "ticker": "DOCU",
+   "strategy": "dip",
+   "side": "long",
+   "tag": "normal",
+   "pool": "nonsp",
+   "signalDate": "2026-12-15",
+   "signalClose": 79.08,
+   "entryDate": "2026-12-16",
+   "exitDate": "2026-12-18",
+   "entry": 78.92,
+   "exit": 80.74,
+   "shares": 64,
+   "how": "time",
+   "usd": 116.48,
+   "pct": 2.31
   }
  ],
  "equity": [
@@ -2091,9 +2097,9 @@
   },
   {
    "d": "2026-12-18",
-   "value": 98665,
-   "pct": -1.33,
-   "spy": -5.06
+   "value": 98707,
+   "pct": -1.29,
+   "spy": -5.03
   }
  ],
  "lastOrders": {
@@ -2119,8 +2125,21 @@
   "queued": false
  },
  "lastExits": {
-  "forDate": "2026-12-17",
-  "exits": []
+  "forDate": "2026-12-18",
+  "exits": [
+   {
+    "ticker": "GILD",
+    "note": "Sold at the market (3rd session)"
+   },
+   {
+    "ticker": "BOX",
+    "note": "Sold at the market (3rd session)"
+   },
+   {
+    "ticker": "DOCU",
+    "note": "Sold at the market (3rd session)"
+   }
+  ]
  },
  "lastQueueFor": "2026-10-13",
  "untrackedKey": null
