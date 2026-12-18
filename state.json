@@ -6,21 +6,6 @@
  "lastExitRunDate": "2026-12-17",
  "spyBaseline": 764.95,
  "positions": {
-  "BBY": {
-   "strategy": "dip",
-   "side": "long",
-   "tag": "normal",
-   "pool": "sp500",
-   "signalDate": "2026-12-15",
-   "signalClose": 90.98,
-   "entryDate": "2026-12-16",
-   "entry": 91.62,
-   "shares": 55,
-   "target": 95.28,
-   "stop": 81.09,
-   "ocoOrderId": "e4e23dc5-8933-4bc7-8a58-fb85f0c67bcb",
-   "now": 94.27
-  },
   "GILD": {
    "strategy": "dip",
    "side": "long",
@@ -34,7 +19,7 @@
    "target": 158.37,
    "stop": 140.55,
    "ocoOrderId": "8e118cf8-dc0e-4809-9322-021b7f3bdcb3",
-   "now": 154.81
+   "now": 154.97
   },
   "SWK": {
    "strategy": "dip",
@@ -49,7 +34,7 @@
    "target": 99.36,
    "stop": 83.96,
    "ocoOrderId": "34afdf8a-5cc5-4f3b-b6a4-8614512fb1a0",
-   "now": 98.17
+   "now": 99
   },
   "BOX": {
    "strategy": "dip",
@@ -64,7 +49,7 @@
    "target": 46.62,
    "stop": 38.49,
    "ocoOrderId": "15aa7689-469e-4593-acb0-a17115538a73",
-   "now": 45.35
+   "now": 46.29
   },
   "DOCU": {
    "strategy": "dip",
@@ -79,7 +64,7 @@
    "target": 82.08,
    "stop": 65.27,
    "ocoOrderId": "52798ced-6192-456c-9091-71817fafc879",
-   "now": 78.39
+   "now": 80.16
   },
   "OMC": {
    "strategy": "dip",
@@ -94,7 +79,7 @@
    "target": 87.63,
    "stop": 76.94,
    "ocoOrderId": "4ab348b3-61dd-4a7a-8e66-038554b7d449",
-   "now": 85.83
+   "now": 86.69
   },
   "CMG": {
    "strategy": "dip",
@@ -109,7 +94,7 @@
    "target": 36,
    "stop": 30.3,
    "ocoOrderId": "505221ed-0b6c-4d44-b509-55daf4b15049",
-   "now": 35.02
+   "now": 35.21
   }
  },
  "pendingEntries": {},
@@ -1660,6 +1645,23 @@
    "how": "target",
    "usd": 481.36,
    "pct": 9.58
+  },
+  {
+   "ticker": "BBY",
+   "strategy": "dip",
+   "side": "long",
+   "tag": "normal",
+   "pool": "sp500",
+   "signalDate": "2026-12-15",
+   "signalClose": 90.98,
+   "entryDate": "2026-12-16",
+   "exitDate": "2026-12-18",
+   "entry": 91.62,
+   "exit": 95.31,
+   "shares": 55,
+   "how": "target",
+   "usd": 202.9,
+   "pct": 4.03
   }
  ],
  "equity": [
@@ -2085,9 +2087,9 @@
   },
   {
    "d": "2026-12-18",
-   "value": 98219,
-   "pct": -1.78,
-   "spy": -6.35
+   "value": 98624,
+   "pct": -1.38,
+   "spy": -5.92
   }
  ],
  "lastOrders": {
