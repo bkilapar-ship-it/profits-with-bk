@@ -19,7 +19,7 @@
    "target": 158.37,
    "stop": 140.55,
    "ocoOrderId": "8e118cf8-dc0e-4809-9322-021b7f3bdcb3",
-   "now": 156.01
+   "now": 155.38
   },
   "BOX": {
    "strategy": "dip",
@@ -34,7 +34,7 @@
    "target": 46.62,
    "stop": 38.49,
    "ocoOrderId": "15aa7689-469e-4593-acb0-a17115538a73",
-   "now": 46.36
+   "now": 45.75
   },
   "DOCU": {
    "strategy": "dip",
@@ -49,7 +49,7 @@
    "target": 82.08,
    "stop": 65.27,
    "ocoOrderId": "52798ced-6192-456c-9091-71817fafc879",
-   "now": 80.22
+   "now": 79.43
   },
   "OMC": {
    "strategy": "dip",
@@ -64,22 +64,7 @@
    "target": 87.63,
    "stop": 76.94,
    "ocoOrderId": "4ab348b3-61dd-4a7a-8e66-038554b7d449",
-   "now": 87.31
-  },
-  "CMG": {
-   "strategy": "dip",
-   "side": "long",
-   "tag": "normal",
-   "pool": "sp500",
-   "signalDate": "2026-12-16",
-   "signalClose": 35.46,
-   "entryDate": "2026-12-17",
-   "entry": 34.62,
-   "shares": 146,
-   "target": 36,
-   "stop": 30.3,
-   "ocoOrderId": "505221ed-0b6c-4d44-b509-55daf4b15049",
-   "now": 35.69
+   "now": 86.52
   }
  },
  "pendingEntries": {},
@@ -1664,6 +1649,23 @@
    "how": "target",
    "usd": 202.46,
    "pct": 4
+  },
+  {
+   "ticker": "CMG",
+   "strategy": "dip",
+   "side": "long",
+   "tag": "normal",
+   "pool": "sp500",
+   "signalDate": "2026-12-16",
+   "signalClose": 35.46,
+   "entryDate": "2026-12-17",
+   "exitDate": "2026-12-18",
+   "entry": 34.62,
+   "exit": 36,
+   "shares": 146,
+   "how": "target",
+   "usd": 201.48,
+   "pct": 3.99
   }
  ],
  "equity": [
@@ -2089,9 +2091,9 @@
   },
   {
    "d": "2026-12-18",
-   "value": 98793,
-   "pct": -1.21,
-   "spy": -5.18
+   "value": 98656,
+   "pct": -1.34,
+   "spy": -4.85
   }
  ],
  "lastOrders": {
