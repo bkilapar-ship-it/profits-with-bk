@@ -19,7 +19,7 @@
    "target": 158.37,
    "stop": 140.55,
    "ocoOrderId": "8e118cf8-dc0e-4809-9322-021b7f3bdcb3",
-   "now": 155.67
+   "now": 155.63
   },
   "BOX": {
    "strategy": "dip",
@@ -34,7 +34,7 @@
    "target": 46.62,
    "stop": 38.49,
    "ocoOrderId": "15aa7689-469e-4593-acb0-a17115538a73",
-   "now": 45.16
+   "now": 45.27
   },
   "DOCU": {
    "strategy": "dip",
@@ -49,7 +49,7 @@
    "target": 82.08,
    "stop": 65.27,
    "ocoOrderId": "52798ced-6192-456c-9091-71817fafc879",
-   "now": 78.93
+   "now": 79.01
   },
   "OMC": {
    "strategy": "dip",
@@ -64,7 +64,7 @@
    "target": 87.63,
    "stop": 76.94,
    "ocoOrderId": "4ab348b3-61dd-4a7a-8e66-038554b7d449",
-   "now": 85.9
+   "now": 85.91
   }
  },
  "pendingEntries": {},
@@ -2091,8 +2091,8 @@
   },
   {
    "d": "2026-12-18",
-   "value": 98528,
-   "pct": -1.47,
+   "value": 98545,
+   "pct": -1.45,
    "spy": -5.08
   }
  ],
