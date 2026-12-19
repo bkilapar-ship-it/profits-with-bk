@@ -39,17 +39,9 @@ CEG: 2026-12-18 close 273.67 | 5d 21.1% | vs200 0.2% | vs50 5.8% | RSI 60 | from
 VST: 2026-12-18 close 139.86 | 5d 11.5% | vs200 -5.3% | vs50 3.3% | RSI 59 | from 60d high -17.1%
 SPY: 2026-12-18 close 727.39 | 5d 3.1% | vs200 -1.2% | vs50 -2.0% | RSI 51 | from 60d high -6.9%
 
-checklist symbols: ANET
+checklist symbols: ANT
 
-BOTTOM CHECKLIST ANET as of 2026-12-18 (today's bar so far): o 217.41 h 229.68 l 217.41 c 226.2 vol 15.3M vs 20-day avg 7.9M | day 2.97%
-  high 2026-12-18 226.20 | now 0.0% below | 30-day low 2026-11-25 163.99 | 20d 190.71 50d 187.43 200d 173.94 | RSI 68
-  last 12 closes: 12-03 201.15 (10M), 12-04 196.05 (6M), 12-07 191.20 (6M), 12-08 193.62 (8M), 12-09 195.00 (5M), 12-10 188.07 (6M), 12-11 189.56 (5M), 12-14 189.23 (6M), 12-15 190.48 (9M), 12-16 204.11 (8M), 12-17 219.67 (9M), 12-18 226.20 (15M)
-  1. Down 10-20%+ from the high: YES | fell 24% at the low, now 0% below its high
-  2. Panic day (heavy volume) then calm: YES | 1.6× volume on 20 Nov 2026, then calmer
-  3. VIX peaks and falls (needs VIX: not loaded here): n/a | look it up (next slide)
-  4. Higher low holds: YES | pullbacks are holding above the low
-  5. Above 20-day average 3 closes: YES | above it three closes running
-  6. Big move held into the close: YES | up 3.0%, and it held into the close
+ANT: not enough bars for the checklist
 
 BOTTOM CHECKLIST SPY as of 2026-12-18 (today's bar so far): o 716.97 h 728.45 l 714.69 c 727.39 vol 101.5M vs 20-day avg 62.2M | day 1.15%
   high 2026-10-06 779.09 | now -6.6% below | 30-day low 2026-12-15 688.57 | 20d 718.09 50d 742.00 200d 735.88 | RSI 51
