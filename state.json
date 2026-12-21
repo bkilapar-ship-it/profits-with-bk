@@ -2,7 +2,7 @@
  "version": 1,
  "status": "running",
  "startedAt": "2026-09-26",
- "lastEntryRunDate": "2026-12-18",
+ "lastEntryRunDate": "2026-12-21",
  "lastExitRunDate": "2026-12-18",
  "spyBaseline": 764.95,
  "positions": {
@@ -19,7 +19,7 @@
    "target": 87.63,
    "stop": 76.94,
    "ocoOrderId": "4ab348b3-61dd-4a7a-8e66-038554b7d449",
-   "now": 86.29
+   "now": 86.97
   }
  },
  "pendingEntries": {},
@@ -2106,26 +2106,22 @@
    "value": 98706,
    "pct": -1.29,
    "spy": null
+  },
+  {
+   "d": "2026-12-21",
+   "value": 98746,
+   "pct": -1.25,
+   "spy": -4.18
   }
  ],
  "lastOrders": {
-  "forDate": "2026-12-18",
+  "forDate": "2026-12-21",
   "entries": [],
   "skipped": [
    {
-    "ticker": "ACN",
+    "ticker": "4 non-S&P",
     "strategy": "dip",
-    "reason": "Opened at 219.53, past the 2% cap (218.26)"
-   },
-   {
-    "ticker": "SKYD",
-    "strategy": "rip",
-    "reason": "Not available to short on this account"
-   },
-   {
-    "ticker": "5 non-S&P",
-    "strategy": "dip",
-    "reason": "Signals outside the S&P 500 below the $100M/day floor for stocks outside the S&P 500"
+    "reason": "Signals outside the S&P 500 not traded while the S&P 500 is up over 20 sessions (+1.6%); they only tested well after it fell"
    }
   ],
   "queued": false
