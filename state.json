@@ -3,7 +3,7 @@
  "status": "running",
  "startedAt": "2026-09-26",
  "lastEntryRunDate": "2026-12-21",
- "lastExitRunDate": "2026-12-18",
+ "lastExitRunDate": "2026-12-21",
  "spyBaseline": 764.95,
  "positions": {},
  "pendingEntries": {},
@@ -2112,7 +2112,7 @@
    "d": "2026-12-21",
    "value": 98787,
    "pct": -1.21,
-   "spy": -4.42
+   "spy": -4.41
   }
  ],
  "lastOrders": {
@@ -2128,21 +2128,8 @@
   "queued": false
  },
  "lastExits": {
-  "forDate": "2026-12-18",
-  "exits": [
-   {
-    "ticker": "GILD",
-    "note": "Sold at the market (3rd session)"
-   },
-   {
-    "ticker": "BOX",
-    "note": "Sold at the market (3rd session)"
-   },
-   {
-    "ticker": "DOCU",
-    "note": "Sold at the market (3rd session)"
-   }
-  ]
+  "forDate": "2026-12-21",
+  "exits": []
  },
  "lastQueueFor": "2026-10-13",
  "untrackedKey": null
