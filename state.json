@@ -5,23 +5,7 @@
  "lastEntryRunDate": "2026-12-21",
  "lastExitRunDate": "2026-12-18",
  "spyBaseline": 764.95,
- "positions": {
-  "OMC": {
-   "strategy": "dip",
-   "side": "long",
-   "tag": "normal",
-   "pool": "sp500",
-   "signalDate": "2026-12-16",
-   "signalClose": 85.09,
-   "entryDate": "2026-12-17",
-   "entry": 84.26,
-   "shares": 60,
-   "target": 87.63,
-   "stop": 76.94,
-   "ocoOrderId": "4ab348b3-61dd-4a7a-8e66-038554b7d449",
-   "now": 86.9
-  }
- },
+ "positions": {},
  "pendingEntries": {},
  "pendingCloses": {},
  "trades": [
@@ -1672,6 +1656,23 @@
    "how": "time",
    "usd": 116.48,
    "pct": 2.31
+  },
+  {
+   "ticker": "OMC",
+   "strategy": "dip",
+   "side": "long",
+   "tag": "normal",
+   "pool": "sp500",
+   "signalDate": "2026-12-16",
+   "signalClose": 85.09,
+   "entryDate": "2026-12-17",
+   "exitDate": "2026-12-21",
+   "entry": 84.26,
+   "exit": 87.66,
+   "shares": 60,
+   "how": "target",
+   "usd": 204,
+   "pct": 4.04
   }
  ],
  "equity": [
@@ -2109,9 +2110,9 @@
   },
   {
    "d": "2026-12-21",
-   "value": 98742,
-   "pct": -1.26,
-   "spy": -4.51
+   "value": 98787,
+   "pct": -1.21,
+   "spy": -4.46
   }
  ],
  "lastOrders": {
