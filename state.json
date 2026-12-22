@@ -2,10 +2,25 @@
  "version": 1,
  "status": "running",
  "startedAt": "2026-09-26",
- "lastEntryRunDate": "2026-12-21",
+ "lastEntryRunDate": "2026-12-22",
  "lastExitRunDate": "2026-12-21",
  "spyBaseline": 764.95,
- "positions": {},
+ "positions": {
+  "AXON": {
+   "strategy": "rip",
+   "side": "short",
+   "tag": "normal",
+   "pool": "sp500",
+   "signalDate": "2026-12-21",
+   "signalClose": 445.76,
+   "entryDate": "2026-12-22",
+   "entry": 443.47,
+   "shares": 12,
+   "target": 425.73,
+   "stop": 507.22,
+   "ocoOrderId": "26d4cae4-6a24-43ed-a6aa-0be397bfaa11"
+  }
+ },
  "pendingEntries": {},
  "pendingCloses": {},
  "trades": [
@@ -2118,17 +2133,36 @@
    "d": "2026-12-22",
    "value": 98787,
    "pct": -1.21,
-   "spy": null
+   "spy": -4.79
   }
  ],
  "lastOrders": {
-  "forDate": "2026-12-21",
-  "entries": [],
+  "forDate": "2026-12-22",
+  "entries": [
+   {
+    "rank": 2,
+    "ticker": "AXON",
+    "strategy": "rip",
+    "tag": "normal",
+    "pool": "sp500",
+    "opg": false,
+    "size": 5334.51,
+    "shares": 12,
+    "limit": 436.84,
+    "vs200": -1.44,
+    "chg5d": 13.69
+   }
+  ],
   "skipped": [
    {
-    "ticker": "4 non-S&P",
+    "ticker": "HAS",
     "strategy": "dip",
-    "reason": "Signals outside the S&P 500 not traded while the S&P 500 is up over 20 sessions (+1.6%); they only tested well after it fell"
+    "reason": "Opened at 111.62, past the 2% cap (107.17)"
+   },
+   {
+    "ticker": "5 non-S&P",
+    "strategy": "dip",
+    "reason": "Signals outside the S&P 500 not traded while the S&P 500 is up over 20 sessions (+6.0%); they only tested well after it fell"
    }
   ],
   "queued": false
