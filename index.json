@@ -33,5 +33,12 @@
   "withCandles": 10,
   "openedPastCap": 1,
   "noSimulatedFill": 1
+ },
+ {
+  "date": "2026-12-22",
+  "setups": 10,
+  "withCandles": 10,
+  "openedPastCap": 4,
+  "noSimulatedFill": 4
  }
 ]
