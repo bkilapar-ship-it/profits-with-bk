@@ -5,23 +5,7 @@
  "lastEntryRunDate": "2026-12-23",
  "lastExitRunDate": "2026-12-22",
  "spyBaseline": 764.95,
- "positions": {
-  "AXON": {
-   "strategy": "rip",
-   "side": "short",
-   "tag": "normal",
-   "pool": "sp500",
-   "signalDate": "2026-12-21",
-   "signalClose": 445.76,
-   "entryDate": "2026-12-22",
-   "entry": 443.47,
-   "shares": 12,
-   "target": 425.73,
-   "stop": 507.22,
-   "ocoOrderId": "26d4cae4-6a24-43ed-a6aa-0be397bfaa11",
-   "now": 429.63
-  }
- },
+ "positions": {},
  "pendingEntries": {},
  "pendingCloses": {},
  "trades": [
@@ -1689,6 +1673,23 @@
    "how": "target",
    "usd": 204,
    "pct": 4.04
+  },
+  {
+   "ticker": "AXON",
+   "strategy": "rip",
+   "side": "short",
+   "tag": "normal",
+   "pool": "sp500",
+   "signalDate": "2026-12-21",
+   "signalClose": 445.76,
+   "entryDate": "2026-12-22",
+   "exitDate": "2026-12-23",
+   "entry": 443.47,
+   "exit": 425.62,
+   "shares": 12,
+   "how": "target",
+   "usd": 214.16,
+   "pct": 4.02
   }
  ],
  "equity": [
@@ -2138,9 +2139,9 @@
   },
   {
    "d": "2026-12-23",
-   "value": 98953,
-   "pct": -1.05,
-   "spy": -4.81
+   "value": 99001,
+   "pct": -1,
+   "spy": -4.75
   }
  ],
  "lastOrders": {
