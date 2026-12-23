@@ -19,7 +19,7 @@
    "target": 425.73,
    "stop": 507.22,
    "ocoOrderId": "26d4cae4-6a24-43ed-a6aa-0be397bfaa11",
-   "now": 430.58
+   "now": 430
   }
  },
  "pendingEntries": {},
@@ -2135,6 +2135,12 @@
    "value": 98942,
    "pct": -1.06,
    "spy": -4.74
+  },
+  {
+   "d": "2026-12-23",
+   "value": 98949,
+   "pct": -1.05,
+   "spy": null
   }
  ],
  "lastOrders": {
