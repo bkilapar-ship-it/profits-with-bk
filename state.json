@@ -2,7 +2,7 @@
  "version": 1,
  "status": "running",
  "startedAt": "2026-09-26",
- "lastEntryRunDate": "2026-12-23",
+ "lastEntryRunDate": "2026-12-24",
  "lastExitRunDate": "2026-12-23",
  "spyBaseline": 764.95,
  "positions": {},
@@ -2147,22 +2147,17 @@
    "d": "2026-12-24",
    "value": 99001,
    "pct": -1,
-   "spy": null
+   "spy": -3.63
   }
  ],
  "lastOrders": {
-  "forDate": "2026-12-23",
+  "forDate": "2026-12-24",
   "entries": [],
   "skipped": [
    {
-    "ticker": "SKYD",
-    "strategy": "rip",
-    "reason": "Not available to short on this account"
-   },
-   {
-    "ticker": "6 non-S&P",
+    "ticker": "8 non-S&P",
     "strategy": "dip",
-    "reason": "Signals outside the S&P 500 not traded while the S&P 500 is up over 20 sessions (+0.9%); they only tested well after it fell"
+    "reason": "Signals outside the S&P 500 not traded while the S&P 500 is up over 20 sessions (+2.2%); they only tested well after it fell"
    }
   ],
   "queued": false
