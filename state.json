@@ -2,7 +2,7 @@
  "version": 1,
  "status": "running",
  "startedAt": "2026-09-26",
- "lastEntryRunDate": "2026-12-24",
+ "lastEntryRunDate": "2026-12-28",
  "lastExitRunDate": "2026-12-23",
  "spyBaseline": 764.95,
  "positions": {},
@@ -2160,16 +2160,22 @@
    "value": 99001,
    "pct": -1,
    "spy": null
+  },
+  {
+   "d": "2026-12-28",
+   "value": 99001,
+   "pct": -1,
+   "spy": -3.61
   }
  ],
  "lastOrders": {
-  "forDate": "2026-12-24",
+  "forDate": "2026-12-28",
   "entries": [],
   "skipped": [
    {
-    "ticker": "8 non-S&P",
+    "ticker": "5 non-S&P",
     "strategy": "dip",
-    "reason": "Signals outside the S&P 500 not traded while the S&P 500 is up over 20 sessions (+2.2%); they only tested well after it fell"
+    "reason": "Signals outside the S&P 500 not traded while the S&P 500 is up over 20 sessions (+3.3%); they only tested well after it fell"
    }
   ],
   "queued": false
