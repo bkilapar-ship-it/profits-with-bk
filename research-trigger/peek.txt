@@ -1,2 +1,2 @@
-2026-12-19T23:47:21Z
-symbols: ANT
+2026-12-31T17:02:11Z
+symbols: AMD
